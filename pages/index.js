@@ -2,9 +2,9 @@ import Head from 'next/head'
 
 import styles from '../styles/Home.module.css'
 import Navigation from '../src/Components/Navigation/Navigation';
-import Carousels from '../src/Components/Carousel/Banner';
+
 import Releases from '../src/Components/Releases/Releases';
-import Card from '../src/Components/Card/MusicCard';
+
 import MusicCard from '../src/Components/Card/MusicCard';
 import Banner from '../src/Components/Carousel/Banner';
 
