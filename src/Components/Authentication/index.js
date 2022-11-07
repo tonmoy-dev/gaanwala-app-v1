@@ -18,10 +18,10 @@ function Authentication() {
   };
 
   return (
-    <div className='container'>
-      <div className='px-2 row row-cols-1 row-cols-md-2 row-cols-lg-3'>
+    <div className='container '>
+      <div className='px-2 row row-cols-1 row-cols-md-2 row-cols-lg-3 '>
 
-        <MDBContainer className="p-3 my-5 col">
+        <MDBContainer className="p-3 my-5 col bg-light rounded">
 
           <MDBTabs pills justify className='mb-3 d-flex flex-row justify-content-between'>
             <MDBTabsItem>

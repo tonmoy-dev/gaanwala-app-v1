@@ -1,0 +1,14 @@
+.card {
+  background-color: transparent !important;
+  overflow: hidden;
+}
+.card > img {
+  transition: transform 0.8s ease;
+}
+.card:hover img {
+  transform: scale(1.1);
+}
+.card:hover .overlay {
+  opacity: 1;
+  transform: scale(1);
+}

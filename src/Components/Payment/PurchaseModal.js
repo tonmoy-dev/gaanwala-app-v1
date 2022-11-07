@@ -1,21 +1,9 @@
-import React, { useState } from 'react';
 import {
-  MDBBtn,
-  MDBModal,
-  MDBModalDialog,
-  MDBModalContent,
-  MDBModalHeader,
-  MDBModalTitle,
-  MDBModalBody,
-  MDBModalFooter,
-  MDBCard,
-  MDBCardTitle,
-  MDBCardText,
-  MDBCardBody,
-  MDBCardImage,
-  MDBRow,
-  MDBCol
+  MDBBtn, MDBCard, MDBCardBody,
+  MDBCardImage, MDBCardText, MDBCardTitle, MDBCol, MDBModal, MDBModalBody, MDBModalContent, MDBModalDialog, MDBModalFooter, MDBModalHeader,
+  MDBModalTitle, MDBRow
 } from 'mdb-react-ui-kit';
+import React, { useState } from 'react';
 
 export default function PurchaseModal() {
   const [centredModal, setCentredModal] = useState(false);
