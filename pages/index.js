@@ -2,6 +2,7 @@ import Head from 'next/head';
 import MusicCard from '../src/Components/Card/MusicCard';
 import Banner from '../src/Components/Carousel/Banner';
 import Navigation from '../src/Components/Navigation/Navigation';
+import Player from '../src/Components/Player/Player';
 import Releases from '../src/Components/Releases/Releases';
 
 export default function Home() {
@@ -20,8 +21,8 @@ export default function Home() {
         <MusicCard />
       </main>
 
-      <footer >
-
+      <footer style={{ marginTop: "60px" }}>
+        <Player />
       </footer>
     </div>
   )

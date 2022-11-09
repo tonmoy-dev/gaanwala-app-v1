@@ -7,9 +7,9 @@ export default function Auth() {
 
   return (
     <div>
-      <PurchaseModal />
+      {/* <PurchaseModal /> */}
       <Authentication />
     </div>
-  
+
   );
 }
