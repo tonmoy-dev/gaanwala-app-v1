@@ -1,3 +1,4 @@
+import { getSession } from "next-auth/react";
 import Head from 'next/head';
 import MusicCard from '../src/Components/Card/MusicCard';
 import Banner from '../src/Components/Carousel/Banner';
@@ -5,7 +6,7 @@ import Navigation from '../src/Components/Navigation/Navigation';
 import Player from '../src/Components/Player/Player';
 import Releases from '../src/Components/Releases/Releases';
 
-export default function Home() {
+export default function Home({session}) {
   return (
     <div >
       <Head>
@@ -15,7 +16,7 @@ export default function Home() {
       </Head>
 
       <main>
-        <Navigation />
+        <Navigation session={session} />
         <Banner />
         <Releases />
         <MusicCard />
@@ -27,3 +28,12 @@ export default function Home() {
     </div>
   )
 }
+
+export async function getServerSideProps({ req }){
+    const session = await getSession({ req })
+  
+  return {
+    props: { session }
+  };
+  
+};
