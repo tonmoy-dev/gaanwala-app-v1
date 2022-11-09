@@ -5,7 +5,7 @@ function Navigation() {
     return (
         <>
             <Navbar bg="dark" variant='dark' expand="lg" fixed="top">
-                <Container className='flex w-full'>
+                <Container className='w-100'>
                     <Navbar.Brand href="#home">React-Bootstrap</Navbar.Brand>
                     <Navbar.Toggle aria-controls="basic-navbar-nav" />
                     <Navbar.Collapse id="basic-navbar-nav" className='items-center'>

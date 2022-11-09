@@ -1,3 +1,10 @@
+:root {
+  --primary-color: black;
+  --text-white: white;
+  --text-black: rgba(17, 24, 39, 1);
+  --text-white-100: rgba(229, 231, 235, 1);
+}
+
 html,
 body {
   padding: 0;
@@ -16,15 +23,14 @@ a {
   box-sizing: border-box;
 }
 
-:root {
-  --primary-color: black;
-  --text-white: white;
-  --text-black: rgba(17, 24, 39, 1);
-  --text-white-100: rgba(229, 231, 235, 1);
-}
-
 /* banner */
 .carousel-control-prev,
 .carousel-control-next {
   display: none !important;
+}
+
+/* nav */
+.navbar-dark .navbar-toggler-icon {
+  background-image: linear-gradient(0, 0, 0);
+  z-index: -1;
 }
