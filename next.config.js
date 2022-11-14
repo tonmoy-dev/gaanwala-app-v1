@@ -1,11 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    domains: ['ibb.co', 'i.ibb.co'],
+    domains: ['ibb.co', 'res.cloudinary.com', 'i.ibb.co'],
   },
-  // audio: {
-  //   domains: ['drive.google.com'],
-  // },
   reactStrictMode: true,
   swcMinify: true,
 }

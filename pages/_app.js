@@ -4,7 +4,6 @@ import 'mdb-react-ui-kit/dist/css/mdb.min.css';
 import { SessionProvider } from 'next-auth/react';
 import '../styles/globals.css';
 
-
 function MyApp({ Component, pageProps,session }) {
   return (
     <SessionProvider session={session}>

@@ -3,7 +3,7 @@ import React, { useState, useRef, useEffect } from 'react'
 import styles from './Player.module.css'
 import { Container } from 'react-bootstrap';
 import { MdSkipPrevious } from "react-icons/md"
-import { MdSkipNext } from "react-icons/md"
+import { MdSkipNext, MdDownloadForOffline } from "react-icons/md"
 import { FaPlay } from "react-icons/fa"
 import { FaPause } from "react-icons/fa"
 import Image from 'next/image';
@@ -77,21 +77,21 @@ function Player({ item, showPlayer }) {
             {showPlayer && (
                 <div className={styles.audioPlayer} style={{ height: "70px" }}>
                     <div style={{ display: "flex", alignItem: "center" }}>
-                        <Image src={item.thumbnail}
+                        <Image src={item?.thumbnail}
                             width={50}
                             height={50}
                             alt="Image"
                             style={{ paddingRight: "10px" }} />
                         <div style={{ lineHeight: "0.5" }}>
-                            <h4 style={{ color: "white" }}>{item.song_name}</h4>
-                            <p style={{ color: "white" }}>{item.artist_name}</p>
+                            <h4 style={{ color: "white" }}>{item.title}</h4>
+                            <p style={{ color: "white" }}>{item?.artist_name}</p>
                         </div>
                     </div>
                     <div className={styles.audio}>
-                        <audio ref={audioPlayer} src={item.audio_url} preload="metadata"></audio>
+                        <audio ref={audioPlayer} src={item.url} preload="metadata"></audio>
                         <button className={styles.forwardBackward} onClick={backThirty}><MdSkipPrevious /></button>
                         <button onClick={togglePlayPause} className={styles.playPause}>
-                            {isPlaying ? <FaPause /> : <FaPlay className={styles.play} />}
+                            {isPlaying ? <FaPause /> : <FaPlay />}
                         </button>
                         <button className={styles.forwardBackward} onClick={forwardThirty}><MdSkipNext /></button>
 
@@ -106,6 +106,7 @@ function Player({ item, showPlayer }) {
                         {/* duration */}
                         <div className={styles.duration}>{(duration) && calculateTime(duration)}</div>
                     </div>
+                    <a href={item.url} download={item.title}><MdDownloadForOffline style={{ color: "white", fontSize: "30px" }} />  </a>
                 </div>
             )}
 

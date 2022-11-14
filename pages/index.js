@@ -7,11 +7,27 @@ import Player from '../src/Components/Player/Player';
 import Releases from '../src/Components/Releases/Releases';
 import data from '../data/data.json'
 import { useEffect, useState } from "react";
+import axios from 'axios';
 
 export default function Home({ session }) {
-  const [items, setItems] = useState(data);
+  const [items, setItems] = useState([]);
   const [item, setItem] = useState({});
   const [showPlayer, setShowPlayer] = useState(false);
+
+
+  // const [musicList, setMusicList] = useState([]);
+  const [isLoading, setLoading] = useState(false)
+
+  const getData = () => {
+    setLoading(true);
+    axios.get('http://localhost:3000/api/uploads/audio')
+      .then((response) => {
+        setItems(response.data)
+        setLoading(false)
+      })
+  }
+
+  useEffect(() => getData(), []);
 
   const handelMusicPlay = (e) => {
     setItem(e);
@@ -32,7 +48,7 @@ export default function Home({ session }) {
         <Navigation session={session} />
         <Banner />
         <Releases />
-        <MusicCard items={items} handelMusicPlay={handelMusicPlay} />
+        <MusicCard items={items} handelMusicPlay={handelMusicPlay} isLoading={isLoading} />
         {/* <DemoPlayer></DemoPlayer> */}
       </main>
 
