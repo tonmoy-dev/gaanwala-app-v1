@@ -19,18 +19,27 @@ function Navigation({ session }) {
                             width={50}
                             height={50}
                             style={{ borderRadius: "15px" }} />
+                        GanwalaBD
                     </Navbar.Brand>
                     <Navbar.Toggle aria-controls="basic-navbar-nav" />
                     <Navbar.Collapse id="basic-navbar-nav" className='items-center'>
                         <Nav className="justify-content-end" style={{ width: "100%", alignItems: "center" }}>
-                            <Nav.Link href="#home">Home</Nav.Link>
-                            <Nav.Link href="#link">About</Nav.Link>
-                            {!session && (<Button variant="outline-danger">
-                                <Link href={'/login'}>
+                        <Button variant="btn btn-dark">
+                                <Link className="text-white" href={'/'}>
+                                Home
+                                </Link>
+                            </Button>
+                        <Button variant="btn btn-dark">
+                                <Link className="text-white" href={'/uploadMusic'}>
+                                Upload
+                                </Link>
+                            </Button>
+                            {!session && (<Button variant="btn btn-dark">
+                                <Link className="text-white" href={'/login'}>
                                     Sign In
                                 </Link>
                             </Button>)}
-                            {session && (<Button variant="outline-danger" onClick={handleSignOut}>
+                            {session && (<Button variant="btn btn-dark" onClick={handleSignOut}>
                                 Sign Out
                             </Button>)
                             }

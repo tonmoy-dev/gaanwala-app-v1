@@ -7,7 +7,7 @@ import CartItems from './CartItems';
 import CustomerInfo from './CustomerInfo';
 import PaymentInfo from './PaymentInfo';
 
-const CheckoutPage = () => {
+const CheckoutPage = ({item,setIsPurchase}) => {
     const [active, setActive] = useState(1);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
@@ -58,7 +58,7 @@ const CheckoutPage = () => {
 
     const onHandleCheckout = async () => {
         setLoading(true);
-
+        
         const SERVER_URL =
             process.env.REACT_APP_SERVER_URL || 'http://localhost:5000';
 
@@ -68,7 +68,9 @@ const CheckoutPage = () => {
         console.log(formData)
         if (res?.data) {
             setLoading(false);
+            setIsPurchase(true);
             window.location.replace(res.data);
+
         } else {
             alert('Checkout failed');
         } 
@@ -98,7 +100,8 @@ const CheckoutPage = () => {
                     >
                         Order Summary
                     </h3>
-                    <CartItems
+                        <CartItems
+                            item={item}
                         checkoutBtn={false}
                         customStyles={{
                             boxShadow: 'none',

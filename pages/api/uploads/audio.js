@@ -10,8 +10,8 @@ export default async function handler(req, res) {
 	}
 	if(req.method === 'POST'){
 		if (!req.body) return res.status(404).json({ error: "Provide audio info" });
-		const { url, title, thumbnail } = req.body;
-		Audios.create({ url, title, thumbnail }, function (err, data) {
+		const {title, artist_name, thumbnail,song_url } = req.body;
+		Audios.create({title, artist_name, thumbnail,song_url }, function (err, data) {
 			if (err) return res.status(404).json({ err });
 			res.status(201).json({ status: true, audio: data });
 			

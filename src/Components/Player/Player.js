@@ -1,16 +1,14 @@
 /* eslint-disable jsx-a11y/alt-text */
-import React, { useState, useRef, useEffect } from 'react'
-import styles from './Player.module.css'
-import { Container } from 'react-bootstrap';
-import { MdSkipPrevious } from "react-icons/md"
-import { MdSkipNext, MdDownloadForOffline } from "react-icons/md"
-import { FaPlay } from "react-icons/fa"
-import { FaPause } from "react-icons/fa"
 import Image from 'next/image';
+import React, { useEffect, useRef, useState } from 'react';
+import { Container } from 'react-bootstrap';
+import { FaPause, FaPlay } from "react-icons/fa";
+import { MdDownloadForOffline, MdSkipNext, MdSkipPrevious } from "react-icons/md";
+import styles from './Player.module.css';
 
 
 
-function Player({ item, showPlayer }) {
+function Player({ item, showPlayer, isPurchase }) {
     const [isPlaying, setIsPlaying] = useState(false);
     const [duration, setDuration] = useState(0);
     const [currentTime, setCurrentTime] = useState(0);
@@ -74,7 +72,7 @@ function Player({ item, showPlayer }) {
 
     return (
         <Container className='fixed-bottom bg-dark'>
-            {showPlayer && (
+            {(showPlayer || isPurchase) && (
                 <div className={styles.audioPlayer} style={{ height: "70px" }}>
                     <div style={{ display: "flex", alignItem: "center" }}>
                         <Image src={item?.thumbnail}

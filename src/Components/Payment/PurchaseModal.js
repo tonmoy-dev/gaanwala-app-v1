@@ -5,26 +5,24 @@ import {
 } from 'mdb-react-ui-kit';
 import React, { useEffect, useState } from 'react';
 
-const PurchaseModal = () => {
+
+const PurchaseModal = ({centredModal,setCentredModal,showToggle,showToggle2}) => {
   const [isBrowser, setIsBrowser] = useState(false);
   useEffect(() => {
       setIsBrowser(typeof window !== "undefined");
   }, []);
   
-  const [centredModal, setCentredModal] = useState(false);
-
-  const toggleShow = () => setCentredModal(!centredModal);
+ 
 
   return (
     <>
-      <MDBBtn onClick={toggleShow}>Purchase Song</MDBBtn>
-      {isBrowser ? (
+      {isBrowser  ? (
         <MDBModal tabIndex='-1' show={centredModal} setShow={setCentredModal}>
           <MDBModalDialog centered size="lg">
             <MDBModalContent>
               <MDBModalHeader>
                 <MDBModalTitle>Gaanwala</MDBModalTitle>
-                <MDBBtn className='btn-close' color='none' onClick={toggleShow}></MDBBtn>
+                <MDBBtn className='btn-close' color='none' onClick={showToggle}></MDBBtn>
               </MDBModalHeader>
               <MDBModalBody>
                 <MDBCard className="mx-3" style={{ maxWidth: '100%' }}>
@@ -48,10 +46,12 @@ const PurchaseModal = () => {
                 </MDBCard>
               </MDBModalBody>
               <MDBModalFooter>
-                <MDBBtn color='secondary' onClick={toggleShow}>
+                <MDBBtn color='secondary' onClick={showToggle}>
                   Close
                 </MDBBtn>
-                <MDBBtn>Purchase Now</MDBBtn>
+                <MDBBtn onClick={showToggle2}>
+                  Purchase Now
+                </MDBBtn>
               </MDBModalFooter>
             </MDBModalContent>
           </MDBModalDialog>

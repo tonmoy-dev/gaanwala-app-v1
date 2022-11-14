@@ -1,18 +1,27 @@
+import axios from 'axios';
 import { getSession } from "next-auth/react";
 import Head from 'next/head';
+import { useEffect, useState } from "react";
 import MusicCard from '../src/Components/Card/MusicCard';
 import Banner from '../src/Components/Carousel/Banner';
+import CheckoutModal from '../src/Components/Checkout/CheckoutModal';
 import Navigation from '../src/Components/Navigation/Navigation';
+import PurchaseModal from "../src/Components/Payment/PurchaseModal";
 import Player from '../src/Components/Player/Player';
 import Releases from '../src/Components/Releases/Releases';
-import data from '../data/data.json'
-import { useEffect, useState } from "react";
-import axios from 'axios';
 
 export default function Home({ session }) {
   const [items, setItems] = useState([]);
   const [item, setItem] = useState({});
   const [showPlayer, setShowPlayer] = useState(false);
+  const [isPurchase, setIsPurchase] = useState(false);
+  
+  // purchase modal
+  const [centredModal, setCentredModal] = useState(false);
+  const showToggle = () => setCentredModal(!centredModal);
+
+  const [centredModal2, setCentredModal2] = useState(false);
+  const showToggle2 = () => setCentredModal2(!centredModal2);
 
 
   // const [musicList, setMusicList] = useState([]);
@@ -31,7 +40,7 @@ export default function Home({ session }) {
 
   const handelMusicPlay = (e) => {
     setItem(e);
-    setShowPlayer(true);
+    setShowPlayer(false);
     // console.log(e);
   }
   return (
@@ -48,12 +57,13 @@ export default function Home({ session }) {
         <Navigation session={session} />
         <Banner />
         <Releases />
-        <MusicCard items={items} handelMusicPlay={handelMusicPlay} isLoading={isLoading} />
-        {/* <DemoPlayer></DemoPlayer> */}
+        <MusicCard items={items} handelMusicPlay={handelMusicPlay} isLoading={isLoading} showToggle={showToggle} />
+        <PurchaseModal showToggle={showToggle} centredModal={centredModal} setCentredModal={setCentredModal} showToggle2={showToggle2} />
+        <CheckoutModal showToggle2={showToggle2} centredModal2={centredModal2} setCentredModal2={setCentredModal2} item={item} setIsPurchase={setIsPurchase} />
       </main>
 
       <footer style={{ marginTop: "60px" }}>
-        <Player item={item} showPlayer={showPlayer} />
+        <Player item={item} showPlayer={showPlayer} isPurchase={isPurchase} />
       </footer>
     </div>
   )

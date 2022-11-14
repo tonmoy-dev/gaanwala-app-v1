@@ -1,27 +1,25 @@
+import { useFormik } from 'formik';
+import {
+  MDBBtn, MDBInput
+} from 'mdb-react-ui-kit';
+import { useState } from 'react';
 import { Button } from "react-bootstrap";
+import Navigation from '../Navigation/Navigation';
 
 export default function Header() {
+  const [songUrl, setSongUrl] = useState('');
+  const [thumbnailUrl, setThumbnailUrl] = useState('');
+  const [success, setSuccess] = useState(false);
 
-    async function onUpload(url,title,thumbnail){
-        const media = {
-            url : url,
-            title : title,
-            thumbnail : thumbnail
-        }
-    const options = {
-        method: "POST",
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(media)
-    }
-    await fetch('http://localhost:3000/api/uploads/audio', options)
-        .then(res => res.json())
-        .then((data) => {
-            // if (data) router.push('http://localhost:3000/')
-            console.log(data);
-        })
-    };
+  const formik = useFormik({
+		initialValues: {
+			title: '',
+			artist_name: '',
+		},
+		onSubmit
+	});
 
-    const openWidget = () => {
+    const openWidgetToSong = () => {
         // create the widget
         const widget = window.cloudinary.createUploadWidget(
           {
@@ -29,29 +27,98 @@ export default function Header() {
             uploadPreset: "exkycwbb"
           },
             (error, result) => {
-                // console.log(result);
-                if (result.event === "success") {
-                    onUpload(result.info.secure_url,result.info.original_filename,result.info.thumbnail_url)
+              console.log(result)
+              if (result.event === "success") {
+                setSongUrl(result.info.secure_url)
             }
           }
         );
         widget.open(); 
     };
+    const openWidgetToThumbnail = () => {
+        // create the widget
+        const widget = window.cloudinary.createUploadWidget(
+          {
+            cloudName: "drrngvn7i",
+            uploadPreset: "exkycwbb"
+          },
+            (error, result) => {
+              console.log(result)
+              if (result.event === "success") {
+                setThumbnailUrl(result.info.secure_url)
+            }
+          }
+        );
+        widget.open(); 
+  };
+  
+    async function onSubmit({title,artist_name}) {
+      const options = {
+        method: "POST",
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title,
+          artist_name,
+          thumbnail: thumbnailUrl,
+          song_url: songUrl,
+        })
+      }
+      await fetch('http://localhost:3000/api/uploads/audio', options)
+        .then(res => res.json())
+        .then((data) => {
+          setSuccess(true);
+          console.log(data);
+        });
+    }
 
-
-      return (
-        <div className="d-flex flex-column flex-md-row align-items-center p-3 px-md-4 mb-3 bg-white border-bottom shadow-sm">
-          <h5 className="font-weight-normal">
-            Music Streaming App with Cloudinary
-          </h5>
+  return (
+    <>
+    <Navigation/>
+    <div className="container mx-auto bg-light w-50 p-5 mt-5">
+      
+      <form className='d-flex flex-column px-3 py-1 mx-auto' onSubmit={formik.handleSubmit}>
+      <h5 className="font-weight-normal my-4">
+        Fill this form to upload a song
+      </h5>
+        <div className="mb-3">
+          <MDBInput wrapperClass='mb-1' size="lg" label='Song Title' id='form1' type='text' name='title'
+            {...formik.getFieldProps('title')} />
+        </div>
+        <div className="mb-3">
+          <MDBInput wrapperClass='mb-1' size="lg" label='Artist Name' id='form1' type='text' name='artist_name'
+            {...formik.getFieldProps('artist_name')} />
+        </div>
+        <div className="mb-3 d-flex align-items-center">
+          <p className='m-0 p-0'>Upload Song</p>
           <Button
         id="btnUpload"
-        className="btn m-3"
-        onClick={() => openWidget()} // Updated
+        className="btn ms-4"
+        onClick={() => openWidgetToSong()} 
         variant="primary"
       >
-        Upload Song
+        Choose From Here
       </Button>
         </div>
-      );
-    } 
+        <div className="mb-3 d-flex align-items-center">
+          <p className='m-0 p-0'>Upload Song Thumbnail</p>
+          <Button
+        id="btnUpload"
+        className="btn ms-4"
+        onClick={() => openWidgetToThumbnail()} 
+        variant="primary"
+      >
+        Choose From Here
+      </Button>
+        </div>
+        <MDBBtn type='submit' className="mt-4 w-100 me-auto">Send</MDBBtn>
+      </form>
+          
+      {
+        success && (<div className='mt-3 mx-auto rounded bg-success w-50'>
+          <p className='text-center text-white p-2 m-0'>Uploaded Successfully</p>
+        </div>)
+      }
+      </div>
+      </>
+  );
+} 

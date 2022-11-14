@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import cartData from '../../data';
 import styles from '../../styles/CartItemsStyles.module.scss';
 
 const styles2 = {
@@ -38,9 +37,18 @@ const styles2 = {
     },
 };
 
-const CartItems = ({ customStyles, divStyle }) => {
+const CartItems = ({ customStyles, divStyle,item }) => {
     const [totalCal, setTotalCal] = useState(0);
-
+    console.log(item);
+    const cartData = [
+        {
+            productId: 1,
+            productName: item.title,
+            productImage: item.thumbnail,
+            productPrice: 50,
+            productDiscountPrice: 10
+        }
+    ]
     useEffect(() => {
         let total;
         cartData?.forEach((item) => {
