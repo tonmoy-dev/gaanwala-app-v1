@@ -12,8 +12,8 @@ function Banner() {
             <Carousel style={{ marginTop: "70px", backgroundColor: "black" }}>
                 <Carousel.Item >
                     <Image
-                        src="/rapCaviar.jpg"
-                        style={{ width: "100%", maxWidth: "600px", height: "500px", margin: "auto", display: "flex", justifyContent: "center" }}
+                        src="/Image/ellie.webp"
+                        style={{ width: "100%", maxWidth: "980px", height: "500px", margin: "auto", display: "flex", justifyContent: "center" }}
                         alt="First slide"
                         width={500}
                         height={500}
@@ -21,16 +21,16 @@ function Banner() {
                 </Carousel.Item>
                 <Carousel.Item >
                     <Image
-                        src="/carousel1.jfif"
-                        style={{ width: "100%", maxWidth: "600px", height: "500px", margin: "auto", display: "flex", justifyContent: "center" }} alt="First slide"
+                        src="/Image/carousel1.jfif"
+                        style={{ width: "100%", maxWidth: "980px", height: "500px", margin: "auto", display: "flex", justifyContent: "center" }} alt="First slide"
                         width={500}
                         height={500}
                     />
                 </Carousel.Item>
                 <Carousel.Item >
                     <Image
-                        src="/large.jfif"
-                        style={{ width: "100%", maxWidth: "600px", height: "500px", margin: "auto", display: "flex", justifyContent: "center" }} alt="First slide"
+                        src="/Image/large.jfif"
+                        style={{ width: "100%", maxWidth: "980px", height: "500px", margin: "auto", display: "flex", justifyContent: "center" }} alt="First slide"
                         width={500}
                         height={500}
                     />

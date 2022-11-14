@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/alt-text */
 import React, { useState, useRef, useEffect } from 'react'
 import styles from './Player.module.css'
 import { Container } from 'react-bootstrap';
@@ -9,23 +10,21 @@ import Image from 'next/image';
 
 
 
-
-
-function Player() {
+function Player({ item, showPlayer }) {
     const [isPlaying, setIsPlaying] = useState(false);
     const [duration, setDuration] = useState(0);
     const [currentTime, setCurrentTime] = useState(0);
 
     // references
-    const audioPlayer = useRef();   // reference our audio component
-    const progressBar = useRef();   // reference our progress bar
-    const animationRef = useRef();  // reference the animation
+    const audioPlayer = useRef(0);   // reference our audio component
+    const progressBar = useRef({});   // reference our progress bar
+    const animationRef = useRef(0);  // reference the animation
 
     useEffect(() => {
-        const seconds = Math.floor(audioPlayer.current.duration);
+        const seconds = Math.floor(audioPlayer?.current?.duration);
         setDuration(seconds);
         progressBar.current.max = seconds;
-    }, [audioPlayer?.current?.loadedmetadata, audioPlayer?.current?.readyState]);
+    }, [audioPlayer?.current?.loadedmetadata, audioPlayer?.current?.readyState, showPlayer]);
 
     const calculateTime = (secs) => {
         const minutes = Math.floor(secs / 60);
@@ -74,38 +73,45 @@ function Player() {
     }
 
     return (
-        <Container>
+        <Container className='fixed-bottom bg-dark'>
+            {showPlayer && (
+                <div className={styles.audioPlayer} style={{ height: "70px" }}>
+                    <div style={{ display: "flex", alignItem: "center" }}>
+                        <Image src={item.thumbnail}
+                            width={50}
+                            height={50}
+                            alt="Image"
+                            style={{ paddingRight: "10px" }} />
+                        <div style={{ lineHeight: "0.5" }}>
+                            <h4 style={{ color: "white" }}>{item.song_name}</h4>
+                            <p style={{ color: "white" }}>{item.artist_name}</p>
+                        </div>
+                    </div>
+                    <div className={styles.audio}>
+                        <audio ref={audioPlayer} src={item.audio_url} preload="metadata"></audio>
+                        <button className={styles.forwardBackward} onClick={backThirty}><MdSkipPrevious /></button>
+                        <button onClick={togglePlayPause} className={styles.playPause}>
+                            {isPlaying ? <FaPause /> : <FaPlay className={styles.play} />}
+                        </button>
+                        <button className={styles.forwardBackward} onClick={forwardThirty}><MdSkipNext /></button>
 
-            <div className={styles.audioPlayer}>
-                <div style={{ display: "flex", alignItem: "center" }}>
-                    <Image src="/rapCaviar.jpg" width={50} height={50} style={{ paddingRight: "10px" }} />
-                    <div style={{ lineHeight: "0.5" }}>
-                        <h4>Song Name</h4>
-                        <p>Artist Name</p>
+                        {/* current time */}
+                        <div className={styles.currentTime}>{calculateTime(currentTime)}</div>
+
+                        {/* progress bar */}
+                        <div>
+                            <input type="range" className={styles.progressBar} defaultValue="0" ref={progressBar} onChange={changeRange} />
+                        </div>
+
+                        {/* duration */}
+                        <div className={styles.duration}>{(duration) && calculateTime(duration)}</div>
                     </div>
                 </div>
-                <div className={styles.audio}>
-                    <audio ref={audioPlayer} src="https://cdn.simplecast.com/audio/cae8b0eb-d9a9-480d-a652-0defcbe047f4/episodes/af52a99b-88c0-4638-b120-d46e142d06d3/audio/500344fb-2e2b-48af-be86-af6ac341a6da/default_tc.mp3" preload="metadata"></audio>
-                    <button className={styles.forwardBackward} onClick={backThirty}><MdSkipPrevious /></button>
-                    <button onClick={togglePlayPause} className={styles.playPause}>
-                        {isPlaying ? <FaPause /> : <FaPlay className={styles.play} />}
-                    </button>
-                    <button className={styles.forwardBackward} onClick={forwardThirty}><MdSkipNext /></button>
+            )}
 
-                    {/* current time */}
-                    <div className={styles.currentTime}>{calculateTime(currentTime)}</div>
-
-                    {/* progress bar */}
-                    <div>
-                        <input type="range" className={styles.progressBar} defaultValue="0" ref={progressBar} onChange={changeRange} />
-                    </div>
-
-                    {/* duration */}
-                    <div className={styles.duration}>{(duration && !isNaN(duration)) && calculateTime(duration)}</div>
-                </div>
-            </div>
         </Container>
     )
 }
+
 
 export default Player

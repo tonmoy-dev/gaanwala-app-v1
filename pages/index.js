@@ -5,9 +5,22 @@ import Banner from '../src/Components/Carousel/Banner';
 import Navigation from '../src/Components/Navigation/Navigation';
 import Player from '../src/Components/Player/Player';
 import Releases from '../src/Components/Releases/Releases';
+import data from '../data/data.json'
+import { useEffect, useState } from "react";
 
-export default function Home({session}) {
+export default function Home({ session }) {
+  const [items, setItems] = useState(data);
+  const [item, setItem] = useState({});
+  const [showPlayer, setShowPlayer] = useState(false);
+
+  const handelMusicPlay = (e) => {
+    setItem(e);
+    setShowPlayer(true);
+    // console.log(e);
+  }
   return (
+
+
     <div >
       <Head>
         <title>GaanWala-Web App</title>
@@ -19,21 +32,22 @@ export default function Home({session}) {
         <Navigation session={session} />
         <Banner />
         <Releases />
-        <MusicCard />
+        <MusicCard items={items} handelMusicPlay={handelMusicPlay} />
+        {/* <DemoPlayer></DemoPlayer> */}
       </main>
 
       <footer style={{ marginTop: "60px" }}>
-        <Player />
+        <Player item={item} showPlayer={showPlayer} />
       </footer>
     </div>
   )
 }
 
-export async function getServerSideProps({ req }){
-    const session = await getSession({ req })
-  
+export async function getServerSideProps({ req }) {
+  const session = await getSession({ req })
+
   return {
     props: { session }
   };
-  
+
 };

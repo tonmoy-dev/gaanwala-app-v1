@@ -29,8 +29,10 @@ a {
   display: none !important;
 }
 
-/* nav */
-.navbar-dark .navbar-toggler-icon {
-  background-image: linear-gradient(0, 0, 0);
-  z-index: -1;
+/* responsive */
+@media (max-width: 992px) {
+}
+@media (max-width: 768px) {
+}
+@media (max-width: 576px) {
 }
