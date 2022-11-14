@@ -28,9 +28,9 @@ export default function Home({session}) {
     </div>
   )
 }
-
+                                                                                      
 export async function getServerSideProps({ req }){
-    const session = await getSession({ req })
+  const session = await getSession({ req })
   
   return {
     props: { session }
