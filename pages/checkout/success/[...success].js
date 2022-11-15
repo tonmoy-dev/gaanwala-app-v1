@@ -42,9 +42,9 @@ export default function Success ({session}){
     await fetch('http://localhost:3000/api/userplaylist', options)
       .then(res => res.json())
       .then((data) => {
+        console.log('item send');
         localStorage.removeItem('items');
-        setLoading(false)
-        // if (data) router.push('http://localhost:3000/login')
+        setLoading(false);
       })
   }
 
@@ -55,10 +55,10 @@ export default function Success ({session}){
         
         if (response?.data?.email) {
           handleUpdate(response?.data?.songs, item);
-          console.log('item updated');
+          
         }else{
           handlePost(item);
-          console.log('item send');
+          
         }
       })
   }
@@ -79,63 +79,12 @@ export default function Success ({session}){
         ]
       })
       .then((response) => {
+        console.log('item updated');
         localStorage.removeItem('items');
         setLoading(false)
       });
   }
 
-  // useEffect(() => {
-    
-  //   axios
-  //      .post(baseURL, {
-  //        email: session.user.email,
-  //        songs: [
-  //          {
-  //            _id: song._id,
-  //            title: song.title,
-  //            artist_name: song.artist_name,
-  //            thumbnail: song.thumbnail,
-  //            song_url: song.song_url
-  //          }
-  //        ]
-  //      })
-  //      .then((response) => {
-  //        console.log(response.data);
-  //        // localStorage.removeItem('items');
-  //      });
-  // },[song])
-  //  useEffect(()=>{
-
-  //   //
-  //   // if(playlistSongs){
-  //   //   axios
-  //   //   .put(`${baseURL}/${session.user.email}`, {
-  //   //     email: session.user.email,
-  //   //     songs: [
-  //   //       playlistSongs.songs,
-  //   //       {... song}
-  //   //     ]
-  //   //   })
-  //   //   .then((response) => {
-  //   //      console.log(response.data);
-  //   //     localStorage.removeItem('items');
-  //   //   });
-  //   //   }
-  //   // if(!playlistSongs){
-  //     axios
-  //      .post(baseURL, {
-  //        email: session.user.email,
-  //        songs: [
-  //          {... song}
-  //        ]
-  //      })
-  //      .then((response) => {
-  //        console.log(response.data);
-  //        // localStorage.removeItem('items');
-  //      });
-  //   // }
-
-  //   } ,[]);
     return (
         <>
             <Navigation session={session}/>
