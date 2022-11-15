@@ -14,7 +14,7 @@ export default async function handler(req, res) {
 	if(req.method === 'POST'){
 		if (!req.body) return res.status(404).json({ error: "" });
 		
-		const {email,songs } = req.body;
+		const {email,songs} = req.body;
 		const playlist = UserPlaylist2.create({ email, songs });
 		res.status(200).json(playlist);
 	}

@@ -4,11 +4,8 @@ import { getSession } from "next-auth/react";
 import { useEffect, useState } from 'react';
 import Navigation from "../../../src/Components/Navigation/Navigation";
 
-export default function Success ({session}){
-  // const [song, setSong] = useState({});
-  // const [playlistSongs, setPlaylistSongs] = useState([]);
+export default function Success({ session }) {
   const [isLoading, setLoading] = useState(false);
-  // const [email, setEmail] = useState();
 
   const baseURL = 'http://localhost:3000/api/userplaylist'
   
