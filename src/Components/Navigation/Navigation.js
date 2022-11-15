@@ -5,9 +5,11 @@ import React from 'react'
 import { Button, Container, Nav, Navbar } from 'react-bootstrap'
 
 function Navigation({ session }) {
+  // let { data: session } = useSession()
     function handleSignOut() {
         signOut()
     }
+
     return (
         <>
             <Navbar bg="dark" variant='dark' expand="lg" fixed="top">
@@ -24,21 +26,20 @@ function Navigation({ session }) {
                     <Navbar.Toggle aria-controls="basic-navbar-nav" />
                     <Navbar.Collapse id="basic-navbar-nav" className='items-center'>
                         <Nav className="justify-content-end" style={{ width: "100%", alignItems: "center" }}>
-                        <Button variant="btn btn-dark">
-                                <Link className="text-white" href={'/'}>
+                            <Link className="text-white btn btn-dark" href={'/'}>
                                 Home
-                                </Link>
-                            </Button>
-                        <Button variant="btn btn-dark">
-                                <Link className="text-white" href={'/uploadMusic'}>
-                                Upload
-                                </Link>
-                            </Button>
-                            {!session && (<Button variant="btn btn-dark">
-                                <Link className="text-white" href={'/login'}>
+                            </Link>
+                            {
+                                ((session?.user.email) === 'ganwalabd1@gmail.com') ? (
+                                    <Link className="text-white btn btn-dark" href={'/uploadMusic'}>
+                                        Upload
+                                    </Link>
+                                ) : ''
+                            }
+                            {!session && (
+                                <Link className="text-white btn btn-dark" href={'/login'}>
                                     Sign In
-                                </Link>
-                            </Button>)}
+                                </Link>)}
                             {session && (<Button variant="btn btn-dark" onClick={handleSignOut}>
                                 Sign Out
                             </Button>)

@@ -10,6 +10,7 @@ import PaymentInfo from './PaymentInfo';
 const CheckoutPage = ({item,setIsPurchase}) => {
     const [active, setActive] = useState(1);
     const [loading, setLoading] = useState(false);
+    const [itemPurchased, setItemPurchased] = useState(false);
     const [error, setError] = useState('');
     const [name, setName] = useState({
         firstName: '',
@@ -55,10 +56,14 @@ const CheckoutPage = ({item,setIsPurchase}) => {
             },
         });
     };
+      useEffect(()=>{
+        localStorage.removeItem('items');
+        localStorage.setItem('items', JSON.stringify(item));
+      },[itemPurchased])
 
     const onHandleCheckout = async () => {
         setLoading(true);
-        
+
         const SERVER_URL =
             process.env.REACT_APP_SERVER_URL || 'http://localhost:5000';
 
@@ -67,14 +72,16 @@ const CheckoutPage = ({item,setIsPurchase}) => {
         console.log(res.data);
         console.log(formData)
         if (res?.data) {
+            setItemPurchased(true);
             setLoading(false);
             setIsPurchase(true);
             window.location.replace(res.data);
 
         } else {
             alert('Checkout failed');
-        } 
+        }
     };
+
 
     useEffect(() => {
         setFormData({

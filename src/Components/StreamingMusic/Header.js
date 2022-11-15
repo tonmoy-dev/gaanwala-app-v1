@@ -4,7 +4,6 @@ import {
 } from 'mdb-react-ui-kit';
 import { useState } from 'react';
 import { Button } from "react-bootstrap";
-import Navigation from '../Navigation/Navigation';
 
 export default function Header() {
   const [songUrl, setSongUrl] = useState('');
@@ -33,7 +32,7 @@ export default function Header() {
             }
           }
         );
-        widget.open(); 
+        widget.open();
     };
     const openWidgetToThumbnail = () => {
         // create the widget
@@ -49,9 +48,9 @@ export default function Header() {
             }
           }
         );
-        widget.open(); 
+        widget.open();
   };
-  
+
     async function onSubmit({title,artist_name}) {
       const options = {
         method: "POST",
@@ -73,9 +72,8 @@ export default function Header() {
 
   return (
     <>
-    <Navigation/>
     <div className="container mx-auto bg-light w-50 p-5 mt-5">
-      
+
       <form className='d-flex flex-column px-3 py-1 mx-auto' onSubmit={formik.handleSubmit}>
       <h5 className="font-weight-normal my-4">
         Fill this form to upload a song
@@ -93,7 +91,7 @@ export default function Header() {
           <Button
         id="btnUpload"
         className="btn ms-4"
-        onClick={() => openWidgetToSong()} 
+        onClick={() => openWidgetToSong()}
         variant="primary"
       >
         Choose From Here
@@ -104,7 +102,7 @@ export default function Header() {
           <Button
         id="btnUpload"
         className="btn ms-4"
-        onClick={() => openWidgetToThumbnail()} 
+        onClick={() => openWidgetToThumbnail()}
         variant="primary"
       >
         Choose From Here
@@ -112,7 +110,7 @@ export default function Header() {
         </div>
         <MDBBtn type='submit' className="mt-4 w-100 me-auto">Send</MDBBtn>
       </form>
-          
+
       {
         success && (<div className='mt-3 mx-auto rounded bg-success w-50'>
           <p className='text-center text-white p-2 m-0'>Uploaded Successfully</p>
@@ -121,4 +119,4 @@ export default function Header() {
       </div>
       </>
   );
-} 
+}

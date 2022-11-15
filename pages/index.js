@@ -15,7 +15,8 @@ export default function Home({ session }) {
   const [item, setItem] = useState({});
   const [showPlayer, setShowPlayer] = useState(false);
   const [isPurchase, setIsPurchase] = useState(false);
-  
+  const [isLoading, setLoading] = useState(false)
+
   // purchase modal
   const [centredModal, setCentredModal] = useState(false);
   const showToggle = () => setCentredModal(!centredModal);
@@ -25,7 +26,7 @@ export default function Home({ session }) {
 
 
   // const [musicList, setMusicList] = useState([]);
-  const [isLoading, setLoading] = useState(false)
+
 
   const getData = () => {
     setLoading(true);
