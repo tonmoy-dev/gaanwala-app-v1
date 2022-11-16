@@ -11,7 +11,7 @@ function MusicCard({ handelMusicPlay, isLoading, items,showToggle }) {
             {isLoading && <div>Loading......</div>}
             {
                 !isLoading &&
-                items.map((dt,index) => (
+                items?.map((dt,index) => (
                     <Card onClick={() => handelMusicPlay(dt)} key={index} style={{ width: '13rem', marginTop: "40px" }} className={styles.card}>
                         <Image onClick={showToggle}
                             src={dt?.thumbnail}
@@ -20,7 +20,7 @@ function MusicCard({ handelMusicPlay, isLoading, items,showToggle }) {
                             height={208}
                             style={{ borderRadius: "15px" }} />
                         <div style={{ lineHeight: ".5", marginTop: "10px" }}>
-                            <p style={{ color: "red", marginTop: "10px", fontSize: "20px", fontWeight: "bold" }}>{dt.title}</p>
+                            <p style={{ color: "red", marginTop: "10px", fontSize: "20px", fontWeight: "bold" }}>{dt?.title}</p>
                             <p style={{ color: "red", marginTop: "10px", fontSize: "15px", fontWeight: "bold" }}>{dt?.artist_name}</p>
                         </div>
                     </Card>

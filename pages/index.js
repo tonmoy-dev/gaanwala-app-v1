@@ -1,7 +1,6 @@
-import axios from 'axios';
 import { getSession } from "next-auth/react";
 import Head from 'next/head';
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import MusicCard from '../src/Components/Card/MusicCard';
 import Banner from '../src/Components/Carousel/Banner';
 import CheckoutModal from '../src/Components/Checkout/CheckoutModal';
@@ -10,8 +9,8 @@ import PurchaseModal from "../src/Components/Payment/PurchaseModal";
 import Player from '../src/Components/Player/Player';
 import Releases from '../src/Components/Releases/Releases';
 
-export default function Home({ session }) {
-  const [items, setItems] = useState([]);
+export default function Home({ session,data }) {
+  const [items, setItems] = useState(data);
   const [item, setItem] = useState({});
   const [showPlayer, setShowPlayer] = useState(false);
   const [isPurchase, setIsPurchase] = useState(false);
@@ -24,7 +23,7 @@ export default function Home({ session }) {
   const [centredModal2, setCentredModal2] = useState(false);
   const showToggle2 = () => setCentredModal2(!centredModal2);
 
-  const getData = () => {
+  /* const getData = () => {
     setLoading(true);
     axios.get(`${process.env.BASE_URL}/api/uploads/audio`)
       .then((response) => {
@@ -32,8 +31,8 @@ export default function Home({ session }) {
         setLoading(false)
       })
   }
-
-  useEffect(() => getData(), []);
+  
+  useEffect(() => getData(), []); */
 
   const handelMusicPlay = (e) => {
     setItem(e);
@@ -69,8 +68,12 @@ export default function Home({ session }) {
 export async function getServerSideProps({ req }) {
   const session = await getSession({ req })
 
+  const res = await fetch(`${process.env.BASE_URL}/api/uploads/audio`)
+  const data = await res.json()
+
   return {
-    props: { session }
+    props: { session,data }
   };
 
 };
+

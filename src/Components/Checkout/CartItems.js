@@ -43,8 +43,8 @@ const CartItems = ({ customStyles, divStyle,item }) => {
     const cartData = [
         {
             productId: 1,
-            productName: item.title,
-            productImage: item.thumbnail,
+            productName: item?.title,
+            productImage: item?.thumbnail,
             productPrice: 50,
             productDiscountPrice: 10
         }

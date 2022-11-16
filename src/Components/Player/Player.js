@@ -81,12 +81,12 @@ function Player({ item, showPlayer, isPurchase }) {
                             alt="Image"
                             style={{ paddingRight: "10px" }} />
                         <div style={{ lineHeight: "0.5" }}>
-                            <h4 style={{ color: "white" }}>{item.title}</h4>
+                            <h4 style={{ color: "white" }}>{item?.title}</h4>
                             <p style={{ color: "white" }}>{item?.artist_name}</p>
                         </div>
                     </div>
                     <div className={styles.audio}>
-                        <audio ref={audioPlayer} src={item.url} preload="metadata"></audio>
+                        <audio ref={audioPlayer} src={item?.url} preload="metadata"></audio>
                         <button className={styles.forwardBackward} onClick={backThirty}><MdSkipPrevious /></button>
                         <button onClick={togglePlayPause} className={styles.playPause}>
                             {isPlaying ? <FaPause /> : <FaPlay />}
@@ -104,7 +104,7 @@ function Player({ item, showPlayer, isPurchase }) {
                         {/* duration */}
                         <div className={styles.duration}>{(duration) && calculateTime(duration)}</div>
                     </div>
-                    <a href={item.url} download={item.title}><MdDownloadForOffline style={{ color: "white", fontSize: "30px" }} />  </a>
+                    <a href={item?.url} download={item?.title}><MdDownloadForOffline style={{ color: "white", fontSize: "30px" }} />  </a>
                 </div>
             )}
 
