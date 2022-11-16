@@ -6,56 +6,41 @@ import Navigation from "../../../src/Components/Navigation/Navigation";
 
 export default function Success({ session }) {
   const [isLoading, setLoading] = useState(false);
-  
-  const baseURL = `${process.env.BASE_URL}/api/userplaylist`;
-  
+
+  const baseURL = `${process.env.BASE_URL}/api/playlist`;
+
   useEffect(() => {
     setLoading(true);
     const item = JSON.parse(localStorage.getItem('items'));
-    // if (item) {
-    //  setSong(item);
-    // }
-    handleGet(item);
+    item && handleGet(item);
   }, []);
 
-  async function handlePost(item) { 
-    const options = {
-      method: "POST",
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        // _id: 1,
-        email: session.user.email,
+  async function handlePost(item) {
+    const data = {
+      email: session.user.email,
          songs: [
            {
-             _id: item?._id,
              title: item?.title,
              artist_name: item?.artist_name,
              thumbnail: item?.thumbnail,
              song_url: item?.song_url
            }
          ]
-      })
     }
-    await fetch(`${baseURL}`, options)
-      .then(res => res.json())
-      .then((data) => {
-        console.log('item send');
-        localStorage.removeItem('items');
-        setLoading(false);
-      })
+    axios.post(`${baseURL}`, data).then((response) => {
+      if(response.data.insertedId) {console.log('item send')};
+      localStorage.removeItem('items');
+      setLoading(false);
+    });
   }
 
-  function handleGet(item) { 
+  function handleGet(item) {
     axios.get(`${baseURL}?email=${session.user.email}`)
       .then((response) => {
-        // setPlaylistSongs(response?.data?.songs);
-        
         if (response?.data?.email) {
           handleUpdate(response?.data?.songs, item);
-          
         }else{
           handlePost(item);
-          
         }
       })
   }
@@ -76,7 +61,7 @@ export default function Success({ session }) {
         ]
       })
       .then((response) => {
-        console.log('item updated');
+        if(response.data.modifiedCount) {console.log('item updated')};
         localStorage.removeItem('items');
         setLoading(false)
       });
@@ -89,7 +74,6 @@ export default function Success({ session }) {
             <div className="p-5 bg-light text-center">
               <p>payment succesfull</p>
             </div>
-
         </div>
         </>
     )

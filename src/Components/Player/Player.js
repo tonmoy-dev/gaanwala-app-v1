@@ -6,17 +6,15 @@ import { FaPause, FaPlay } from "react-icons/fa";
 import { MdDownloadForOffline, MdSkipNext, MdSkipPrevious } from "react-icons/md";
 import styles from './Player.module.css';
 
-
-
 function Player({ item, showPlayer, isPurchase }) {
     const [isPlaying, setIsPlaying] = useState(false);
-    const [duration, setDuration] = useState(0);
-    const [currentTime, setCurrentTime] = useState(0);
+    const [duration, setDuration] = useState('');
+    const [currentTime, setCurrentTime] = useState('');
 
     // references
-    const audioPlayer = useRef(0);   // reference our audio component
+    const audioPlayer = useRef('');   // reference our audio component
     const progressBar = useRef({});   // reference our progress bar
-    const animationRef = useRef(0);  // reference the animation
+    const animationRef = useRef('');  // reference the animation
 
     useEffect(() => {
         const seconds = Math.floor(audioPlayer?.current?.duration);
@@ -86,7 +84,7 @@ function Player({ item, showPlayer, isPurchase }) {
                         </div>
                     </div>
                     <div className={styles.audio}>
-                        <audio ref={audioPlayer} src={item?.url} preload="metadata"></audio>
+                        <audio ref={audioPlayer} src={item?.song_url} preload="metadata"></audio>
                         <button className={styles.forwardBackward} onClick={backThirty}><MdSkipPrevious /></button>
                         <button onClick={togglePlayPause} className={styles.playPause}>
                             {isPlaying ? <FaPause /> : <FaPlay />}
@@ -102,9 +100,9 @@ function Player({ item, showPlayer, isPurchase }) {
                         </div>
 
                         {/* duration */}
-                        <div className={styles.duration}>{(duration) && calculateTime(duration)}</div>
+                        { (duration) && (<div className={styles.duration}>{ calculateTime(duration)}</div>)}
                     </div>
-                    <a href={item?.url} download={item?.title}><MdDownloadForOffline style={{ color: "white", fontSize: "30px" }} />  </a>
+                    <a href={item?.song_url} target="_blank" download={item?.title}><MdDownloadForOffline style={{ color: "white", fontSize: "30px" }} />  </a>
                 </div>
             )}
 

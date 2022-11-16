@@ -8,10 +8,12 @@ import Navigation from '../src/Components/Navigation/Navigation';
 import PurchaseModal from "../src/Components/Payment/PurchaseModal";
 import Player from '../src/Components/Player/Player';
 import Releases from '../src/Components/Releases/Releases';
+import UserPlaylist from '../src/Components/UserPlaylist/UserPlaylist';
 
-export default function Home({ session,data }) {
+export default function Home({ session,data,userData }) {
   const [items, setItems] = useState(data);
   const [item, setItem] = useState({});
+  const [playlist, setPlaylist] = useState(userData?.songs);
   const [showPlayer, setShowPlayer] = useState(false);
   const [isPurchase, setIsPurchase] = useState(false);
   const [isLoading, setLoading] = useState(false)
@@ -23,25 +25,14 @@ export default function Home({ session,data }) {
   const [centredModal2, setCentredModal2] = useState(false);
   const showToggle2 = () => setCentredModal2(!centredModal2);
 
-  /* const getData = () => {
-    setLoading(true);
-    axios.get(`${process.env.BASE_URL}/api/uploads/audio`)
-      .then((response) => {
-        setItems(response.data)
-        setLoading(false)
-      })
-  }
-  
-  useEffect(() => getData(), []); */
-
   const handelMusicPlay = (e) => {
     setItem(e);
-    setShowPlayer(false);
+    setShowPlayer(true);
+    setIsPurchase(true);
     // console.log(e);
   }
+
   return (
-
-
     <div >
       <Head>
         <title>GaanWala-Web App</title>
@@ -53,9 +44,10 @@ export default function Home({ session,data }) {
         <Navigation session={session} />
         <Banner />
         <Releases />
-        <MusicCard items={items} handelMusicPlay={handelMusicPlay} isLoading={isLoading} showToggle={showToggle} />
+        <MusicCard items={items} isLoading={isLoading} showToggle={showToggle} />
         <PurchaseModal showToggle={showToggle} centredModal={centredModal} setCentredModal={setCentredModal} showToggle2={showToggle2} />
         <CheckoutModal showToggle2={showToggle2} centredModal2={centredModal2} setCentredModal2={setCentredModal2} item={item} setIsPurchase={setIsPurchase} />
+        <UserPlaylist playlist={playlist} handelMusicPlay={handelMusicPlay}/>
       </main>
 
       <footer style={{ marginTop: "60px" }}>
@@ -71,9 +63,14 @@ export async function getServerSideProps({ req }) {
   const res = await fetch(`${process.env.BASE_URL}/api/uploads/audio`)
   const data = await res.json()
 
+  const res2 = await fetch(`${process.env.BASE_URL}/api/playlist?email=${session?.user?.email}`)
+  const userData = await res2.json();
+
   return {
-    props: { session,data }
+    props: {
+      session,
+      data,
+      userData }
   };
 
 };
-
