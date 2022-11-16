@@ -8,13 +8,13 @@ import styles from './Player.module.css';
 
 function Player({ item, showPlayer, isPurchase }) {
     const [isPlaying, setIsPlaying] = useState(false);
-    const [duration, setDuration] = useState('');
-    const [currentTime, setCurrentTime] = useState('');
+    const [duration, setDuration] = useState(0);
+    const [currentTime, setCurrentTime] = useState(0);
 
     // references
-    const audioPlayer = useRef('');   // reference our audio component
+    const audioPlayer = useRef(0);   // reference our audio component
     const progressBar = useRef({});   // reference our progress bar
-    const animationRef = useRef('');  // reference the animation
+    const animationRef = useRef(0);  // reference the animation
 
     useEffect(() => {
         const seconds = Math.floor(audioPlayer?.current?.duration);
@@ -43,7 +43,7 @@ function Player({ item, showPlayer, isPurchase }) {
     }
 
     const whilePlaying = () => {
-        progressBar.current.value = audioPlayer.current.currentTime;
+        progressBar.current.value = audioPlayer?.current?.currentTime;
         changePlayerCurrentTime();
         animationRef.current = requestAnimationFrame(whilePlaying);
     }

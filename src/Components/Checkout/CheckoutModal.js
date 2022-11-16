@@ -7,7 +7,7 @@ import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import CheckoutPage from './CheckoutPage';
 
-export default function App({item,showToggle2,centredModal2,setCentredModal2,setIsPurchase}) {
+export default function App({item2,showToggle2,centredModal2,setCentredModal2,setIsPurchase}) {
     const [isBrowser, setIsBrowser] = useState(false);
     const router = useRouter();
     const [response, setResponse] = useState('');
@@ -15,7 +15,7 @@ export default function App({item,showToggle2,centredModal2,setCentredModal2,set
 
     useEffect(() => {
         setIsBrowser(typeof window !== "undefined");
-    });
+    },[]);
 
     useEffect(() => {
         if (path && path === 'success') setResponse('success');
@@ -76,7 +76,7 @@ export default function App({item,showToggle2,centredModal2,setCentredModal2,set
                                       </div>
                                   )}
 
-                                  <CheckoutPage item={item} setIsPurchase={setIsPurchase} />
+                                  <CheckoutPage item2={item2} setIsPurchase={setIsPurchase} />
                               </>
                           </MDBModalBody>
                           <MDBModalFooter>

@@ -7,7 +7,7 @@ import CartItems from './CartItems';
 import CustomerInfo from './CustomerInfo';
 import PaymentInfo from './PaymentInfo';
 
-const CheckoutPage = ({item,setIsPurchase}) => {
+const CheckoutPage = ({item2,setIsPurchase}) => {
     const [active, setActive] = useState(1);
     const [loading, setLoading] = useState(false);
     const [itemPurchased, setItemPurchased] = useState(false);
@@ -58,16 +58,16 @@ const CheckoutPage = ({item,setIsPurchase}) => {
     };
       useEffect(()=>{
         localStorage.removeItem('items');
-        localStorage.setItem('items', JSON.stringify(item));
-      },[itemPurchased,item])
+        localStorage.setItem('items', JSON.stringify(item2));
+      },[itemPurchased,item2])
 
     const onHandleCheckout = async () => {
         setLoading(true);
 
         const res = await axios.post(`${process.env.SERVER_BASE_URL}/api/payment/checkout`, formData);
-        console.log(res);
-        console.log(res.data);
-        console.log(formData)
+        // console.log(res);
+        // console.log(res.data);
+        // console.log(formData)
         if (res?.data) {
             setItemPurchased(true);
             setLoading(false);
@@ -88,7 +88,7 @@ const CheckoutPage = ({item,setIsPurchase}) => {
                 cusName: `${name.firstName} ${name.lastName}`,
             },
         });
-    }, [name,formData]);
+    }, [name]);
 
     return (
         <section className='bg-light'>
@@ -105,7 +105,7 @@ const CheckoutPage = ({item,setIsPurchase}) => {
                         Order Summary
                     </h3>
                         <CartItems
-                            item={item}
+                            item2={item2}
                         checkoutBtn={false}
                         customStyles={{
                             boxShadow: 'none',

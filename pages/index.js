@@ -13,6 +13,7 @@ import UserPlaylist from '../src/Components/UserPlaylist/UserPlaylist';
 export default function Home({ session,data,userData }) {
   const [items, setItems] = useState(data);
   const [item, setItem] = useState({});
+  const [item2, setItem2] = useState({});
   const [playlist, setPlaylist] = useState(userData?.songs);
   const [showPlayer, setShowPlayer] = useState(false);
   const [isPurchase, setIsPurchase] = useState(false);
@@ -21,10 +22,12 @@ export default function Home({ session,data,userData }) {
   // purchase modal
   const [centredModal, setCentredModal] = useState(false);
   const showToggle = () => setCentredModal(!centredModal);
-
   const [centredModal2, setCentredModal2] = useState(false);
   const showToggle2 = () => setCentredModal2(!centredModal2);
 
+  const handelMusicPlay2 = (e) => {
+    setItem2(e);
+  }
   const handelMusicPlay = (e) => {
     setItem(e);
     setShowPlayer(true);
@@ -44,9 +47,9 @@ export default function Home({ session,data,userData }) {
         <Navigation session={session} />
         <Banner />
         <Releases />
-        <MusicCard items={items} isLoading={isLoading} showToggle={showToggle} />
+        <MusicCard items={items} showToggle={showToggle} isLoading={isLoading} handelMusicPlay2={handelMusicPlay2} />
         <PurchaseModal showToggle={showToggle} centredModal={centredModal} setCentredModal={setCentredModal} showToggle2={showToggle2} />
-        <CheckoutModal showToggle2={showToggle2} centredModal2={centredModal2} setCentredModal2={setCentredModal2} item={item} setIsPurchase={setIsPurchase} />
+        <CheckoutModal showToggle2={showToggle2} centredModal2={centredModal2} setCentredModal2={setCentredModal2} item2={item2} setIsPurchase={setIsPurchase} />
         <UserPlaylist playlist={playlist} handelMusicPlay={handelMusicPlay}/>
       </main>
 
@@ -70,7 +73,8 @@ export async function getServerSideProps({ req }) {
     props: {
       session,
       data,
-      userData }
+      userData
+     }
   };
 
 };

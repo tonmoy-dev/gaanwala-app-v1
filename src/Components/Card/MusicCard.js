@@ -4,7 +4,7 @@ import { Card, Container } from 'react-bootstrap'
 import styles from './Card.module.css'
 
 
-function MusicCard({ handelMusicPlay, isLoading, items,showToggle }) {
+function MusicCard({ handelMusicPlay2, isLoading, items,showToggle }) {
 
     return (
         <Container style={{ display: "flex", justifyContent: "space-around", flexWrap: "wrap", marginBottom: "120px" }}>
@@ -12,8 +12,9 @@ function MusicCard({ handelMusicPlay, isLoading, items,showToggle }) {
             {
                 !isLoading &&
                 items?.map((dt,index) => (
-                    <Card onClick={() => handelMusicPlay(dt)} key={index} style={{ width: '13rem', marginTop: "40px" }} className={styles.card}>
-                        <Image onClick={showToggle}
+                  <div onClick={showToggle} key={index}>
+                    <Card onClick={() => handelMusicPlay2(dt)} style={{ width: '13rem', marginTop: "40px" }} className={styles.card}>
+                        <Image
                             src={dt?.thumbnail}
                             alt="Picture "
                             width={208}
@@ -24,7 +25,7 @@ function MusicCard({ handelMusicPlay, isLoading, items,showToggle }) {
                             <p style={{ color: "red", marginTop: "10px", fontSize: "15px", fontWeight: "bold" }}>{dt?.artist_name}</p>
                         </div>
                     </Card>
-
+                    </div>
                 ))
             }
 

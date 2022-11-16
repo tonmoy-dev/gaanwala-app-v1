@@ -10,9 +10,7 @@ const PurchaseModal = ({centredModal,setCentredModal,showToggle,showToggle2}) =>
   const [isBrowser, setIsBrowser] = useState(false);
   useEffect(() => {
       setIsBrowser(typeof window !== "undefined");
-  });
-
-
+  },[]);
 
   return (
     <>

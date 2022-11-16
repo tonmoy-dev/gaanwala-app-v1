@@ -37,8 +37,9 @@ async function onSubmit(values,{resetForm}){
   // Google Handler function
   async function handleGoogleSignin(){
     signIn('google', { callbackUrl : `${process.env.BASE_URL}` })
+    // signIn('google', { callbackUrl : 'http://localhost:3000' })
   };
-  
+
   return (
     <Layout>
       <Head>
@@ -46,7 +47,7 @@ async function onSubmit(values,{resetForm}){
       </Head>
 
       <section className='w-100 mx-auto d-flex flex-column bg-light p-2 rounded'>
-        <form className='d-flex flex-column px-3 py-2' onSubmit={formik.handleSubmit}>    
+        <form className='d-flex flex-column px-3 py-2' onSubmit={formik.handleSubmit}>
           <div className="text-center ">
             <p className="h5 fw-normal mb-3">Continue with</p>
             <div className='d-flex justify-content-evenly mx-auto' style={{ width: '30%' }}>

@@ -12,7 +12,7 @@ export default function Success({ session }) {
     setLoading(true);
     const item = JSON.parse(localStorage.getItem('items'));
     item && handleGet(item);
-  });
+  },[]);
 
   async function handlePost(item) {
     const data = {
