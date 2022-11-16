@@ -5,6 +5,10 @@ const nextConfig = {
   },
   reactStrictMode: true,
   swcMinify: true,
+  env: {
+    BASE_URL: process.env.CLIENT_URL,
+    SERVER_BASE_URL: process.env.SERVER_URL,
+  },
 }
 
 module.exports = nextConfig

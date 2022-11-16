@@ -36,7 +36,7 @@ async function onSubmit(values,{resetForm}){
 
   // Google Handler function
   async function handleGoogleSignin(){
-    signIn('google', { callbackUrl : "http://localhost:3000"})
+    signIn('google', { callbackUrl : `${process.env.BASE_URL}` })
   };
   
   return (

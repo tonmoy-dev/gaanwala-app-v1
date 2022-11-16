@@ -1,19 +1,19 @@
 import { getSession } from "next-auth/react";
 import Script from 'next/script';
-import { Helmet } from "react-helmet";
+// import { Helmet } from "react-helmet";
 import Navigation from '../src/Components/Navigation/Navigation';
 import Header from "../src/Components/StreamingMusic/Header";
 
 const uploadMusic = ({session}) => {
     return (
         <div>
-            <Helmet>
+            {/* <Helmet> */}
                     <meta charSet="utf-8" />
                     <Script
                         src="https://widget.Cloudinary.com/v2.0/global/all.js"
                         type="text/javascript"
                     ></Script>
-            </Helmet>
+            {/* </Helmet> */}
             <Navigation session={session} />
             <Header/>
         </div>

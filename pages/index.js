@@ -24,13 +24,9 @@ export default function Home({ session }) {
   const [centredModal2, setCentredModal2] = useState(false);
   const showToggle2 = () => setCentredModal2(!centredModal2);
 
-
-  // const [musicList, setMusicList] = useState([]);
-
-
   const getData = () => {
     setLoading(true);
-    axios.get('http://localhost:3000/api/uploads/audio')
+    axios.get(`/api/uploads/audio`)
       .then((response) => {
         setItems(response.data)
         setLoading(false)

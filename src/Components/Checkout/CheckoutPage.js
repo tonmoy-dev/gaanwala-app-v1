@@ -64,10 +64,7 @@ const CheckoutPage = ({item,setIsPurchase}) => {
     const onHandleCheckout = async () => {
         setLoading(true);
 
-        const SERVER_URL =
-            process.env.REACT_APP_SERVER_URL || 'http://localhost:5000';
-
-        const res = await axios.post(`${SERVER_URL}/api/payment/checkout`, formData);
+        const res = await axios.post(`${process.env.SERVER_BASE_URL}/api/payment/checkout`, formData);
         console.log(res);
         console.log(res.data);
         console.log(formData)

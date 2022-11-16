@@ -6,8 +6,8 @@ import Navigation from "../../../src/Components/Navigation/Navigation";
 
 export default function Success({ session }) {
   const [isLoading, setLoading] = useState(false);
-
-  const baseURL = 'http://localhost:3000/api/userplaylist'
+  
+  const baseURL = `/api/userplaylist`;
   
   useEffect(() => {
     setLoading(true);
@@ -36,7 +36,7 @@ export default function Success({ session }) {
          ]
       })
     }
-    await fetch('http://localhost:3000/api/userplaylist', options)
+    await fetch(`${baseURL}`, options)
       .then(res => res.json())
       .then((data) => {
         console.log('item send');
@@ -46,7 +46,7 @@ export default function Success({ session }) {
   }
 
   function handleGet(item) { 
-    axios.get(`http://localhost:3000/api/userplaylist?email=${session.user.email}`)
+    axios.get(`${baseURL}?email=${session.user.email}`)
       .then((response) => {
         // setPlaylistSongs(response?.data?.songs);
         
