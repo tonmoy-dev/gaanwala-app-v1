@@ -59,7 +59,7 @@ const CheckoutPage = ({item,setIsPurchase}) => {
       useEffect(()=>{
         localStorage.removeItem('items');
         localStorage.setItem('items', JSON.stringify(item));
-      },[itemPurchased])
+      },[itemPurchased,item])
 
     const onHandleCheckout = async () => {
         setLoading(true);
@@ -88,7 +88,7 @@ const CheckoutPage = ({item,setIsPurchase}) => {
                 cusName: `${name.firstName} ${name.lastName}`,
             },
         });
-    }, [name]);
+    }, [name,formData]);
 
     return (
         <section className='bg-light'>

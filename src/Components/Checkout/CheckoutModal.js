@@ -15,7 +15,7 @@ export default function App({item,showToggle2,centredModal2,setCentredModal2,set
 
     useEffect(() => {
         setIsBrowser(typeof window !== "undefined");
-    }, []);
+    });
 
     useEffect(() => {
         if (path && path === 'success') setResponse('success');
@@ -88,7 +88,7 @@ export default function App({item,showToggle2,centredModal2,setCentredModal2,set
                       </MDBModalContent>
                   </MDBModalDialog>
               </MDBModal>
-            )   
+            )
             : <div>loading...</div>
           }
         </>

@@ -102,7 +102,7 @@ function Player({ item, showPlayer, isPurchase }) {
                         {/* duration */}
                         { (duration) && (<div className={styles.duration}>{ calculateTime(duration)}</div>)}
                     </div>
-                    <a href={item?.song_url} target="_blank" download={item?.title}><MdDownloadForOffline style={{ color: "white", fontSize: "30px" }} />  </a>
+                    <a href={item?.song_url} download={item?.title}><MdDownloadForOffline style={{ color: "white", fontSize: "30px" }} />  </a>
                 </div>
             )}
 

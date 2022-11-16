@@ -56,7 +56,7 @@ const CartItems = ({ customStyles, divStyle,item }) => {
         });
 
         setTotalCal(total);
-    }, []);
+    });
 
     return (
         <>

@@ -1,4 +1,3 @@
-// import axios from 'axios';
 import axios from "axios";
 import { getSession } from "next-auth/react";
 import { useEffect, useState } from 'react';
@@ -13,7 +12,7 @@ export default function Success({ session }) {
     setLoading(true);
     const item = JSON.parse(localStorage.getItem('items'));
     item && handleGet(item);
-  }, []);
+  });
 
   async function handlePost(item) {
     const data = {
