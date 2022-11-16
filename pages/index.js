@@ -26,7 +26,7 @@ export default function Home({ session }) {
 
   const getData = () => {
     setLoading(true);
-    axios.get(`/api/uploads/audio`)
+    axios.get(`${process.env.BASE_URL}/api/uploads/audio`)
       .then((response) => {
         setItems(response.data)
         setLoading(false)

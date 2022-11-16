@@ -64,7 +64,7 @@ export default function Header() {
           song_url: songUrl,
         })
       }
-      await fetch(`/api/uploads/audio`, options)
+      await fetch(`${process.env.BASE_URL}/api/uploads/audio`, options)
         .then(res => res.json())
         .then((data) => {
           resetForm();

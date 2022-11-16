@@ -27,7 +27,7 @@ async function onSubmit(values,{resetForm}){
 		headers: { 'Content-Type': 'application/json' },
 		body: JSON.stringify(values)
 	}
-	await fetch(`/api/auth/signup`, options)
+	await fetch(`${process.env.BASE_URL}/api/auth/signup`, options)
 		.then(res => res.json())
 		.then((data) => {
 			resetForm();

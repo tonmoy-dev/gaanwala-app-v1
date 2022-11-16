@@ -7,7 +7,7 @@ import Navigation from "../../../src/Components/Navigation/Navigation";
 export default function Success({ session }) {
   const [isLoading, setLoading] = useState(false);
   
-  const baseURL = `/api/userplaylist`;
+  const baseURL = `${process.env.BASE_URL}/api/userplaylist`;
   
   useEffect(() => {
     setLoading(true);
