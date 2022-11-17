@@ -9,6 +9,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import login_validate from '../src/features/validation/validate';
 import Layout from '../src/layouts/layout';
+import GoogleButton from 'react-google-button'
 
 export default function Login() {
   const router = useRouter()
@@ -21,22 +22,22 @@ export default function Login() {
     onSubmit
   });
 
-async function onSubmit(values,{resetForm}){
+  async function onSubmit(values, { resetForm }) {
     // console.log(values)
-  const status = await signIn('credentials', {
-    redirect: false,
-    email: values.email,
-    password: values.password,
-    callbackUrl: "/"
-  });
+    const status = await signIn('credentials', {
+      redirect: false,
+      email: values.email,
+      password: values.password,
+      callbackUrl: "/"
+    });
     resetForm();
 
-  if (status.ok) router.push(status.url)
+    if (status.ok) router.push(status.url)
   };
 
   // Google Handler function
-  async function handleGoogleSignin(){
-    signIn('google', { callbackUrl : `${process.env.BASE_URL}` })
+  async function handleGoogleSignin() {
+    signIn('google', { callbackUrl: `${process.env.BASE_URL}` })
     // signIn('google', { callbackUrl : 'http://localhost:3000' })
   };
 
@@ -47,18 +48,20 @@ async function onSubmit(values,{resetForm}){
       </Head>
 
       <section className='w-100 mx-auto d-flex flex-column bg-light p-2 rounded'>
-        <form className='d-flex flex-column px-3 py-2' onSubmit={formik.handleSubmit}>
+        <form className='d-flex flex-column  py-2' onSubmit={formik.handleSubmit}>
           <div className="text-center ">
-            <p className="h5 fw-normal mb-3">Continue with</p>
-            <div className='d-flex justify-content-evenly mx-auto' style={{ width: '30%' }}>
+            {/* <p className="h5 fw-normal mb-3">Continue with</p> */}
+            <div className='d-flex justify-content-evenly mx-auto'>
               <MDBBtn tag='a' color='none' className='m-1' style={{ color: '#1266f1' }}>
-                <MDBIcon fab icon='facebook-f' size="md" />
+                {/* <MDBIcon fab icon='facebook-f' size="md" /> */}
               </MDBBtn>
-              <MDBBtn type='button' onClick={handleGoogleSignin} tag='a' color='none' className='m-1' style={{ color: '#1266f1' }}>
-                <MDBIcon fab icon='google' size="md" />
-              </MDBBtn>
+              <GoogleButton
+                type="light"
+                onClick={handleGoogleSignin}
+              />
+
               <MDBBtn tag='a' color='none' className='m-1' style={{ color: '#1266f1' }}>
-                <MDBIcon fab icon='twitter' size="md" />
+                {/* <MDBIcon fab icon='twitter' size="md" /> */}
               </MDBBtn>
             </div>
             <p className="text-center mt-3">Or</p>
@@ -83,6 +86,6 @@ async function onSubmit(values,{resetForm}){
           </Link> now.</p>
         </form>
       </section>
-    </Layout>
+    </Layout >
   );
 };

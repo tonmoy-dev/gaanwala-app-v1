@@ -10,7 +10,7 @@ import Player from '../src/Components/Player/Player';
 import Releases from '../src/Components/Releases/Releases';
 import UserPlaylist from '../src/Components/UserPlaylist/UserPlaylist';
 
-export default function Home({ session,data,userData }) {
+export default function Home({ session, data, userData }) {
   const [items, setItems] = useState(data);
   const [item, setItem] = useState({});
   const [item2, setItem2] = useState({});
@@ -45,12 +45,13 @@ export default function Home({ session,data,userData }) {
 
       <main>
         <Navigation session={session} />
+
         <Banner />
         <Releases />
         <MusicCard items={items} showToggle={showToggle} isLoading={isLoading} handelMusicPlay2={handelMusicPlay2} />
         <PurchaseModal showToggle={showToggle} centredModal={centredModal} setCentredModal={setCentredModal} showToggle2={showToggle2} />
         <CheckoutModal showToggle2={showToggle2} centredModal2={centredModal2} setCentredModal2={setCentredModal2} item2={item2} setIsPurchase={setIsPurchase} />
-        <UserPlaylist playlist={playlist} handelMusicPlay={handelMusicPlay}/>
+        <UserPlaylist playlist={playlist} handelMusicPlay={handelMusicPlay} />
       </main>
 
       <footer style={{ marginTop: "60px" }}>
@@ -74,7 +75,7 @@ export async function getServerSideProps({ req }) {
       session,
       data,
       userData
-     }
+    }
   };
 
 };

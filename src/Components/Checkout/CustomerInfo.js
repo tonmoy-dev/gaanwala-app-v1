@@ -2,7 +2,7 @@ import CustomInput from '../custom/CustomInput';
 import CustomInput2 from '../custom/CustomInput2';
 
 const CustomerInfo = ({ formData, name, onNameChange, handleInputChangeCustomer, setError }) => (
-    <div>
+    <div style={{ marginBottom: "2rem" }}>
         <h3
             style={{
                 textAlign: 'center',

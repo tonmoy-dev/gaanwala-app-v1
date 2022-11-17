@@ -9,7 +9,7 @@ import { registerValidate } from '../src/features/validation/validate';
 import Layout from '../src/layouts/layout';
 
 export default function Register() {
-  const router = useRouter();
+	const router = useRouter();
 	const formik = useFormik({
 		initialValues: {
 			username: '',
@@ -20,20 +20,20 @@ export default function Register() {
 		validate: registerValidate,
 		onSubmit
 	});
-	
-async function onSubmit(values,{resetForm}){
-	const options = {
-		method: "POST",
-		headers: { 'Content-Type': 'application/json' },
-		body: JSON.stringify(values)
-	}
-	await fetch(`${process.env.BASE_URL}/api/auth/signup`, options)
-		.then(res => res.json())
-		.then((data) => {
-			resetForm();
-			if (data) router.push(`${process.env.BASE_URL}/login`)
-		})
-	
+
+	async function onSubmit(values, { resetForm }) {
+		const options = {
+			method: "POST",
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify(values)
+		}
+		await fetch(`${process.env.BASE_URL}/api/auth/signup`, options)
+			.then(res => res.json())
+			.then((data) => {
+				resetForm();
+				if (data) router.push(`${process.env.BASE_URL}/login`)
+			})
+
 	};
 
 	return (
@@ -42,8 +42,8 @@ async function onSubmit(values,{resetForm}){
 				<title>Register</title>
 			</Head>
 
-			<section className='w-100 mx-auto d-flex d-flex flex-column bg-light p-2 rounded'>           
-				<form className='d-flex flex-column px-3 py-1' onSubmit={formik.handleSubmit}>
+			<section className='w-100 mx-auto d-flex flex-column bg-light p-2 rounded'>
+				<form className='d-flex flex-column  py-1' onSubmit={formik.handleSubmit}>
 					<div className="text-center mb-3">
 						<p className="h5 fw-normal">Create an account</p>
 					</div>
@@ -56,7 +56,7 @@ async function onSubmit(values,{resetForm}){
 						<MDBInput wrapperClass='mb-1' className={` ${formik.errors.email && formik.touched.email ? '' : ''}`} size="lg" label='Email' id='form1' type='email' name='email'
 							{...formik.getFieldProps('email')} />
 						{formik.errors.email && formik.touched.email ? <span className='text-danger small'>{formik.errors.email}*</span> : <></>}
-					</div>                   
+					</div>
 					<div className="mb-3">
 						<MDBInput wrapperClass='mb-1' className={` ${formik.errors.password && formik.touched.password ? '' : ''}`} size="lg" label='Password' id='form1' type='password' name='password'
 							{...formik.getFieldProps('password')} />
@@ -66,7 +66,7 @@ async function onSubmit(values,{resetForm}){
 						<MDBInput wrapperClass='mb-1' className={`${formik.errors.cpassword && formik.touched.cpassword ? '' : ''}`} size="lg" label='Confirm Password' id='form1' type='password' name='cpassword'
 							{...formik.getFieldProps('cpassword')} />
 						{formik.errors.cpassword && formik.touched.cpassword ? <span className='text-danger small'>{formik.errors.cpassword}*</span> : <></>}
-					</div>       
+					</div>
 					<div className='d-flex justify-content-center px-2 mb-4'>
 						<MDBCheckbox name='flexCheck' id='flexCheckDefault' label='I have read and agreed to the terms and conditions' />
 					</div>

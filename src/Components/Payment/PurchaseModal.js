@@ -6,15 +6,15 @@ import {
 import React, { useEffect, useState } from 'react';
 
 
-const PurchaseModal = ({centredModal,setCentredModal,showToggle,showToggle2}) => {
+const PurchaseModal = ({ centredModal, setCentredModal, showToggle, showToggle2 }) => {
   const [isBrowser, setIsBrowser] = useState(false);
   useEffect(() => {
-      setIsBrowser(typeof window !== "undefined");
-  },[]);
+    setIsBrowser(typeof window !== "undefined");
+  }, []);
 
   return (
     <>
-      {isBrowser  ? (
+      {isBrowser ? (
         <MDBModal tabIndex='-1' show={centredModal} setShow={setCentredModal}>
           <MDBModalDialog centered size="lg">
             <MDBModalContent>
@@ -26,18 +26,18 @@ const PurchaseModal = ({centredModal,setCentredModal,showToggle,showToggle2}) =>
                 <MDBCard className="mx-3" style={{ maxWidth: '100%' }}>
                   <MDBRow className='g-0'>
                     <MDBCol md='4'>
-                      <MDBCardImage src='https://mdbootstrap.com/wp-content/uploads/2020/06/vertical.webp' alt='...' fluid />
+                      <MDBCardImage src='https://i.ibb.co/bJvPHQz/online-payment-2496112-2088555.png' alt='...' fluid />
                     </MDBCol>
-                    <MDBCol md='8'>
+                    <MDBCol md='8' style={{ textAlign: "center" }}>
                       <MDBCardBody>
-                        <MDBCardTitle>Purchase your favourite song.</MDBCardTitle>
-                        <MDBCardText>
+                        <MDBCardTitle >Purchase your favourite song.</MDBCardTitle>
+                        {/* <MDBCardText>
                           This is a wider card with supporting text below as a natural lead-in to additional content. This
                           content is a little bit longer.
                         </MDBCardText>
                         <MDBCardText>
                           <small className='text-muted'>Last updated 3 mins ago</small>
-                        </MDBCardText>
+                        </MDBCardText> */}
                       </MDBCardBody>
                     </MDBCol>
                   </MDBRow>

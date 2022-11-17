@@ -7,7 +7,7 @@ import CartItems from './CartItems';
 import CustomerInfo from './CustomerInfo';
 import PaymentInfo from './PaymentInfo';
 
-const CheckoutPage = ({item2,setIsPurchase}) => {
+const CheckoutPage = ({ item2, setIsPurchase }) => {
     const [active, setActive] = useState(1);
     const [loading, setLoading] = useState(false);
     const [itemPurchased, setItemPurchased] = useState(false);
@@ -56,10 +56,10 @@ const CheckoutPage = ({item2,setIsPurchase}) => {
             },
         });
     };
-      useEffect(()=>{
+    useEffect(() => {
         localStorage.removeItem('items');
         localStorage.setItem('items', JSON.stringify(item2));
-      },[itemPurchased,item2])
+    }, [itemPurchased, item2])
 
     const onHandleCheckout = async () => {
         setLoading(true);
@@ -92,69 +92,69 @@ const CheckoutPage = ({item2,setIsPurchase}) => {
 
     return (
         <section className='bg-light'>
-             <main className={styles.checkout}>
+            <main className={styles.checkout} style={{ flexDirection: "column", alignItems: "center" }}>
                 <aside className={styles.checkout__cartItems} style={{ width: '300px' }}>
-                <div className='bg-light p-2'>
-                <h3
-                        style={{
-                            textAlign: 'center',
-                            fontFamily: 'Comic Sans MS',
-                            fontWeight: 'bold',
-                        }}
-                    >
-                        Order Summary
-                    </h3>
+                    <div className='bg-light p-2'>
+                        <h3
+                            style={{
+                                textAlign: 'center',
+                                fontFamily: 'Comic Sans MS',
+                                fontWeight: 'bold',
+                            }}
+                        >
+                            Order Summary
+                        </h3>
                         <CartItems
                             item2={item2}
-                        checkoutBtn={false}
-                        customStyles={{
-                            boxShadow: 'none',
-                            backgroundImage: 'none',
-                            background: '#f5f5f5',
-                        }}
-                        divStyle={{ background: '#ddd' }}
-                    />
+                            checkoutBtn={false}
+                            customStyles={{
+                                boxShadow: 'none',
+                                backgroundImage: 'none',
+                                background: '#f5f5f5',
+                            }}
+                            divStyle={{ background: '#ddd' }}
+                        />
                     </div>
                 </aside>
 
-            <aside className={styles.checkout__checkoutForm}>
-                <div className='container'>
-                            <CustomerInfo
-                                formData={formData}
-                                setFormData={setFormData}
-                                name={name}
-                                setName={setName}
-                                onNameChange={onNameChange}
-                                handleInputChangeCustomer={handleInputChangeCustomer}
-                                setError={setError}
-                            />
-                            <PaymentInfo
-                                formData={formData}
-                                handleInputChange={handleInputChange}
-                                setError={setError}
-                            />
+                <aside className={styles.checkout__checkoutForm}>
+                    <div className='container'>
+                        <CustomerInfo
+                            formData={formData}
+                            setFormData={setFormData}
+                            name={name}
+                            setName={setName}
+                            onNameChange={onNameChange}
+                            handleInputChangeCustomer={handleInputChangeCustomer}
+                            setError={setError}
+                        />
+                        <PaymentInfo
+                            formData={formData}
+                            handleInputChange={handleInputChange}
+                            setError={setError}
+                        />
                     </div>
                     {error !== '' && <div className={styles.error}>{error}</div>}
 
                     <button
-                            type="button"
-                            className={styles.checkout__checkoutForm__btn}
-                            id="button"
-                            style={{ marginTop: '2rem' }}
-                            onClick={() => onHandleCheckout()}
-                            disabled={loading}
-                        >
-                            {loading && (
-                                <>
-                                    <VscLoading className={styles.checkout__loading__icon} />
-                                    <span>Checking out...</span>
-                                </>
-                            )}
-                            {!loading && <span>Checkout</span>}
-                        </button>
+                        type="button"
+                        className={styles.checkout__checkoutForm__btn}
+                        id="button"
+                        style={{ marginTop: '2rem' }}
+                        onClick={() => onHandleCheckout()}
+                        disabled={loading}
+                    >
+                        {loading && (
+                            <>
+                                <VscLoading className={styles.checkout__loading__icon} />
+                                <span>Checking out...</span>
+                            </>
+                        )}
+                        {!loading && <span>Checkout</span>}
+                    </button>
                 </aside>
             </main>
-           </section>
+        </section>
     );
 };
 
