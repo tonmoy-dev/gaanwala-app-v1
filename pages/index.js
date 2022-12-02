@@ -1,16 +1,17 @@
-import { getSession } from "next-auth/react";
+import { getSession, useSession, signIn, signOut } from "next-auth/react"
 import Head from 'next/head';
 import { useState } from "react";
 import MusicCard from '../src/Components/Card/MusicCard';
 import Banner from '../src/Components/Carousel/Banner';
 import CheckoutModal from '../src/Components/Checkout/CheckoutModal';
 import Navigation from '../src/Components/Navigation/Navigation';
-import PurchaseModal from "../src/Components/Payment/PurchaseModal";
+import PurchaseModal from "../src/Components/Purchase/PurchaseModal";
 import Player from '../src/Components/Player/Player';
 import Releases from '../src/Components/Releases/Releases';
 import UserPlaylist from '../src/Components/UserPlaylist/UserPlaylist';
 
-export default function Home({ session, data, userData }) {
+export default function Home({ data, userData }) {
+  const { data: session } = useSession()
   const [items, setItems] = useState(data);
   const [item, setItem] = useState({});
   const [item2, setItem2] = useState({});
@@ -44,12 +45,10 @@ export default function Home({ session, data, userData }) {
       </Head>
 
       <main>
-        <Navigation session={session} />
-
         <Banner />
         <Releases />
         <MusicCard items={items} showToggle={showToggle} isLoading={isLoading} handelMusicPlay2={handelMusicPlay2} />
-        <PurchaseModal showToggle={showToggle} centredModal={centredModal} setCentredModal={setCentredModal} showToggle2={showToggle2} />
+        <PurchaseModal session={session} showToggle={showToggle} centredModal={centredModal} setCentredModal={setCentredModal} showToggle2={showToggle2} />
         <CheckoutModal showToggle2={showToggle2} centredModal2={centredModal2} setCentredModal2={setCentredModal2} item2={item2} setIsPurchase={setIsPurchase} />
         <UserPlaylist playlist={playlist} handelMusicPlay={handelMusicPlay} />
       </main>

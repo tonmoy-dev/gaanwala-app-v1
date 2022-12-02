@@ -1,22 +1,25 @@
 import axios from "axios";
-import { getSession } from "next-auth/react";
+import { useRouter } from 'next/router'
+import { useSession } from "next-auth/react";
 import { useEffect, useState } from 'react';
-import Navigation from "../../../src/Components/Navigation/Navigation";
+import PrizePool from '../../../src/Components/Prizes/PrizePool';
 
-export default function Success({ session }) {
+export default function Success() {
+  const { data: session } = useSession()
   const [isLoading, setLoading] = useState(false);
-
+  const router = useRouter();
+  const transactionId = router?.query?.success || '';
   const baseURL = `${process.env.BASE_URL}/api/playlist`;
-
   useEffect(() => {
     setLoading(true);
     const item = JSON.parse(localStorage.getItem('items'));
     item && handleGet(item);
-  },[]);
+    // console.log('effect called');
+  },[session?.user?.email]);
 
   async function handlePost(item) {
     const data = {
-      email: session.user.email,
+      email: session?.user?.email,
          songs: [
            {
              title: item?.title,
@@ -34,7 +37,8 @@ export default function Success({ session }) {
   }
 
   function handleGet(item) {
-    axios.get(`${baseURL}?email=${session.user.email}`)
+    setLoading(false);
+    axios.get(`${baseURL}?email=${session?.user?.email}`)
       .then((response) => {
         if (response?.data?.email) {
           handleUpdate(response?.data?.songs, item);
@@ -46,8 +50,8 @@ export default function Success({ session }) {
 
   function handleUpdate(playlistSongs,item) {
     axios
-      .put(`${baseURL}?email=${session.user.email}`, {
-        email: session.user.email,
+      .put(`${baseURL}?email=${session?.user?.email}`, {
+        email: session?.user?.email,
         songs: [
           ... playlistSongs,
           {
@@ -68,21 +72,26 @@ export default function Success({ session }) {
 
     return (
         <>
-            <Navigation session={session}/>
-            <div className="vh-100 d-flex justify-content-center align-items-center">
-            <div className="p-5 bg-light text-center">
-              <p>payment succesfull</p>
+          <div className="container py-5 bg-info">
+            <div className="mx-auto card my-5 bg-light" style={{maxWidth: '540px'}}>
+              <div className="row g-0">
+                <div className="col-md-1">
+                  {/* <img src="..." className="img-fluid rounded-start" alt="..."/> */}
+                </div>
+                <div className="col-md-10">
+                  <div className="card-body text-center">
+                    <h5 className="card-title">YAY!</h5>
+                    <p className="card-text">Payment succesfully done! <br/>
+                      Your payment transaction id is {transactionId} </p>
+                    <p className="card-text"><small className="text-muted">payment received.</small></p>
+                  </div>
+                </div>
+                <div className="col-md-1">
+                </div>
+              </div>
             </div>
-        </div>
+            <PrizePool/>
+          </div>
         </>
     )
 }
-
-export async function getServerSideProps({ req }) {
-  const session = await getSession({ req })
-
-  return {
-    props: { session }
-  };
-
-};

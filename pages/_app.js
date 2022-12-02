@@ -2,14 +2,20 @@ import "@fortawesome/fontawesome-free/css/all.min.css";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'mdb-react-ui-kit/dist/css/mdb.min.css';
 import { SessionProvider } from 'next-auth/react';
+import WrapperLayout from '../src/layouts/wrapperLayout';
 import '../styles/globals.css';
 
-function MyApp({ Component, pageProps,session }) {
+function MyApp({
+  Component,
+  pageProps: {session, ...pageProps},
+}) {
   return (
     <SessionProvider session={session}>
-      <Component {...pageProps} />
+      <WrapperLayout>
+        <Component {...pageProps} />
+      </WrapperLayout>
     </SessionProvider>
   );
 }
 
-export default MyApp
+export default MyApp;

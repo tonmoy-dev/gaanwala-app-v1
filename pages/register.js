@@ -6,7 +6,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { registerValidate } from '../src/features/validation/validate';
-import Layout from '../src/layouts/layout';
+import AuthLayout from '../src/layouts/authLayout';
 
 export default function Register() {
 	const router = useRouter();
@@ -37,7 +37,7 @@ export default function Register() {
 	};
 
 	return (
-		<Layout>
+		<AuthLayout>
 			<Head>
 				<title>Register</title>
 			</Head>
@@ -74,6 +74,6 @@ export default function Register() {
 				</form>
 				<p className="text-center">Alreay have an account? <Link href={'/login'} className="text-info fw-bolder">Sign In</Link> now.</p>
 			</section>
-		</Layout>
+		</AuthLayout>
 	);
-}                                                                                     
+}

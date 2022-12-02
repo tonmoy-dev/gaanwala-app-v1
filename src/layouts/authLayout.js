@@ -1,5 +1,6 @@
 import styles from './layout.module.css'
-export default function Layout({ children }) {
+
+export default function AuthLayout({ children }) {
     return (
         <div className="d-flex vh-100 bg-dark pt-5">
             <div className={styles.wrapper}>
@@ -14,8 +15,6 @@ export default function Layout({ children }) {
                     </div>
                 </div>
             </div>
-
-
         </div>
     );
 };

@@ -64,7 +64,7 @@ const CheckoutPage = ({ item2, setIsPurchase }) => {
     const onHandleCheckout = async () => {
         setLoading(true);
 
-        const res = await axios.post(`${process.env.SERVER_BASE_URL}/api/payment/checkout`, formData);
+        const res = await axios.post(`${process.env.BASE_URL}/api/payment/checkout`, formData);
         // console.log(res);
         // console.log(res.data);
         // console.log(formData)
@@ -72,6 +72,7 @@ const CheckoutPage = ({ item2, setIsPurchase }) => {
             setItemPurchased(true);
             setLoading(false);
             setIsPurchase(true);
+            console.log(res.data);
             window.location.replace(res.data);
 
         } else {

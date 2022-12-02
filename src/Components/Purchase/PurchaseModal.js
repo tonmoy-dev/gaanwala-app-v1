@@ -4,9 +4,9 @@ import {
   MDBModalTitle, MDBRow
 } from 'mdb-react-ui-kit';
 import React, { useEffect, useState } from 'react';
+import Link from 'next/link'
 
-
-const PurchaseModal = ({ centredModal, setCentredModal, showToggle, showToggle2 }) => {
+const PurchaseModal = ({session, centredModal, setCentredModal, showToggle, showToggle2 }) => {
   const [isBrowser, setIsBrowser] = useState(false);
   useEffect(() => {
     setIsBrowser(typeof window !== "undefined");
@@ -31,13 +31,6 @@ const PurchaseModal = ({ centredModal, setCentredModal, showToggle, showToggle2 
                     <MDBCol md='8' style={{ textAlign: "center" }}>
                       <MDBCardBody>
                         <MDBCardTitle >Purchase your favourite song.</MDBCardTitle>
-                        {/* <MDBCardText>
-                          This is a wider card with supporting text below as a natural lead-in to additional content. This
-                          content is a little bit longer.
-                        </MDBCardText>
-                        <MDBCardText>
-                          <small className='text-muted'>Last updated 3 mins ago</small>
-                        </MDBCardText> */}
                       </MDBCardBody>
                     </MDBCol>
                   </MDBRow>
@@ -47,9 +40,17 @@ const PurchaseModal = ({ centredModal, setCentredModal, showToggle, showToggle2 
                 <MDBBtn color='secondary' onClick={showToggle}>
                   Close
                 </MDBBtn>
-                <MDBBtn onClick={showToggle2}>
-                  Purchase Now
-                </MDBBtn>
+                {
+                  !(session?.user?.email) ? (
+                    <MDBBtn>
+                      <Link className="text-white" href="/login">Purchase Now</Link>
+                    </MDBBtn>
+                    ) : (
+                      <MDBBtn onClick={showToggle2}>
+                        Purchase Now
+                      </MDBBtn>
+                    )
+                }
               </MDBModalFooter>
             </MDBModalContent>
           </MDBModalDialog>

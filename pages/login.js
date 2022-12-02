@@ -8,7 +8,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import login_validate from '../src/features/validation/validate';
-import Layout from '../src/layouts/layout';
+import AuthLayout from '../src/layouts/authLayout';
 import GoogleButton from 'react-google-button'
 
 export default function Login() {
@@ -42,7 +42,7 @@ export default function Login() {
   };
 
   return (
-    <Layout>
+    <AuthLayout>
       <Head>
         <title>Login</title>
       </Head>
@@ -86,6 +86,6 @@ export default function Login() {
           </Link> now.</p>
         </form>
       </section>
-    </Layout >
+    </AuthLayout>
   );
 };

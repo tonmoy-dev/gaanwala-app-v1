@@ -14,7 +14,6 @@ const uploadMusic = ({session}) => {
                         type="text/javascript"
                     ></Script>
             {/* </Helmet> */}
-            <Navigation session={session} />
             <Header/>
         </div>
     )
@@ -33,7 +32,7 @@ export async function getServerSideProps({ req }) {
             }
         }
     }
-    
+
   return {
     props: { session }
   };
