@@ -1,8 +1,8 @@
-import SSLCommerz from 'ssl-commerz-node'
-import shortid from 'shortid'
-import Order from '../../../src/models/Oder'
+import shortid from 'shortid';
+import SSLCommerz from 'ssl-commerz-node';
 import connectdb from '../../../src/configs/database/conn';
-// const SSLCommerz = require("ssl-commerz-node");
+import Order from '../../../src/models/Oder';
+
 const PaymentSession = SSLCommerz.PaymentSession;
 const payment = new PaymentSession(
   true,
@@ -22,6 +22,7 @@ const payment = new PaymentSession(
 
 
 export default async function SSLCommerz_payment_init(req, res) {
+  connectdb().catch(error => res.json({ error: "Connection Failed...!" }));
 
   const {
     cartItems,
