@@ -1,10 +1,9 @@
 import {
   MDBBtn, MDBCard, MDBCardBody,
-  MDBCardImage, MDBCardText, MDBCardTitle, MDBCol, MDBModal, MDBModalBody, MDBModalContent, MDBModalDialog, MDBModalFooter, MDBModalHeader,
+  MDBCardImage, MDBCardTitle, MDBCol, MDBModal, MDBModalBody, MDBModalContent, MDBModalDialog, MDBModalFooter, MDBModalHeader,
   MDBModalTitle, MDBRow
 } from 'mdb-react-ui-kit';
 import React, { useEffect, useState } from 'react';
-import Link from 'next/link'
 
 const PurchaseModal = ({session, centredModal, setCentredModal, showToggle, showToggle2 }) => {
   const [isBrowser, setIsBrowser] = useState(false);
@@ -40,7 +39,7 @@ const PurchaseModal = ({session, centredModal, setCentredModal, showToggle, show
                 <MDBBtn color='secondary' onClick={showToggle}>
                   Close
                 </MDBBtn>
-                {
+                {/* {
                   !(session?.user?.email) ? (
                     <MDBBtn>
                       <Link className="text-white" href="/login">Purchase Now</Link>
@@ -50,7 +49,10 @@ const PurchaseModal = ({session, centredModal, setCentredModal, showToggle, show
                         Purchase Now
                       </MDBBtn>
                     )
-                }
+                } */}
+                <MDBBtn onClick={showToggle2}>
+                        Purchase Now
+                      </MDBBtn>
               </MDBModalFooter>
             </MDBModalContent>
           </MDBModalDialog>
