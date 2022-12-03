@@ -18,7 +18,7 @@ export default async function SSLCommerz_payment_success(req, res){
         // return res.redirect(307, `${process.env.CLIENT_URL}/checkout/success/${transactionId}`)
         // res.redirect(`${process.env.CLIENT_URL}/checkout/success/${transactionId}`)
       });
-    res.redirect(307, `/checkout/success/${transactionId}`)
+    res.redirect(307, '/checkout/success/123')
   } catch (err) {
     res.status(500).send({ error: 'failed to fetch data' })
   }
