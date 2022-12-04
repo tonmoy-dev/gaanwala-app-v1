@@ -15,11 +15,12 @@ function MusicCard({ handelMusicPlay2, isLoading, items,showToggle }) {
                   <div onClick={showToggle} key={index}>
                     <Card onClick={() => handelMusicPlay2(dt)} style={{ width: '13rem', marginTop: "40px" }} className={styles.card}>
                         <Image
-                            src={dt?.thumbnail}
+                            src={dt?.thumbnail  || 'https://i.ibb.co/3Nxr724/Gift-bro-1.png'}
                             alt="Picture "
                             width={208}
                             height={208}
-                            style={{ borderRadius: "15px" }} />
+                            />
+                                {/* style={{ borderRadius: "15px" }} */}
                         <div style={{ lineHeight: ".5", marginTop: "10px" }}>
                             <p style={{ color: "red", marginTop: "10px", fontSize: "20px", fontWeight: "bold" }}>{dt?.title}</p>
                             <p style={{ color: "red", marginTop: "10px", fontSize: "15px", fontWeight: "bold" }}>{dt?.artist_name}</p>

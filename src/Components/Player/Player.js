@@ -73,11 +73,13 @@ function Player({ item, showPlayer, isPurchase }) {
             {(showPlayer || isPurchase) && (
                 <div className={styles.audioPlayer} style={{ height: "70px" }}>
                     <div style={{ display: "flex", alignItem: "center" }}>
-                        <Image src={item?.thumbnail}
+                        <Image
+                            src={item?.thumbnail}
+                            alt="Player Image"
                             width={50}
                             height={50}
-                            alt="Image"
-                            style={{ paddingRight: "10px" }} />
+                            />
+                            {/* // style={{ paddingRight: "10px" }} */}
                         <div style={{ lineHeight: "0.5" }}>
                             <h4 style={{ color: "white" }}>{item?.title}</h4>
                             <p style={{ color: "white" }}>{item?.artist_name}</p>
