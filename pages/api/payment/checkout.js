@@ -46,8 +46,10 @@ export default async function SSLCommerz_payment_init(req, res) {
       // Set the urls
       payment.setUrls({
         // success: "yoursite.com/success", // If payment Succeed
-        success: `${process.env.BASE_URL}/api/payment/success?transactionId=${transactionId}`, // If payment Succeed
-        fail: `${process.env.BASE_URL}/api/payment/fail`, // If payment failed
+        success: `${process.env.BASE_URL}/checkout/success/${transactionId}`, // If payment Succeed
+        // success: `${process.env.BASE_URL}/api/payment/success?transactionId=${transactionId}`, // If payment Succeed
+        fail: `${process.env.BASE_URL}/checkout/fail`, // If payment failed
+        // fail: `${process.env.BASE_URL}/api/payment/fail`, // If payment failed
         cancel: `${process.env.BASE_URL}/api/payment/cancel`, // If user cancel payment
         ipn: `${process.env.BASE_URL}/ipn`, // SSLCommerz will send http post request in this link
       });

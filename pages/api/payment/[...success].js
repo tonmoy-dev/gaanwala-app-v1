@@ -1,6 +1,6 @@
+import redirect from 'nextjs-redirect';
 import connectdb from '../../../src/configs/database/conn';
 import Order from '../../../src/models/Oder';
-
 
 export default async function SSLCommerz_payment_success(req, res){
   connectdb().catch(error => res.json({ error: "Connection Failed...!" }));
@@ -18,7 +18,8 @@ export default async function SSLCommerz_payment_success(req, res){
         // return res.redirect(307, `${process.env.CLIENT_URL}/checkout/success/${transactionId}`)
         // res.redirect(`${process.env.CLIENT_URL}/checkout/success/${transactionId}`)
       });
-    res.redirect(307, `/`)
+    // res.redirect(307, `/`)
+    redirect(`${process.env.CLIENT_URL}/checkout/success/${transactionId}`, { statusCode: 307 })
   } catch (err) {
     res.status(500).send({ error: 'failed to fetch data' })
   }
