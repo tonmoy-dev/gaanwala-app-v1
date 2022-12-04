@@ -78,8 +78,8 @@ function Player({ item, showPlayer, isPurchase }) {
                             alt="Player Image"
                             width={50}
                             height={50}
+                            style={{ paddingRight: "10px" }}
                             />
-                            {/* // style={{ paddingRight: "10px" }} */}
                         <div style={{ lineHeight: "0.5" }}>
                             <h4 style={{ color: "white" }}>{item?.title}</h4>
                             <p style={{ color: "white" }}>{item?.artist_name}</p>

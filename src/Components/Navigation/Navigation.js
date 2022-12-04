@@ -25,8 +25,8 @@ function Navigation() {
                         alt="Picture "
                         width={50}
                         height={50}
+                        style={{ borderRadius: "15px" }}
                         />
-                        {/* // style={{ borderRadius: "15px" }} */}
                         <span style={{ color: "white" }}>GanwalaBD</span></a>
                     <div className="collapse navbar-collapse" id="navbarTogglerDemo03">
                         <div className="ms-auto navbar-nav">

@@ -13,9 +13,8 @@ function Banner() {
                         alt="First slide"
                         width={500}
                         height={500}
-                        
+                        style={{objectFit: "contain", width: "100%", maxWidth: "980px", height: "500px", margin: "auto", display: "flex", justifyContent: "center" }}
                         />
-                        {/* // style={{objectFit: "contain", width: "100%", maxWidth: "980px", height: "500px", margin: "auto", display: "flex", justifyContent: "center" }} */}
                 </Carousel.Item>
                 <Carousel.Item >
                     <Image
@@ -23,8 +22,8 @@ function Banner() {
                         alt="First slide"
                         width={500}
                         height={500}
+                        style={{objectFit: "contain", width: "100%", maxWidth: "980px", height: "500px", margin: "auto", display: "flex", justifyContent: "center" }} 
                         />
-                        {/* // style={{objectFit: "contain", width: "100%", maxWidth: "980px", height: "500px", margin: "auto", display: "flex", justifyContent: "center" }}  */}
                 </Carousel.Item>
                 <Carousel.Item >
                     <Image
@@ -32,8 +31,8 @@ function Banner() {
                         alt="First slide"
                         width={500}
                         height={500}
+                        style={{objectFit: "contain", width: "100%", maxWidth: "980px", height: "500px", margin: "auto", display: "flex", justifyContent: "center" }} 
                         />
-                        {/* // style={{objectFit: "contain", width: "100%", maxWidth: "980px", height: "500px", margin: "auto", display: "flex", justifyContent: "center" }}  */}
                 </Carousel.Item>
 
             </Carousel>
