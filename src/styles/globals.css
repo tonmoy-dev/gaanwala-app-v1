@@ -28,6 +28,7 @@ a {
 .navbar-bg{
   background-color: var(--bg-secondary-color);
 }
+
 /* banner */
 .carousel-control-prev,
 .carousel-control-next {
