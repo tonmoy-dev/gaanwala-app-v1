@@ -1,10 +1,14 @@
+import dynamic from 'next/dynamic';
 import Col from 'react-bootstrap/Col';
 import Nav from 'react-bootstrap/Nav';
 import Row from 'react-bootstrap/Row';
 import Tab from 'react-bootstrap/Tab';
-import SongsList from '../src/components/Admin/SongsList';
-import UploadSong from '../src/components/Admin/UploadSong';
-import SongRemove from '../src/components/Modals/SongRemove';
+const SongsList = dynamic(() => import('../components/Dashboard/Admin/SongsList'));
+const UploadSong = dynamic(() => import('../components/Dashboard/Admin/UploadSong'));
+const SongRemove = dynamic(() => import('../components/Dashboard/Admin/SongRemove'), {
+  ssr: false,
+});
+
 
 export default function Dashboard() {
 

@@ -2,8 +2,8 @@ import { compare } from 'bcryptjs';
 import NextAuth from "next-auth";
 import CredentialsProvider from 'next-auth/providers/credentials';
 import GoogleProvider from 'next-auth/providers/google';
-import connectdb from '../../../src/configs/database/conn';
-import Users from "../../../src/models/Schema";
+import connectdb from '../../../configs/database/conn';
+import Users from "../../../models/Schema";
 
 
 export default NextAuth({

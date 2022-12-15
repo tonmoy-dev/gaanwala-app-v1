@@ -5,13 +5,13 @@ import {
 } from 'mdb-react-ui-kit';
 import { useEffect, useState } from 'react';
 import { useSWRConfig } from 'swr';
-import useDashboardStore from '../../services/stores/dashboardStore';
+import useDashboardStore from '../../../services/stores/dashboardStore';
  
 export default function SongRemove() {
   const [isBrowser, setIsBrowser] = useState(false);
   const { songId, centredModal, setCentredModal } = useDashboardStore(state => state);
   const { mutate } = useSWRConfig();
-  const api = `${process.env.BASE_URL}/api/uploads`;
+  const api = `${process.env.BASE_URL}/api/songs`;
 
   const toggleShow = () => setCentredModal();
 

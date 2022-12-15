@@ -9,7 +9,7 @@ export default function Success() {
   const [isLoading, setLoading] = useState(false);
   const router = useRouter();
   const transactionId = router?.query?.success || '';
-  const baseURL = `${process.env.BASE_URL}/api/playlist`;
+  const baseURL = `${process.env.BASE_URL}/api/user/playlist`;
   useEffect(() => {
     setLoading(true);
     const item = JSON.parse(localStorage.getItem('items'));

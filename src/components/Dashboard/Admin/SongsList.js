@@ -1,7 +1,7 @@
 import axios from 'axios';
 import Table from 'react-bootstrap/Table';
 import useSWR from 'swr';
-import useDashboardStore from '../../services/stores/dashboardStore';
+import useDashboardStore from '../../../services/stores/dashboardStore';
 
 function SongsList() {
   const { setCentredModal, setSongId } = useDashboardStore(state => state);
@@ -9,8 +9,8 @@ function SongsList() {
     setCentredModal();
     setSongId(id);
   };
-
-  const address = `${process.env.BASE_URL}/api/uploads/songs`;
+ 
+  const address = `${process.env.BASE_URL}/api/songs`;
   const fetcher = async (url) => await axios.get(url).then((res) => {
     return res.data;
   });

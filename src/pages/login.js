@@ -7,8 +7,8 @@ import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import GoogleButton from 'react-google-button';
-import login_validate from '../src/features/validation/validate';
-import AuthLayout from '../src/layouts/authLayout';
+import login_validate from '../features/validation/validate';
+import AuthLayout from '../layouts/authLayout';
 
 export default function Login() {
   const router = useRouter()

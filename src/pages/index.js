@@ -1,13 +1,13 @@
 import { getSession, useSession } from "next-auth/react";
 import Head from 'next/head';
 import { useState } from "react";
-import Banner from '../src/components/Banner';
-import CheckoutModal from '../src/components/Checkout/CheckoutModal';
-import PurchaseModal from "../src/components/Modals/PurchaseModal";
-import Player from '../src/components/Player';
-import Releases from '../src/components/Releases';
-import MusicCard from '../src/components/SongCards/MusicCard';
-import UserPlaylist from '../src/components/UserPlaylist';
+import Banner from '../components/Banner';
+import CheckoutModal from '../components/Checkout/CheckoutModal';
+import Playlist from '../components/Dashboard/User/Playlist';
+import PurchaseModal from "../components/Modals/PurchaseModal";
+import Player from '../components/Player';
+import Releases from '../components/Releases';
+import MusicCard from '../components/SongCards/MusicCard';
 
 export default function Home({ data, userData }) {
   const { data: session } = useSession()
@@ -49,7 +49,7 @@ export default function Home({ data, userData }) {
         <MusicCard items={items} showToggle={showToggle} isLoading={isLoading} handelMusicPlay2={handelMusicPlay2} />
         <PurchaseModal session={session} showToggle={showToggle} centredModal={centredModal} setCentredModal={setCentredModal} showToggle2={showToggle2} />
         <CheckoutModal showToggle2={showToggle2} centredModal2={centredModal2} setCentredModal2={setCentredModal2} item2={item2} setIsPurchase={setIsPurchase} />
-        <UserPlaylist playlist={playlist} handelMusicPlay={handelMusicPlay} />
+        <Playlist playlist={playlist} handelMusicPlay={handelMusicPlay} />
       </main>
 
       <footer style={{ marginTop: "60px" }}>
@@ -62,10 +62,10 @@ export default function Home({ data, userData }) {
 export async function getServerSideProps({ req }) {
   const session = await getSession({ req })
 
-  const res = await fetch(`${process.env.BASE_URL}/api/uploads/songs`)
+  const res = await fetch(`${process.env.BASE_URL}/api/songs`)
   const data = await res.json()
 
-  const res2 = await fetch(`${process.env.BASE_URL}/api/playlist?email=${session?.user?.email}`)
+  const res2 = await fetch(`${process.env.BASE_URL}/api/user/playlist?email=${session?.user?.email}`)
   const userData = await res2.json();
 
   return {

@@ -1,4 +1,4 @@
-export default function Fail() {
+export default function Fails() {
     return (
         <div>
             payment failed

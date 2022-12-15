@@ -1,7 +1,7 @@
 import Script from 'next/script';
 import UploadForm from './UploadForm';
 
-const UploadSong = ({ session }) => {
+const UploadSong = () => {
     return (
         <div>
             <meta charSet="utf-8" />

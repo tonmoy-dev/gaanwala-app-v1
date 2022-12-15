@@ -14,7 +14,7 @@ export default function UploadForm() {
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState('');
   const { mutate } = useSWRConfig();
-  const api = `${process.env.BASE_URL}/api/uploads/songs`;
+  const api = `${process.env.BASE_URL}/api/songs`;
 
   const router = useRouter();
   const formik = useFormik({

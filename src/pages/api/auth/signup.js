@@ -1,6 +1,6 @@
 import { hash } from 'bcryptjs';
-import connectdb from '../../../src/configs/database/conn';
-import Users from '../../../src/models/Schema';
+import connectdb from '../../../configs/database/conn';
+import Users from '../../../models/Schema';
 
 export default async function handler(req, res){
 	connectdb().catch(error => res.json({ error: "Connection Failed...!" }));
