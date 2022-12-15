@@ -39,6 +39,9 @@ function Navigation() {
                             <Link className="text-white btn" href={'/'}>
                                 Home
                             </Link>
+                            <Link className="text-white btn" href={'/dashboard'}>
+                                Dashboard
+                            </Link>
                             <span className="text-white btn">
                                 0 coins
                             </span>

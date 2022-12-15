@@ -4,7 +4,7 @@ import Row from 'react-bootstrap/Row';
 import Tab from 'react-bootstrap/Tab';
 import SongRemoveModal from '../components/Modals/SongRemoveModal';
 import SongsList from '../components/Songs/SongsList';
-import UploadSong from '../components/UploadSong';
+import UploadSong from '../components/UploadSong/.';
 
 function Dashboard() {
 
