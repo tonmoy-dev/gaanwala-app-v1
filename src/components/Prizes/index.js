@@ -4,7 +4,7 @@ import {
 } from 'mdb-react-ui-kit';
 import { useEffect, useState } from 'react';
 
-export default function PrizePool() {
+export default function Prizes() {
   const [randomNumbers, setRandomNumbers] = useState([0, 0, 0]);
   const [isLoading, setIsloading] = useState(false);
   const [numArr, setNumArr] = useState([]);

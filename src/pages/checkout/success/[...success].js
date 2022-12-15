@@ -2,7 +2,7 @@ import axios from "axios";
 import { useSession } from "next-auth/react";
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
-import PrizePool from "../../../src/components/Prizes";
+import Prizes from "../../../components/Prizes";
  
 export default function Success() {
   const { data: session } = useSession()
@@ -90,7 +90,7 @@ export default function Success() {
             </div>
           </div>
         </div>
-        <PrizePool />
+        <Prizes />
       </div>
     </>
   );
