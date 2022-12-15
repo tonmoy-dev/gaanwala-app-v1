@@ -7,7 +7,7 @@ import CartItems from './CartItems';
 import CustomerInfo from './CustomerInfo';
 import PaymentInfo from './PaymentInfo';
 
-const CheckoutPage = ({ item2, setIsPurchase }) => {
+const Checkout = ({ item2, setIsPurchase }) => {
     const [active, setActive] = useState(1);
     const [loading, setLoading] = useState(false);
     const [itemPurchased, setItemPurchased] = useState(false);
@@ -159,4 +159,4 @@ const CheckoutPage = ({ item2, setIsPurchase }) => {
     );
 };
 
-export default CheckoutPage;
+export default Checkout;

@@ -2,9 +2,9 @@ import Col from 'react-bootstrap/Col';
 import Nav from 'react-bootstrap/Nav';
 import Row from 'react-bootstrap/Row';
 import Tab from 'react-bootstrap/Tab';
-import SongRemoveModal from '../components/Modals/SongRemoveModal';
-import SongsList from '../components/Songs/SongsList';
-import UploadSong from '../components/UploadSong/.';
+import SongsList from '../components/Admin/SongsList';
+import UploadSong from '../components/Admin/UploadSong';
+import SongRemove from '../components/Modals/SongRemove';
 
 function Dashboard() {
 
@@ -26,7 +26,7 @@ function Dashboard() {
           <Tab.Content >
             <Tab.Pane eventKey="1">
               <SongsList/>
-              <SongRemoveModal/>
+              <SongRemove/>
             </Tab.Pane>
             <Tab.Pane eventKey="2">
               <UploadSong/>

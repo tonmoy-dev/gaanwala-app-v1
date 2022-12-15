@@ -5,9 +5,9 @@ import {
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
-import CheckoutPage from './CheckoutPage';
+import Checkout from './.';
 
-export default function App({ item2, showToggle2, centredModal2, setCentredModal2, setIsPurchase }) {
+export default function CheckoutModal({ item2, showToggle2, centredModal2, setCentredModal2, setIsPurchase }) {
     const [isBrowser, setIsBrowser] = useState(false);
     const router = useRouter();
     const [response, setResponse] = useState('');
@@ -76,7 +76,7 @@ export default function App({ item2, showToggle2, centredModal2, setCentredModal
                                         </div>
                                     )}
 
-                                    <CheckoutPage item2={item2} setIsPurchase={setIsPurchase} />
+                                    <Checkout item2={item2} setIsPurchase={setIsPurchase} />
                                 </>
                             </MDBModalBody>
                             <MDBModalFooter>

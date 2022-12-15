@@ -6,8 +6,8 @@ import {
 import { useEffect, useState } from 'react';
 import { useSWRConfig } from 'swr';
 import useDashboardStore from '../../services/stores/dashboardStore';
-
-export default function App() {
+ 
+export default function SongRemove() {
   const [isBrowser, setIsBrowser] = useState(false);
   const { songId, centredModal, setCentredModal } = useDashboardStore(state => state);
   const { mutate } = useSWRConfig();

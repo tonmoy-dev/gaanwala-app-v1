@@ -6,12 +6,12 @@ import React from 'react'
 import { Button } from 'react-bootstrap'
 import { BsList } from 'react-icons/bs'
 
-function Navigation() {
+export default function Navigation() {
     const { data: session } = useSession();
     function handleSignOut() {
         signOut()
     }
-
+ 
     return (
         <>
             <Script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3" crossorigin="anonymous"></Script>
@@ -67,5 +67,3 @@ function Navigation() {
         </>
     );
 };
-
-export default Navigation;

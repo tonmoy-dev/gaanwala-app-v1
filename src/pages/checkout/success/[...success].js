@@ -2,8 +2,8 @@ import axios from "axios";
 import { useSession } from "next-auth/react";
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
-import PrizePool from "../../../components/Prizes/PrizePool";
-
+import PrizePool from "../../../components/Prizes";
+ 
 export default function Success() {
   const { data: session } = useSession()
   const [isLoading, setLoading] = useState(false);
