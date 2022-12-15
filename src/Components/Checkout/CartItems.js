@@ -37,7 +37,7 @@ const styles2 = {
     },
 };
 
-const CartItems = ({ customStyles, divStyle,item2 }) => {
+const CartItems = ({ customStyles, divStyle, item2 }) => {
     const [totalCal, setTotalCal] = useState(60);
     // console.log(item);
     const cartData = [

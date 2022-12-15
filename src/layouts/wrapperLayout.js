@@ -1,11 +1,11 @@
-import Navigation from '../Components/Navigation/Navigation';
+import Navigation from '../components/Navigation';
 
 export default function WrapperLayout({children}){
   return (
     <>
-      <Navigation/>
-      <main>{children}</main>
+      <Navigation />
+      <main style={{overflowX: 'hidden'}}>{children}</main>
       <footer></footer>
     </>
-  )
-}
+  );
+};

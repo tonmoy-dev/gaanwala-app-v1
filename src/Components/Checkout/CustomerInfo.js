@@ -1,5 +1,5 @@
-import CustomInput from '../custom/CustomInput';
-import CustomInput2 from '../custom/CustomInput2';
+import CustomInput from "../CustomInputs/CustomInput";
+import CustomInput2 from "../CustomInputs/CustomInput2";
 
 const CustomerInfo = ({ formData, name, onNameChange, handleInputChangeCustomer, setError }) => (
     <div style={{ marginBottom: "2rem" }}>

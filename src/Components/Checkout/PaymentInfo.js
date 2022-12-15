@@ -1,4 +1,4 @@
-import CustomInput from '../custom/CustomInput';
+import CustomInput from "../CustomInputs/CustomInput";
 
 const styles = {
     infoItem: {

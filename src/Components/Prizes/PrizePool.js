@@ -1,29 +1,24 @@
-import {useState, useEffect} from 'react'
 import {
   MDBCard,
-  MDBCardImage,
-  MDBCardBody,
-  MDBCardTitle,
-  MDBCardText,
-  MDBRow,
-  MDBCol
+  MDBCardImage, MDBCol, MDBRow
 } from 'mdb-react-ui-kit';
+import { useEffect, useState } from 'react';
 
 export default function PrizePool() {
-  const [randomNumbers, setRandomNumbers] = useState([0,0,0]);
+  const [randomNumbers, setRandomNumbers] = useState([0, 0, 0]);
   const [isLoading, setIsloading] = useState(false);
   const [numArr, setNumArr] = useState([]);
   const [coins, setCoins] = useState(0);
-  const arr1 = [1,3,1];
-  const arr2 = [2,1,4];
-  const arr3 = [1,3,2]; // 100
-  const arr4 = [2,1,3];  // 50
-  const arr5 = [1,1,1];  // 25
+  const arr1 = [1, 3, 1];
+  const arr2 = [2, 1, 4];
+  const arr3 = [1, 3, 2]; // 100
+  const arr4 = [2, 1, 3];  // 50
+  const arr5 = [1, 1, 1];  // 25
 
   function generateRandomNumbers() {
     let n = [];
-    if(n.length === 0){
-      for(let i=0;i<3;i++){
+    if (n.length === 0) {
+      for (let i = 0; i < 3; i++) {
         n.push(Math.floor(Math.random() * 4) + 1);
       }
     }
@@ -40,40 +35,39 @@ export default function PrizePool() {
     generateRandomNumbers();
   }
   useEffect(() => {
-    if((numArr.toString() === arr1.toString()) || (numArr.toString() === arr2.toString())){
+    if ((numArr.toString() === arr1.toString()) || (numArr.toString() === arr2.toString())) {
       // console.log('compare arrays');
       // console.log(numArr);
       setIsloading(false);
       generateRandomNumbers();
-    } else{
+    } else {
       // console.log(numArr);
       isLoading && setRandomNumbers(numArr);
       // console.log('ok')
     }
-  },[numArr]);
-  useEffect(()=>{
-    if(isLoading && (randomNumbers.length === 3)) {
-     if(randomNumbers.toString() === arr3.toString()){
+  }, [numArr]);
+  useEffect(() => {
+    if (isLoading && (randomNumbers.length === 3)) {
+      if (randomNumbers.toString() === arr3.toString()) {
         setCoins(100);
-      }else if (randomNumbers.toString() === arr4.toString()) {
+      } else if (randomNumbers.toString() === arr4.toString()) {
         setCoins(50);
-      }else if (randomNumbers.toString() === arr5.toString()) {
+      } else if (randomNumbers.toString() === arr5.toString()) {
         setCoins(25);
-      }else {
+      } else {
         setCoins(0);
       }
     }
-  },[randomNumbers]);
+  }, [randomNumbers]);
 
   return (
     <div className='mx-auto prize-wrapper px-5 py-4'>
       <MDBRow className='row-cols-1 row-cols-md-3 g-4'>
         {
-          randomNumbers.map((num,index) =>
-            {
-              const img_src = `/assets/images/img_${num}.png`;
-              return (
-                <MDBCol key={index}>
+          randomNumbers.map((num, index) => {
+            const img_src = `/assets/images/img_${num}.png`;
+            return (
+              <MDBCol key={index}>
                 <MDBCard className='h-100 p-3'>
                   <MDBCardImage
                     src={img_src}
@@ -82,7 +76,8 @@ export default function PrizePool() {
                   />
                 </MDBCard>
               </MDBCol>
-            )}
+            )
+          }
           )
         }
       </MDBRow>
@@ -92,13 +87,13 @@ export default function PrizePool() {
         {
           (coins > 0) ? (
             <div className="d-flex align-items-center gap-3 p-2">
-            <p className="m-0">Congrats! You got {coins} coins.</p>
-            <button type="button" className="btn btn-success text-light">Claim</button>
-          </div>
-        ) :
-          <p className="m-0">You got 0 coins.</p>
+              <p className="m-0">Congrats! You got {coins} coins.</p>
+              <button type="button" className="btn btn-success text-light">Claim</button>
+            </div>
+          ) :
+            <p className="m-0">You got 0 coins.</p>
         }
       </div>
     </div>
   );
-}
+};

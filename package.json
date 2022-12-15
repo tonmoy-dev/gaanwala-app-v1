@@ -1,7 +1,6 @@
 {
   "name": "gaanwala-web-app",
   "version": "0.1.0",
-  "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -18,6 +17,8 @@
     "bootstrap": "^5.2.2",
     "formik": "^2.2.9",
     "mdb-react-ui-kit": "^5.0.0",
+    "mongodb": "^4.12.1",
+    "mongoose": "^6.8.0",
     "next": "^13.0.6",
     "next-auth": "^4.16.4",
     "nextjs-redirect": "^6.0.1",
@@ -30,11 +31,13 @@
     "react-icons": "^4.6.0",
     "sass": "^1.56.1",
     "shortid": "^2.2.16",
-    "ssl-commerz-node": "^1.0.4"
+    "ssl-commerz-node": "^1.0.4",
+    "swr": "^2.0.0",
+    "zustand": "^4.1.5"
   },
   "devDependencies": {
     "eslint": "8.27.0",
-    "eslint-config-next": "13.0.2",
-    "mongoose": "^6.7.2"
-  }
+    "eslint-config-next": "13.0.2"
+  },
+  "private": true
 }

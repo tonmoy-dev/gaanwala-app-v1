@@ -93,4 +93,4 @@ export default function App({ item2, showToggle2, centredModal2, setCentredModal
             }
         </>
     );
-}
+};
