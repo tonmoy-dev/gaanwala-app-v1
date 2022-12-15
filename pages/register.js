@@ -5,8 +5,8 @@ import {
 import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { registerValidate } from '../features/validation/validate';
-import AuthLayout from '../layouts/authLayout';
+import { registerValidate } from '../src/features/validation/validate';
+import AuthLayout from '../src/layouts/authLayout';
 
 export default function Register() {
 	const router = useRouter();

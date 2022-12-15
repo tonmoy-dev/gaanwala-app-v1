@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
-import CheckoutPage from '../../components/Checkout';
+import CheckoutPage from '../../src/components/Checkout';
 
 const Checkout = () => {
     const router = useRouter();

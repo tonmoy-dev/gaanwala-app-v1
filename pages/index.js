@@ -1,13 +1,13 @@
 import { getSession, useSession } from "next-auth/react";
 import Head from 'next/head';
 import { useState } from "react";
-import Banner from '../components/Banner';
-import CheckoutModal from '../components/Checkout/CheckoutModal';
-import PurchaseModal from "../components/Modals/PurchaseModal";
-import Player from '../components/Player';
-import Releases from '../components/Releases';
-import MusicCard from '../components/SongCards/MusicCard';
-import UserPlaylist from '../components/UserPlaylist';
+import Banner from '../src/components/Banner';
+import CheckoutModal from '../src/components/Checkout/CheckoutModal';
+import PurchaseModal from "../src/components/Modals/PurchaseModal";
+import Player from '../src/components/Player';
+import Releases from '../src/components/Releases';
+import MusicCard from '../src/components/SongCards/MusicCard';
+import UserPlaylist from '../src/components/UserPlaylist';
 
 export default function Home({ data, userData }) {
   const { data: session } = useSession()

@@ -2,11 +2,11 @@ import Col from 'react-bootstrap/Col';
 import Nav from 'react-bootstrap/Nav';
 import Row from 'react-bootstrap/Row';
 import Tab from 'react-bootstrap/Tab';
-import SongsList from '../components/Admin/SongsList';
-import UploadSong from '../components/Admin/UploadSong';
-import SongRemove from '../components/Modals/SongRemove';
+import SongsList from '../src/components/Admin/SongsList';
+import UploadSong from '../src/components/Admin/UploadSong';
+import SongRemove from '../src/components/Modals/SongRemove';
 
-function Dashboard() {
+export default function Dashboard() {
 
   return (
     <Tab.Container id="left-tabs-example" defaultActiveKey="1">
@@ -43,8 +43,6 @@ function Dashboard() {
     </Tab.Container>
   );
 }
-
-export default Dashboard;
 
 const navkeys = [
   {

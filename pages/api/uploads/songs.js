@@ -1,4 +1,4 @@
-import clientPromise from "../../../configs/database/dbconnect";
+import clientPromise from "../../../src/configs/database/dbconnect";
 
 export default async function handler(req, res) {
   const client = await clientPromise;
