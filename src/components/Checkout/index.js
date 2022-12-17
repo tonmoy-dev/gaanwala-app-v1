@@ -32,7 +32,6 @@ const Checkout = ({ item2, setIsPurchase }) => {
             cusPhone: '',
         },
     });
-
     const onNameChange = (event) => {
         setName({
             ...name,
@@ -62,7 +61,7 @@ const Checkout = ({ item2, setIsPurchase }) => {
     }, [itemPurchased, item2])
 
     const onHandleCheckout = async () => {
-        setLoading(true);
+        // setLoading(true);
 
         const res = await axios.post(`${process.env.BASE_URL}/api/payment/checkout`, formData);
         // console.log(res);
@@ -96,14 +95,8 @@ const Checkout = ({ item2, setIsPurchase }) => {
             <main className={styles.checkout} style={{ flexDirection: "column", alignItems: "center" }}>
                 <aside className={styles.checkout__cartItems} style={{ width: '300px' }}>
                     <div className='bg-light p-2'>
-                        <h3
-                            style={{
-                                textAlign: 'center',
-                                fontFamily: 'Comic Sans MS',
-                                fontWeight: 'bold',
-                            }}
-                        >
-                            Order Summary
+                        <h3 className="fs-5 text-center fw-semibold">
+                            Purchase Summary
                         </h3>
                         <CartItems
                             item2={item2}
@@ -130,6 +123,7 @@ const Checkout = ({ item2, setIsPurchase }) => {
                             setError={setError}
                         />
                         <PaymentInfo
+                            item2={item2}
                             formData={formData}
                             handleInputChange={handleInputChange}
                             setError={setError}
@@ -139,20 +133,35 @@ const Checkout = ({ item2, setIsPurchase }) => {
 
                     <button
                         type="button"
-                        className={styles.checkout__checkoutForm__btn}
+                        className="btn btn-success w-100 text-capitalize fs-6"
                         id="button"
-                        style={{ marginTop: '2rem' }}
                         onClick={() => onHandleCheckout()}
-                        disabled={loading}
+                        disabled={!loading}
                     >
+                      {!loading && <span>Checkout</span>}
                         {loading && (
                             <>
+                            {/* <button
+                                type="button"
+                                className="btn btn-success w-100 text-capitalize fs-6"
+                                id="button"
+                                onClick={() => onHandleCheckout()}
+                                disabled={!loading}
+                            > */}
                                 <VscLoading className={styles.checkout__loading__icon} />
                                 <span>Checking out...</span>
+
+                            {/* </button> */}
                             </>
                         )}
-                        {!loading && <span>Checkout</span>}
-                    </button>
+                      </button>
+                        {/* {!loading &&
+                          <button type="button"
+                          className="btn btn-success w-100 text-capitalize fs-6"
+                          id="button">
+                            <span>Checkout</span>
+                          </button>
+                        } */}
                 </aside>
             </main>
         </section>

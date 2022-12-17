@@ -4,50 +4,42 @@ const styles = {
     infoItem: {
         display: 'flex',
         justifyContent: 'space-between',
-        fontFamily: 'Comic Sans MS',
     },
     title: {
-        fontWeight: 'bold',
-        fontFamily: 'Comic Sans MS',
+        fontWeight: 'normal',
         fontSize: '14px',
         lineHeight: 'normal',
     },
     rate: {
-        fontWeight: 'bold',
-        fontFamily: 'Comic Sans MS',
+        fontWeight: 'normal',
+        fontSize: '14px'
     },
 };
 
-const PaymentInfo = ({ formData, handleInputChange, setError }) => {
-    const subTotal = 100;
+const PaymentInfo = ({ formData, handleInputChange, setError,item2 }) => {
+    const subTotal = item2?.song_cost;
 
     return (
         <div>
-            <h3
-                style={{
-                    textAlign: 'center',
-                    fontFamily: 'Comic Sans MS',
-                    marginBottom: '2rem',
-                }}
-            >
+            <h3 className="text-center fs-5 fw-semibold mb-3">
                 Payment Information
             </h3>
             {/* Sub Total */}
             <div style={styles.infoItem}>
                 <h5 style={styles.title}>Sub Total</h5>
-                <h6 style={styles.rate}>{subTotal.toFixed(2)}</h6>
+                <h6 style={styles.rate}>&#2547; {subTotal?.toFixed(2)}</h6>
             </div>
 
             {/* Tax */}
             <div style={styles.infoItem}>
-                <h5 style={styles.title}>Tax (15%)</h5>
-                <h6 style={styles.rate}>{(subTotal * 0.15).toFixed(2)}</h6>
+                <h5 style={styles.title}>Tax (0%)</h5>
+                <h6 style={styles.rate}>&#2547; {(subTotal * 0)?.toFixed(2)}</h6>
             </div>
 
             {/* Total */}
             <div style={styles.infoItem}>
                 <h5 style={styles.title}>Total</h5>
-                <h6 style={styles.rate}>{(subTotal * 1.15).toFixed(2)}</h6>
+                <h6 style={styles.rate}> &#2547; {subTotal?.toFixed(2)}</h6>
             </div>
 
             <div className="orderNotes">

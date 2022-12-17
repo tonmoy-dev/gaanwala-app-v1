@@ -6,7 +6,7 @@ import {
 import { useEffect, useState } from 'react';
 import { useSWRConfig } from 'swr';
 import useDashboardStore from '../../../services/stores/dashboardStore';
- 
+
 export default function SongRemove() {
   const [isBrowser, setIsBrowser] = useState(false);
   const { songId, centredModal, setCentredModal } = useDashboardStore(state => state);
@@ -39,10 +39,10 @@ export default function SongRemove() {
                 </p>
               </MDBModalBody>
               <MDBModalFooter>
-                <MDBBtn color='secondary' onClick={toggleShow}>
+                <button className="btn bg-dark text-light" onClick={toggleShow}>
                   No
-                </MDBBtn>
-                <MDBBtn onClick={() => handleRemove(songId)}>Yes</MDBBtn>
+                </button>
+                <button className="btn bg-danger text-light" onClick={() => handleRemove(songId)}>Yes</button>
               </MDBModalFooter>
             </MDBModalContent>
           </MDBModalDialog>

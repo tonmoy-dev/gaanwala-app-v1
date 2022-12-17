@@ -14,7 +14,7 @@ function MusicCard2({ playlist, handelMusicPlay }) {
                         <Card onClick={() => handelMusicPlay(dt)} key={index} style={{ width: '13rem', marginTop: "40px" }} className={styles.card}>
                             <Image
                                 src={dt?.thumbnail || 'https://i.ibb.co/3Nxr724/Gift-bro-1.png'}
-                                alt="Picture "
+                                alt="Picture"
                                 width={208}
                                 height={208}
                                 style={{ borderRadius: "15px" }}

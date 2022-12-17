@@ -3,10 +3,10 @@ import Carousel from 'react-bootstrap/Carousel';
 
 
 const bannerImages = [
-"https://i.ibb.co/fQtBNbL/BANNER-176537683427838.webp",
 "https://i.ibb.co/mFBrjTJ/BANNER-2321947759707266.webp",
 "https://i.ibb.co/wSr9zJ6/BANNER-289621031328349.webp",
-"https://i.ibb.co/kxSsXnT/BANNER-1051196194374750.webp"
+"https://i.ibb.co/kxSsXnT/BANNER-1051196194374750.webp",
+"https://i.ibb.co/fQtBNbL/BANNER-176537683427838.webp"
 ]
 
 function Banner() {

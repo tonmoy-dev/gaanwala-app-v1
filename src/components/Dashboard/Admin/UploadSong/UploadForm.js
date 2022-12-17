@@ -81,9 +81,7 @@ export default function UploadForm() {
   }
 
   return (
-    <>
       <div className="container mx-auto bg-light w-75 px-5 py-4 mt-2">
-
         <form className='d-flex flex-column px-3 py-1 mx-auto' onSubmit={formik.handleSubmit}>
           <h5 className="font-weight-normal my-4">
             Upload Your Song!
@@ -142,7 +140,7 @@ export default function UploadForm() {
                 <small className='text-success fw-bold m-0 ms-4'>Uploaded...</small>)
             }
           </div>
-          <MDBBtn type='submit' className="mt-4 w-100 me-auto">Send</MDBBtn>
+          <button type='submit' className="mt-4 w-100 me-auto btn bg-danger text-white">Send</button>
         </form>
 
         {
@@ -158,6 +156,5 @@ export default function UploadForm() {
           )
         }
       </div>
-    </>
   );
 };

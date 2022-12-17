@@ -17,7 +17,7 @@ function MyApp({
           <Component {...pageProps} />
         </WrapperLayout>
       </SessionProvider>
-    </SSRProvider>
+   </SSRProvider>
   );
 };
 

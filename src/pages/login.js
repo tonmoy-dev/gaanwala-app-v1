@@ -49,19 +49,12 @@ export default function Login() {
       <section className='w-100 mx-auto d-flex flex-column bg-light p-2 rounded'>
         <form className='d-flex flex-column  py-2' onSubmit={formik.handleSubmit}>
           <div className="text-center ">
-            {/* <p className="h5 fw-normal mb-3">Continue with</p> */}
             <div className='d-flex justify-content-evenly mx-auto'>
-              <MDBBtn tag='a' color='none' className='m-1' style={{ color: '#1266f1' }}>
-                {/* <MDBIcon fab icon='facebook-f' size="md" /> */}
-              </MDBBtn>
               <GoogleButton
+                className="shadow"
                 type="light"
                 onClick={handleGoogleSignin}
               />
-
-              <MDBBtn tag='a' color='none' className='m-1' style={{ color: '#1266f1' }}>
-                {/* <MDBIcon fab icon='twitter' size="md" /> */}
-              </MDBBtn>
             </div>
             <p className="text-center mt-3">Or</p>
           </div>

@@ -101,9 +101,17 @@ export default function Navigation() {
                             <a className="dropdown-item text-black" href="#">My profile</a>
                           </li>
                           <li>
-                            <Link className="dropdown-item text-black" href={'/dashboard'}>
-                              Dashboard
-                            </Link>
+                            {
+                              (session?.user?.email === 'ganwalabd1@gmail.com') ? (
+                                <Link className="dropdown-item text-black" href={'/dashboard'}>
+                                  Dashboard
+                                </Link>
+                              ) : (
+                                <Link className="dropdown-item text-black" href={'/userPlaylist'}>
+                                  Songs Playlist
+                                </Link>
+                              )
+                            }
                           </li>
                           <li>
                             <button className="dropdown-item text-black" onClick={handleSignOut}>Sign Out</button>

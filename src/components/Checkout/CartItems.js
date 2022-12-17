@@ -42,24 +42,19 @@ const CartItems = ({ customStyles, divStyle, item2 }) => {
     // console.log(item);
     const cartData = [
         {
-            productId: 1,
-            productName: item2?.title,
+            productId: item2?._id,
+            productName: item2?.song_title,
             productImage: item2?.thumbnail,
-            productPrice: 50,
-            productDiscountPrice: 10
+            productPrice: item2?.song_cost,
+            productDiscountPrice: 0
         }
     ]
-    //     let total;
-    //     cartData?.forEach((item) => {
-    //         total += item.discountPrice;
-    //     setTotalCal(total);
-    // });
 
     return (
         <>
-            {cartData?.map((item) => (
+            {cartData?.map((item, index) => (
                 <CartItem
-                    key={item.productId}
+                    key={index}
                     id={item.productId}
                     name={item.productName}
                     img={item.productImage}
@@ -85,34 +80,34 @@ const CartItem = ({ name, img, price, productQty, discountPrice, customStyles, d
         </aside>
 
         <aside>
-            <div className={styles.nameAndCross}>
-                <p className={styles.nameAndCross__name}>{name}</p>
+            <div className="mb-3">
+                <p className="fs-6">{name}</p>
             </div>
 
             <div className={styles.cost}>
                 {discountPrice > 0 ? (
                     <>
                         <p className={`${styles.cost__price} ${styles.cost__oldPrice}`}>
-                            <del>&#2547; {price.toFixed(2)} </del>
+                            <del>Cost: &#2547; {price?.toFixed(2)} </del>
                         </p>
                         <p className={`${styles.cost__price} ${styles.cost__newPrice}`}>
-                            &#2547; {discountPrice.toFixed(2)}
+                            &#2547; {discountPrice?.toFixed(2)}
                         </p>
                     </>
                 ) : (
-                    <p className={`${styles.cost__price} ${styles.cost__oldPrice}`}>
-                        &#2547; {price.toFixed(2)}
-                    </p>
+                    <small className={`${styles.cost__price} ${styles.cost__oldPrice}`}>
+                        Cost: &#2547; {price?.toFixed(2)}
+                    </small>
                 )}
             </div>
 
             <div className={styles.totalAndQty}>
-                <p className={styles.totalAndQty__total}>
+                <small className={styles.totalAndQty__total}>
                     Total: &#2547;{' '}
                     {!discountPrice
-                        ? (price * productQty).toFixed(2)
-                        : (discountPrice * productQty).toFixed(2)}
-                </p>
+                        ? (price * productQty)?.toFixed(2)
+                        : (discountPrice * productQty)?.toFixed(2)}
+                </small>
             </div>
         </aside>
     </section>

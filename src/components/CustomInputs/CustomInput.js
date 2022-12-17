@@ -1,7 +1,7 @@
 import styles from './CustomInputStyles.module.scss';
 
 const labelText = (text, isRequired = false) => (
-    <div style={{ fontWeight: 'bold' }}>
+    <div>
         {text}
         {isRequired && <span style={{ color: 'red', marginLeft: '2px' }}>*</span>}
     </div>

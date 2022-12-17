@@ -30,7 +30,7 @@ export default function CheckoutModal({ item2, showToggle2, centredModal2, setCe
                     <MDBModalDialog centered size="lg">
                         <MDBModalContent>
                             <MDBModalHeader>
-                                <MDBBtn className='btn-close' color='none' onClick={showToggle2}></MDBBtn>
+                                <button className='btn text-dark btn-close' color='none' onClick={showToggle2}></button>
                             </MDBModalHeader>
                             <MDBModalBody>
                                 <>
@@ -80,10 +80,9 @@ export default function CheckoutModal({ item2, showToggle2, centredModal2, setCe
                                 </>
                             </MDBModalBody>
                             <MDBModalFooter>
-                                <MDBBtn color='secondary' onClick={showToggle2}>
+                                <button className="btn btn-dark" onClick={showToggle2}>
                                     Close
-                                </MDBBtn>
-                                {/* <MDBBtn>Save changes</MDBBtn> */}
+                                </button>
                             </MDBModalFooter>
                         </MDBModalContent>
                     </MDBModalDialog>

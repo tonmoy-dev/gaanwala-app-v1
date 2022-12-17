@@ -3,13 +3,7 @@ import CustomInput2 from "../CustomInputs/CustomInput2";
 
 const CustomerInfo = ({ formData, name, onNameChange, handleInputChangeCustomer, setError }) => (
     <div style={{ marginBottom: "2rem" }}>
-        <h3
-            style={{
-                textAlign: 'center',
-                fontFamily: 'Comic Sans MS',
-                marginBottom: '2rem',
-            }}
-        >
+        <h3 className="fs-5 text-center mb-4 fw-semibold">
             Customer Information
         </h3>
         <CustomInput2
