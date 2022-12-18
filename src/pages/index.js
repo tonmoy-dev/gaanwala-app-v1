@@ -15,7 +15,7 @@ const CheckoutModal = dynamic(() => import('../components/Checkout/CheckoutModal
 
 export default function Home({data}) {
   const {data: session} = useSession()
-  const [items, setItems] = useState(data);
+  // const [items, setItems] = useState(data);
   // const [item, setItem] = useState({});
   const [item2, setItem2] = useState({});
   // const [playlist, setPlaylist] = useState(
@@ -50,7 +50,7 @@ export default function Home({data}) {
 
     <main>
       <Banner/>
-      <NewReleases items={items} showToggle={showToggle} isLoading={isLoading} handelMusicPlay2={handelMusicPlay2}/>
+      <NewReleases data={data} showToggle={showToggle} isLoading={isLoading} handelMusicPlay2={handelMusicPlay2}/>
       <PurchaseModal item2={item2} session={session} showToggle={showToggle} centredModal={centredModal} setCentredModal={setCentredModal} showToggle2={showToggle2}/>
       <CheckoutModal showToggle2={showToggle2} centredModal2={centredModal2} setCentredModal2={setCentredModal2} item2={item2} setIsPurchase={setIsPurchase}/>
     </main>

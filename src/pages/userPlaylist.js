@@ -4,6 +4,7 @@ import axios from 'axios';
 import useSWR from 'swr';
 import {useState} from 'react';
 import Player from '../components/Player';
+import CarouselSlider from '../components/CarouselSlider';
 
 const UserPlaylist = () => {
     const [item, setItem] = useState({});
@@ -39,12 +40,21 @@ const UserPlaylist = () => {
             }
           </div>
         </div>
+      {isLoading && <div>Loading......</div>}
+      {/* {
+        !isLoading && (
+          <CarouselSlider data={data} handelMusicPlay={handelMusicPlay}/>
+        )
+      } */}
+
+      {/* <CarouselSlider/> */}
 
         <footer style={{
-            marginTop: "60px"
+            marginTop: "50px"
           }}>
           <Player item={item} showPlayer={showPlayer}/>
         </footer>
+
     </div>
   )
 };

@@ -31,6 +31,7 @@
     "react-google-button": "^0.7.2",
     "react-helmet": "^6.1.0",
     "react-icons": "^4.6.0",
+    "react-multi-carousel": "^2.8.2",
     "sass": "^1.56.1",
     "shortid": "^2.2.16",
     "ssl-commerz-node": "^1.0.4",
