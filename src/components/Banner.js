@@ -21,15 +21,18 @@ function Banner() {
           bannerImages.map((img, index) => (
             <Carousel.Item as="div"
               key={index}>
-              <div className="d-flex justify-content-center align-items-center">
                 <Image
                   src={img}
                   alt="Banner"
-                  width={1000}
-                  height={300}
+                  width={1200}
+                  height={400}
+                  priority
+                  style={{
+                    maxWidth: '100%',
+                    height: 'auto',
+                  }}
                   className="bannerImg"
                 />
-              </div>
             </Carousel.Item>
           ))
         }

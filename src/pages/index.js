@@ -1,11 +1,17 @@
+import dynamic from 'next/dynamic'
 import {getSession, useSession} from "next-auth/react";
 import Head from 'next/head';
 import {useState} from "react";
-import Banner from '../components/Banner';
-import CheckoutModal from '../components/Checkout/CheckoutModal';
-import PurchaseModal from "../components/Purchase/PurchaseModal";
-import Player from '../components/Player';
-import NewReleases from '../components/NewReleases';
+// import Banner from '../components/Banner';
+// import CheckoutModal from '../components/Checkout/CheckoutModal';
+// import PurchaseModal from "../components/Purchase/PurchaseModal";
+// // import Player from '../components/Player';
+// import NewReleases from '../components/NewReleases';
+
+const Banner = dynamic(() => import('../components/Banner'), { ssr: false });
+const NewReleases = dynamic(() => import('../components/NewReleases'))
+const PurchaseModal = dynamic(() => import('../components/Purchase/PurchaseModal'))
+const CheckoutModal = dynamic(() => import('../components/Checkout/CheckoutModal'))
 
 export default function Home({data}) {
   const {data: session} = useSession()

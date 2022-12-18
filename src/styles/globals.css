@@ -61,6 +61,22 @@ input,select,button{
   color: inherit;
 }
 /* common css */
+.wrapper-container{
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+@media (min-width: 768px) {
+  .wrapper-container{
+    padding: 0 2rem;
+  }
+}
+@media (min-width: 1400px) {
+  .wrapper-container{
+    padding: 0 6rem;
+  }
+}
+
 .bg-color{
   background-color: var(--bg-primary-color);
 }
@@ -74,10 +90,13 @@ input,select,button{
 .carousel-control-next {
   display: none !important;
 }
-.bannerImg{
-  width: 100vw !important;
-  height: auto;
-  object-fit: cover;
+
+@media (min-width: 1200px) {
+  .bannerImg{
+    width: 100vw;
+    height: auto;
+  }
+
 }
 
 .prize-wrapper{

@@ -3,7 +3,6 @@ import { signOut, useSession } from "next-auth/react"
 import Image from "next/image"
 import Link from 'next/link'
 import Script from "next/script"
-import React from 'react'
 import Container from 'react-bootstrap/Container'
 import Nav from 'react-bootstrap/Nav'
 import Navbar from 'react-bootstrap/Navbar'
@@ -29,8 +28,7 @@ export default function Navigation() {
         src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/6.0.1/mdb.min.js"
       ></Script>
       <div className="navbar-bg">
-        <Navbar key={expand} expand={expand}>
-          <Container>
+        <Navbar key={expand} expand={expand} className="wrapper-container">
             <Navbar.Brand>
               <div>
                 <Image
@@ -131,7 +129,6 @@ export default function Navigation() {
 
               </Offcanvas.Body>
             </Navbar.Offcanvas>
-          </Container>
         </Navbar>
       </div>
     </>
