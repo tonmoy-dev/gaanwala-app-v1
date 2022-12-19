@@ -72,8 +72,8 @@ export default function Login() {
             <MDBCheckbox name='flexCheck' value='' id='flexCheckDefault' label='Remember me' />
             <a href="!#" className="">Forgot password?</a>
           </div>
-          <MDBBtn type='submit' className="mb-4 w-100">Sign in</MDBBtn>
-          <p className="text-center">Not a member? <Link href={'/register'} className="text-info fw-bolder">
+          <button type='submit' className="btn mb-4 w-100 bg-danger text-light">Sign in</button>
+          <p className="text-center">Not a member? <Link href={'/register'} className="text-danger fw-bolder">
             Sign Up
           </Link> now.</p>
         </form>

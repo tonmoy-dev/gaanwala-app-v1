@@ -70,9 +70,9 @@ export default function Register() {
 					<div className='d-flex justify-content-center px-2 mb-4'>
 						<MDBCheckbox name='flexCheck' id='flexCheckDefault' label='I have read and agreed to the terms and conditions' />
 					</div>
-					<MDBBtn type='submit' className="mb-4 w-100">Sign up</MDBBtn>
+					<button type='submit' className="btn text-light bg-danger mb-4 w-100">Sign up</button>
 				</form>
-				<p className="text-center">Alreay have an account? <Link href={'/login'} className="text-info fw-bolder">Sign In</Link> now.</p>
+				<p className="text-center">Alreay have an account? <Link href={'/login'} className="text-danger fw-bolder">Sign In</Link> now.</p>
 			</section>
 		</AuthLayout>
 	);

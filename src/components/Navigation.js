@@ -10,6 +10,7 @@ import Offcanvas from 'react-bootstrap/Offcanvas'
 import { BiSearch } from 'react-icons/bi'
 import { GiTwoCoins } from 'react-icons/gi'
 import { BsList } from 'react-icons/bs'
+import { AiOutlineUser } from 'react-icons/ai'
 
 export default function Navigation() {
   const { data: session } = useSession();
@@ -28,7 +29,7 @@ export default function Navigation() {
         src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/6.0.1/mdb.min.js"
       ></Script>
       <div className="navbar-bg">
-        <Navbar key={expand} expand={expand} className="wrapper-container">
+        <Navbar key={expand} expand={expand} className="wrapper-container  py-2">
             <Navbar.Brand>
               <div>
                 <Image
@@ -87,17 +88,17 @@ export default function Navigation() {
                       <span className="text-white  mb-3 mb-md-0 mx-1 btn bg-nav" style={{ cursor: 'default' }}>
                         <GiTwoCoins className="fs-6 text-danger" /> 10
                       </span>
-                      <div className="nav-item dropdown mb-3 mb-md-0 mx-1">
+                      <div className="nav-item dropdown my-2 my-md-0 mx-1  order-last">
                         <a className="nav-link d-flex align-items-center text-white rounded-circle" href="#" id="navbarDropdownMenuLink"
                           role="button" data-mdb-toggle="dropdown" aria-expanded="false">
                           <img src="https://mdbcdn.b-cdn.net/img/Photos/Avatars/img (31).webp" className="rounded-circle"
                             height="28" alt="Avatar" loading="lazy" />
-                          {/* <AiOutlineUser className="text-white fs-5"/> */}
+                          {/* <AiOutlineUser className="text-white fs-4 rounded-circle border border-2" style={{padding: '2px'}}/> */}
                         </a>
-                        <ul className="dropdown-menu py-1" style={{left: 100}} aria-labelledby="navbarDropdownMenuLink">
-                          <li>
+                        <ul className="dropdown-menu w-100 text-justify px-1 py-1" style={{left: 100}} aria-labelledby="navbarDropdownMenuLink">
+                          {/* <li>
                             <a className="dropdown-item text-black" href="#">My profile</a>
-                          </li>
+                          </li> */}
                           <li>
                             {
                               (session?.user?.email === 'ganwalabd1@gmail.com') ? (
@@ -119,7 +120,7 @@ export default function Navigation() {
                     </>
                   )
                   }
-                  <form className='input-group w-auto mx-4 nav-search-bar order-last order-md-first' onSubmit={handleSubmit}>
+                  <form className='input-group w-auto mx-4 my-2 my-md-0 nav-search-bar order-md-first' onSubmit={handleSubmit}>
                     <input required type='text' className='form-control bg-color border border-0' style={{height: '100%'}} placeholder='Search song ...' aria-label='Search' />
                     <button type="submit" className='px-3 py-0 text-white btn btn-danger'>
                       <BiSearch className='fs-6' />
