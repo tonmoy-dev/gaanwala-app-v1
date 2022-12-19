@@ -1,10 +1,10 @@
 import dynamic from 'next/dynamic';
-import DashboardNavbar from '../components/Navbar/DashboardNavbar';
+import SideNav from '../components/Navbar/SideNav';
 
 export default function DashboardLayout({children}){
   return (
     <>
-      <DashboardNavbar />
+      <SideNav />
       <main>{children}</main>
       <footer></footer>
     </>

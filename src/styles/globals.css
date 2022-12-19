@@ -190,3 +190,14 @@ input,select,button{
   overflow-y: auto;
   /* Scrollable contents if viewport is shorter than content. */
 }
+
+/* dashboard nav */
+.dropdown-toggle::after , .dropdown-toggle::before {
+  display: none;
+}
+
+/* navbar item */
+.navbar-nav-item{
+  text-transform: capitalize;
+  font-size: 14px;
+}

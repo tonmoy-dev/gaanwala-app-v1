@@ -16,10 +16,10 @@ function MyApp({
       <SessionProvider session={session}>
         {
           (router.asPath =='/dashboard') ?
-          <Component {...pageProps} /> :
-          <WrapperLayout>
-            <Component {...pageProps} />
-          </WrapperLayout>
+            <Component {...pageProps} /> :
+            <WrapperLayout>
+              <Component {...pageProps} />
+            </WrapperLayout>
         }
       </SessionProvider>
   );
