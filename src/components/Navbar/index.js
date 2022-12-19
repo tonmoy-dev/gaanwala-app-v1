@@ -53,7 +53,7 @@ export default function Navigation() {
           <Navbar.Offcanvas
             id={`offcanvasNavbar-expand-${expand}`}
             aria-labelledby={`offcanvasNavbarLabel-expand-${expand}`}
-            placement="start"
+            placement="end"
             style={{width: '80vw'}}
             className="navbar-bg text-white"
             backdrop= {true}
