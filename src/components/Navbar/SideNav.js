@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { signOut } from "next-auth/react"
+import { signOut, useSession } from "next-auth/react"
 import Image from "next/image"
 import Link from 'next/link'
 import Script from "next/script"
@@ -25,18 +25,20 @@ import {
   MDBListGroupItem
 } from 'mdb-react-ui-kit';
 import { BsList } from 'react-icons/bs'
+import { AiOutlineUser } from 'react-icons/ai'
 import Dropdown from 'react-bootstrap/Dropdown';
 
 export default function SideNav() {
   const [showShow, setShowShow] = useState(false);
+  const { data:session } = useSession();
 
   const toggleShow = () => setShowShow(!showShow);
 
   const navItems = [
    { name: 'Home', path: '/' },
-   { name: 'Manage Songs', path: '/dashboard' },
-   { name: 'Upload Song', path: '/dashboard' },
-   { name: 'Manage Customers', path: '/dashboard' },
+   { name: 'Songs', path: '/dashboard/admin/manageSongs' },
+   { name: 'Add Song', path: '/dashboard/admin/addSong' },
+   { name: 'Customers', path: '/dashboard/admin/manageCustomers' },
  ]
  function handleSignOut() {
    signOut()
@@ -57,13 +59,21 @@ export default function SideNav() {
             <div className="p-4 d-block d-lg-none">
               <Dropdown align="start" drop="down">
                 <Dropdown.Toggle split={true} id="dropdown-button-dark-example1" variant="transparent"  className="p-0">
-                  <img src="https://mdbcdn.b-cdn.net/img/Photos/Avatars/img (31).webp" className="rounded-circle"
-                  height="28" alt="Avatar" loading="lazy" />
-                  {/* <AiOutlineUser className="text-white fs-4 rounded-circle border border-2" style={{padding: '2px'}}/> */}
+                  { !session?.user?.image && <AiOutlineUser className="text-white fs-4 rounded-circle border border-2" style={{padding: '2px'}}/> }
+                  {
+                    session?.user?.image &&
+                    <Image
+                      src={session?.user?.image}
+                      alt="user"
+                      width={30}
+                      height={30}
+                      className="rounded-circle"
+                    />
+                  }
                 </Dropdown.Toggle>
 
                 <Dropdown.Menu align="start"  variant="light" className="py-1">
-                  <Dropdown.Item className="py-1">
+                  <Dropdown.Item as="div" className="py-1">
                     <button className="dropdown-item text-black" onClick={handleSignOut}>Sign Out</button>
                   </Dropdown.Item>
                 </Dropdown.Menu>
@@ -106,9 +116,17 @@ export default function SideNav() {
             <MDBNavbarItem className='me-3 me-lg-0 d-flex align-items-center d-none d-lg-block'>
               <Dropdown align="start" drop="down">
                 <Dropdown.Toggle split={true} id="dropdown-button-dark-example1" variant="transparent"  className="p-0">
-                  <img src="https://mdbcdn.b-cdn.net/img/Photos/Avatars/img (31).webp" className="rounded-circle"
-                  height="28" alt="Avatar" loading="lazy" />
-                  {/* <AiOutlineUser className="text-white fs-4 rounded-circle border border-2" style={{padding: '2px'}}/> */}
+                  { !session?.user?.image && <AiOutlineUser className="text-white fs-4 rounded-circle border border-2" style={{padding: '2px'}}/> }
+                  {
+                    session?.user?.image &&
+                    <Image
+                      src={session?.user?.image}
+                      alt="user"
+                      width={30}
+                      height={30}
+                      className="rounded-circle"
+                    />
+                  }
                 </Dropdown.Toggle>
 
                 <Dropdown.Menu align="start" variant="light" className="py-1">

@@ -201,3 +201,15 @@ input,select,button{
   text-transform: capitalize;
   font-size: 14px;
 }
+
+/* dashboard */
+.dashboard-contents-wrapper{
+  width: 100%;
+}
+
+@media (min-width: 992px) {
+  .dashboard-contents-wrapper{
+    margin-left: 240px;
+    width: auto;
+  }
+}

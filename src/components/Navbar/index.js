@@ -15,6 +15,7 @@ import Dropdown from 'react-bootstrap/Dropdown';
 
 export default function Navigation() {
   const { data: session } = useSession();
+  console.log(session)
   const expand = 'md'
   function handleSignOut() {
     signOut()
@@ -81,11 +82,11 @@ export default function Navigation() {
                 <Link className="text-white navbar-nav-item btn mb-3 mb-md-0 mx-1" href={'/'}>
                   Home
                 </Link>
-                {!session?.user?.email && (
+                {!session && (
                   <Link className="text-white navbar-nav-item  mb-3 mb-md-0 mx-1 btn" href={'/login'}>
                     Sign In
                   </Link>)}
-                {session?.user?.email && (
+                {session && (
                   <>
                     <span className="text-white navbar-nav-item  mb-3 mb-md-0 mx-1 btn bg-nav" style={{ cursor: 'default' }}>
                       <GiTwoCoins className="fs-6 text-danger" /> 10
@@ -93,13 +94,21 @@ export default function Navigation() {
 
                     <Dropdown drop="start" className="my-2 my-md-0 mx-1">
                       <Dropdown.Toggle id="dropdown-button-dark-example1" variant="transparent"  className="p-0">
-                        <img src="https://mdbcdn.b-cdn.net/img/Photos/Avatars/img (31).webp" className="rounded-circle"
-                        height="28" alt="Avatar" loading="lazy" />
-                        {/* <AiOutlineUser className="text-white fs-4 rounded-circle border border-2" style={{padding: '2px'}}/> */}
+                        { !session?.user?.image && <AiOutlineUser className="text-white fs-4 rounded-circle border border-2" style={{padding: '2px'}}/> }
+                        {
+                          session?.user?.image &&
+                          <Image
+                            src={session?.user?.image}
+                            alt="user"
+                            width={30}
+                            height={30}
+                            className="rounded-circle"
+                          />
+                        }
                       </Dropdown.Toggle>
 
                       <Dropdown.Menu variant="light" className="py-1" style={{top: '40px', right: '10px'}}>
-                        <Dropdown.Item className="py-1">
+                        <Dropdown.Item as="div" className="py-1">
                           {
                             (session?.user?.email === 'ganwalabd1@gmail.com' || 'test@test2.com') ? (
                               <Link className="dropdown-item text-black" href={'/dashboard'}>
@@ -112,7 +121,7 @@ export default function Navigation() {
                             )
                           }
                         </Dropdown.Item>
-                        <Dropdown.Item className="py-1">
+                        <Dropdown.Item as="div" className="py-1">
                           <button className="dropdown-item text-black" onClick={handleSignOut}>Sign Out</button>
                         </Dropdown.Item>
                       </Dropdown.Menu>

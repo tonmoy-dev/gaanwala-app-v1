@@ -48,27 +48,27 @@ export default function Register() {
 						<p className="h5 fw-normal">Create an account</p>
 					</div>
 					<div className="mb-3">
-						<MDBInput wrapperClass='mb-1' className={`${formik.errors.username && formik.touched.username ? '' : ''}`} size="lg" label='Username' id='form1' type='text' name='Username'
+						<MDBInput required wrapperClass='mb-1' className={`${formik.errors.username && formik.touched.username ? '' : ''}`} size="lg" label='Username' id='username' type='text' name='Username'
 							{...formik.getFieldProps('username')} />
 						{formik.errors.username && formik.touched.username ? <span className='text-danger small'>{formik.errors.username}*</span> : <></>}
 					</div>
 					<div className="mb-3">
-						<MDBInput wrapperClass='mb-1' className={` ${formik.errors.email && formik.touched.email ? '' : ''}`} size="lg" label='Email' id='form1' type='email' name='email'
+						<MDBInput required wrapperClass='mb-1' className={` ${formik.errors.email && formik.touched.email ? '' : ''}`} size="lg" label='Email' id='email' type='email' name='email'
 							{...formik.getFieldProps('email')} />
 						{formik.errors.email && formik.touched.email ? <span className='text-danger small'>{formik.errors.email}*</span> : <></>}
 					</div>
 					<div className="mb-3">
-						<MDBInput wrapperClass='mb-1' className={` ${formik.errors.password && formik.touched.password ? '' : ''}`} size="lg" label='Password' id='form1' type='password' name='password'
+						<MDBInput required wrapperClass='mb-1' className={` ${formik.errors.password && formik.touched.password ? '' : ''}`} size="lg" label='Password' id='password' type='password' name='password'
 							{...formik.getFieldProps('password')} />
 						{formik.errors.password && formik.touched.password ? <span className='text-danger small'>{formik.errors.password}*</span> : <></>}
 					</div>
 					<div className="mb-3">
-						<MDBInput wrapperClass='mb-1' className={`${formik.errors.cpassword && formik.touched.cpassword ? '' : ''}`} size="lg" label='Confirm Password' id='form1' type='password' name='cpassword'
+						<MDBInput required wrapperClass='mb-1' className={`${formik.errors.cpassword && formik.touched.cpassword ? '' : ''}`} size="lg" label='Confirm Password' id='cpassword' type='password' name='cpassword'
 							{...formik.getFieldProps('cpassword')} />
 						{formik.errors.cpassword && formik.touched.cpassword ? <span className='text-danger small'>{formik.errors.cpassword}*</span> : <></>}
 					</div>
 					<div className='d-flex justify-content-center px-2 mb-4'>
-						<MDBCheckbox name='flexCheck' id='flexCheckDefault' label='I have read and agreed to the terms and conditions' />
+						<MDBCheckbox required name='flexCheck' id='flexCheckDefault' label='I have read and agreed to the terms and conditions' />
 					</div>
 					<button type='submit' className="btn text-light bg-danger mb-4 w-100">Sign up</button>
 				</form>

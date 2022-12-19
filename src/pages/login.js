@@ -59,18 +59,18 @@ export default function Login() {
             <p className="text-center mt-3">Or</p>
           </div>
           <div className="mb-3">
-            <MDBInput wrapperClass='mb-1' className={` ${formik.errors.email && formik.touched.email ? '' : ''}`} size="lg" label='Email address' id='form1' type='email' name='email'
+            <MDBInput required wrapperClass='mb-1' className={` ${formik.errors.email && formik.touched.email ? '' : ''}`} size="lg" label='Email address' id='form1' type='email' name='email'
               {...formik.getFieldProps('email')} />
             {formik.errors.email && formik.touched.email ? <span className='text-danger small'>{formik.errors.email}*</span> : <></>}
           </div>
           <div className="mb-3">
-            <MDBInput wrapperClass='mb-1' className={` ${formik.errors.password && formik.touched.password ? '' : ''}`} size="lg" label='Password' id='form2' type='password' name='password'
+            <MDBInput required wrapperClass='mb-1' className={` ${formik.errors.password && formik.touched.password ? '' : ''}`} size="lg" label='Password' id='form2' type='password' name='password'
               {...formik.getFieldProps('password')} />
             {formik.errors.email && formik.touched.password ? <span className='text-danger small'>{formik.errors.password}*</span> : <></>}
           </div>
           <div className="d-flex justify-content-between mx-2 mb-4">
-            <MDBCheckbox name='flexCheck' value='' id='flexCheckDefault' label='Remember me' />
-            <a href="!#" className="">Forgot password?</a>
+            <MDBCheckbox required name='flexCheck' value='' id='flexCheckDefault' label='Remember me' />
+            {/* <a href="!#" className="">Forgot password?</a> */}
           </div>
           <button type='submit' className="btn mb-4 w-100 bg-danger text-light">Sign in</button>
           <p className="text-center">Not a member? <Link href={'/register'} className="text-danger fw-bolder">

@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    domains: ['ibb.co', 'res.cloudinary.com', 'i.ibb.co', 'images.unsplash.com'],
+    domains: ['ibb.co', 'res.cloudinary.com', 'i.ibb.co', 'images.unsplash.com', 'lh3.googleusercontent.com'],
   },
   reactStrictMode: true,
   swcMinify: true,
