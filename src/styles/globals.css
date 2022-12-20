@@ -192,7 +192,7 @@ input,select,button{
 }
 
 /* dashboard nav */
-.dropdown-toggle::after , .dropdown-toggle::before {
+.dropdown-toggle::after , .dropstart .dropdown-toggle::before {
   display: none;
 }
 

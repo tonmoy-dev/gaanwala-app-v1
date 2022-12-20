@@ -1,5 +1,9 @@
+import UploadSong from '../../../components/Admin/UploadSong';
+
 export default function AddSong(){
   return (
-    <div>AddSong</div>
+    <>
+      <UploadSong/>
+    </>
   )
 }

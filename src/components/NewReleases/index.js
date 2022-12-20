@@ -1,5 +1,5 @@
 import SongCard from '../SongCards/SongCard';
-import CarouselSlider from '../CarouselSlider'
+import SongsSlider from '../Songs/SongsSlider'
 
 function NewReleases({handelMusicPlay2, isLoading, data, showToggle}) {
   return (
@@ -8,14 +8,14 @@ function NewReleases({handelMusicPlay2, isLoading, data, showToggle}) {
         <h2 className="fs-3">New Releases</h2>
         <button type="button" className="btn btn-outline-danger text-capitalize">More</button>
       </div>
-      {isLoading && <div>Loading......</div>}
+      { isLoading && <div>Loading......</div> }
       {
         !isLoading && (
-          <CarouselSlider data={data} showToggle={showToggle} handelMusicPlay2={handelMusicPlay2}/>
+          <SongsSlider data={data} showToggle={showToggle} handelMusicPlay2={handelMusicPlay2}/>
         )
       }
     </div>
-)
+  )
 }
 
 export default NewReleases;

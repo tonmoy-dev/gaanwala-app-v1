@@ -82,10 +82,11 @@ export default function UploadForm() {
 
   return (
       <div className="container mx-auto bg-light w-75 px-5 py-4 mt-2">
+        <h3 className="font-weight-normal mt-2 mb-4 fs-3 text-center">
+          Upload Your Song!
+        </h3>
         <form className='d-flex flex-column px-3 py-1 mx-auto' onSubmit={formik.handleSubmit}>
-          <h5 className="font-weight-normal my-4">
-            Upload Your Song!
-          </h5>
+
           <div className="mb-3">
             <MDBInput required wrapperClass='mb-1' size="lg" label='Song Title' id='form1' type='text' name='song_title'
               {...formik.getFieldProps('song_title')} />

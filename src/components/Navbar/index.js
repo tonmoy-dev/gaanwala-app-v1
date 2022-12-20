@@ -1,24 +1,24 @@
-import { MDBBtn, MDBInput } from 'mdb-react-ui-kit'
-import { signOut, useSession } from "next-auth/react"
-import Image from "next/image"
-import Link from 'next/link'
-import Script from "next/script"
-import Container from 'react-bootstrap/Container'
-import Nav from 'react-bootstrap/Nav'
-import Navbar from 'react-bootstrap/Navbar'
-import Offcanvas from 'react-bootstrap/Offcanvas'
-import { BiSearch } from 'react-icons/bi'
-import { GiTwoCoins } from 'react-icons/gi'
-import { BsList } from 'react-icons/bs'
-import { AiOutlineUser } from 'react-icons/ai'
-import Dropdown from 'react-bootstrap/Dropdown';
+import { MDBBtn, MDBInput } from "mdb-react-ui-kit";
+import { signOut, useSession } from "next-auth/react";
+import Image from "next/image";
+import Link from "next/link";
+import Script from "next/script";
+import Container from "react-bootstrap/Container";
+import Nav from "react-bootstrap/Nav";
+import Navbar from "react-bootstrap/Navbar";
+import Offcanvas from "react-bootstrap/Offcanvas";
+import { BiSearch } from "react-icons/bi";
+import { GiTwoCoins } from "react-icons/gi";
+import { BsList } from "react-icons/bs";
+import { AiOutlineUser } from "react-icons/ai";
+import Dropdown from "react-bootstrap/Dropdown";
 
 export default function Navigation() {
   const { data: session } = useSession();
-  console.log(session)
-  const expand = 'md'
+
+  const expand = "md";
   function handleSignOut() {
-    signOut()
+    signOut();
   }
   function handleSubmit(e) {
     e.preventDefault();
@@ -31,7 +31,11 @@ export default function Navigation() {
         src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/6.0.1/mdb.min.js"
       ></Script>
       <div className="navbar-bg">
-        <Navbar key={expand} expand={expand} className="wrapper-container  py-2">
+        <Navbar
+          key={expand}
+          expand={expand}
+          className="wrapper-container  py-2"
+        >
           <Navbar.Brand>
             <div>
               <Image
@@ -42,22 +46,22 @@ export default function Navigation() {
                 style={{ borderRadius: "15px" }}
               />
               <span style={{ color: "white" }}>
-                <Link className="text-white" href={'/'}>
+                <Link className="text-white" href={"/"}>
                   GanwalaBD
                 </Link>
               </span>
             </div>
           </Navbar.Brand>
-          <Navbar.Toggle  aria-controls={`offcanvasNavbar-expand-${expand}`}>
-            <BsList className="fs-2 text-white"/>
+          <Navbar.Toggle aria-controls={`offcanvasNavbar-expand-${expand}`}>
+            <BsList className="fs-2 text-white" />
           </Navbar.Toggle>
           <Navbar.Offcanvas
             id={`offcanvasNavbar-expand-${expand}`}
             aria-labelledby={`offcanvasNavbarLabel-expand-${expand}`}
             placement="end"
-            style={{width: '80vw'}}
+            style={{ width: "80vw" }}
             className="navbar-bg text-white"
-            backdrop= {true}
+            backdrop={true}
           >
             <Offcanvas.Header closeButton closeVariant="white">
               <Offcanvas.Title id={`offcanvasNavbarLabel-expand-${expand}`}>
@@ -70,33 +74,49 @@ export default function Navigation() {
                     style={{ borderRadius: "15px" }}
                   />
                   <span style={{ color: "white" }}>
-                    <Link href={'/'}>
-                      GanwalaBD
-                    </Link>
+                    <Link href={"/"}>GanwalaBD</Link>
                   </span>
                 </div>
               </Offcanvas.Title>
             </Offcanvas.Header>
             <Offcanvas.Body>
               <Nav className="justify-content-end align-items-stretch align-items-md-center flex-grow-1">
-                <Link className="text-white navbar-nav-item btn mb-3 mb-md-0 mx-1" href={'/'}>
+                <Link
+                  className="text-white navbar-nav-item btn mb-3 mb-md-0 mx-1"
+                  href={"/"}
+                >
                   Home
                 </Link>
                 {!session && (
-                  <Link className="text-white navbar-nav-item  mb-3 mb-md-0 mx-1 btn" href={'/login'}>
+                  <Link
+                    className="text-white navbar-nav-item  mb-3 mb-md-0 mx-1 btn"
+                    href={"/login"}
+                  >
                     Sign In
-                  </Link>)}
+                  </Link>
+                )}
                 {session && (
                   <>
-                    <span className="text-white navbar-nav-item  mb-3 mb-md-0 mx-1 btn bg-nav" style={{ cursor: 'default' }}>
+                    <span
+                      className="text-white navbar-nav-item  mb-3 mb-md-0 mx-1 btn bg-nav"
+                      style={{ cursor: "default" }}
+                    >
                       <GiTwoCoins className="fs-6 text-danger" /> 10
                     </span>
 
                     <Dropdown drop="start" className="my-2 my-md-0 mx-1">
-                      <Dropdown.Toggle id="dropdown-button-dark-example1" variant="transparent"  className="p-0">
-                        { !session?.user?.image && <AiOutlineUser className="text-white fs-4 rounded-circle border border-2" style={{padding: '2px'}}/> }
-                        {
-                          session?.user?.image &&
+                      <Dropdown.Toggle
+                        id="dropdown-button-dark-example1"
+                        variant="transparent"
+                        className="p-0"
+                      >
+                        {!session?.user?.image && (
+                          <AiOutlineUser
+                            className="text-white fs-4 rounded-circle border border-2"
+                            style={{ padding: "2px" }}
+                          />
+                        )}
+                        {session?.user?.image && (
                           <Image
                             src={session?.user?.image}
                             alt="user"
@@ -104,43 +124,68 @@ export default function Navigation() {
                             height={30}
                             className="rounded-circle"
                           />
-                        }
+                        )}
                       </Dropdown.Toggle>
 
-                      <Dropdown.Menu variant="light" className="py-1" style={{top: '40px', right: '10px'}}>
+                      <Dropdown.Menu
+                        variant="light"
+                        className="py-1 w-100"
+                        style={{ top: "40px", right: "10px" }}
+                      >
                         <Dropdown.Item as="div" className="py-1">
-                          {
-                            (session?.user?.email === 'ganwalabd1@gmail.com' || 'test@test2.com') ? (
-                              <Link className="dropdown-item text-black" href={'/dashboard'}>
-                                Dashboard
-                              </Link>
-                            ) : (
-                              <Link className="dropdown-item text-black" href={'/userPlaylist'}>
-                                Songs Playlist
-                              </Link>
-                            )
-                          }
+                          {session?.user?.email === "ganwalabd1@gmail.com" ||
+                          "rxdevs100@gmail.com" ? (
+                            <Link
+                              className="dropdown-item text-black"
+                              href={"/dashboard"}
+                            >
+                              Dashboard
+                            </Link>
+                          ) : (
+                            <Link
+                              className="dropdown-item text-black"
+                              href={"/playlist"}
+                            >
+                              Your Playlist
+                            </Link>
+                          )}
                         </Dropdown.Item>
                         <Dropdown.Item as="div" className="py-1">
-                          <button className="dropdown-item text-black" onClick={handleSignOut}>Sign Out</button>
+                          <button
+                            className="dropdown-item text-black"
+                            onClick={handleSignOut}
+                          >
+                            Sign Out
+                          </button>
                         </Dropdown.Item>
                       </Dropdown.Menu>
                     </Dropdown>
                   </>
-                )
-                }
-                <form className='input-group w-auto mx-4 my-2 my-md-0 nav-search-bar order-md-first' onSubmit={handleSubmit}>
-                  <input required type='text' className='form-control bg-color border border-0' style={{height: '100%'}} placeholder='Search song ...' aria-label='Search' />
-                  <button type="submit" className='px-3 py-0 text-white btn btn-danger'>
-                    <BiSearch className='fs-6' />
+                )}
+                <form
+                  className="input-group w-auto mx-4 my-2 my-md-0 nav-search-bar order-md-first"
+                  onSubmit={handleSubmit}
+                >
+                  <input
+                    required
+                    type="text"
+                    className="form-control bg-color border border-0"
+                    style={{ height: "100%" }}
+                    placeholder="Search song ..."
+                    aria-label="Search"
+                  />
+                  <button
+                    type="submit"
+                    className="px-3 py-0 text-white btn btn-danger"
+                  >
+                    <BiSearch className="fs-6" />
                   </button>
                 </form>
               </Nav>
-
             </Offcanvas.Body>
           </Navbar.Offcanvas>
         </Navbar>
       </div>
     </>
   );
-};
+}
