@@ -1,5 +1,4 @@
-import useSWR, { SWRConfig } from "swr";
-import SongCard from "../SongCards/SongCard";
+import useSWR from "swr";
 import SongsSlider from "../Songs/SongsSlider";
 
 const fetcher = (url) => fetch(url).then((res) => res.json());

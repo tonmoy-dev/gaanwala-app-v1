@@ -1,5 +1,5 @@
-import useSWR from "swr";
 import axios from "axios";
+import useSWR from "swr";
 
 const apiURL = `${process.env.BASE_URL}/api/songs`;
 export const fetcher = async (url) =>

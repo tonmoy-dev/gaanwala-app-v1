@@ -6,8 +6,8 @@ export default async function handler(req, res) {
 
   const { method } = req;
   if (method === "GET") {
-      const playlistData = await Playlist.findOne({ "email": req.query.email });
-      res.status(200).json(playlistData);
+    const playlistData = await Playlist.findOne({ "email": req.query.email });
+    res.status(200).json(playlistData);
   }
   if (method === "POST") {
     const data = req.body;
@@ -16,7 +16,7 @@ export default async function handler(req, res) {
   }
   if (method === "PUT") {
     const data = req.body;
-    const playlistData = await Playlist.replaceOne({"email": req.query.email},data,{upsert:"true"})
+    const playlistData = await Playlist.replaceOne({ "email": req.query.email }, data, { upsert: "true" })
     res.status(200).json(playlistData);
   }
 }

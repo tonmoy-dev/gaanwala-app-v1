@@ -1,17 +1,15 @@
-import { MDBBtn, MDBInput } from "mdb-react-ui-kit";
 import { signOut, useSession } from "next-auth/react";
 import Image from "next/image";
 import Link from "next/link";
 import Script from "next/script";
-import Container from "react-bootstrap/Container";
+import Dropdown from "react-bootstrap/Dropdown";
 import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
 import Offcanvas from "react-bootstrap/Offcanvas";
-import { BiSearch } from "react-icons/bi";
-import { GiTwoCoins } from "react-icons/gi";
-import { BsList } from "react-icons/bs";
 import { AiOutlineUser } from "react-icons/ai";
-import Dropdown from "react-bootstrap/Dropdown";
+import { BiSearch } from "react-icons/bi";
+import { BsList } from "react-icons/bs";
+import { GiTwoCoins } from "react-icons/gi";
 
 export default function Navigation() {
   const { data: session } = useSession();
@@ -134,7 +132,7 @@ export default function Navigation() {
                       >
                         <Dropdown.Item as="div" className="py-1">
                           {session?.user?.email === "ganwalabd1@gmail.com" ||
-                          "rxdevs100@gmail.com" ? (
+                            "rxdevs100@gmail.com" ? (
                             <Link
                               className="dropdown-item text-black"
                               href={"/dashboard"}

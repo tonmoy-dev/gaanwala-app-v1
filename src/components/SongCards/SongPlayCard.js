@@ -1,8 +1,8 @@
 import Image from "next/image";
 import React from "react";
-import { Card, Container } from "react-bootstrap";
-import styles from "./Card.module.css";
+import { Card } from "react-bootstrap";
 import { AiFillPlayCircle } from "react-icons/ai";
+import styles from "./Card.module.css";
 
 function SongPlayCard({ dt, handelMusicPlay }) {
   return (

@@ -1,14 +1,13 @@
-import dynamic from 'next/dynamic'
-import Navbar from '../components/Navbar';
 import { SSRProvider } from "react-bootstrap";
+import Navbar from '../components/Navbar';
 
-export default function WrapperLayout({children}){
+export default function WrapperLayout({ children }) {
   return (
     <>
       <SSRProvider>
         <Navbar />
       </SSRProvider>
-      <main style={{overflow: 'hidden'}}>{children}</main>
+      <main style={{ overflow: 'hidden' }}>{children}</main>
       <footer></footer>
     </>
   );

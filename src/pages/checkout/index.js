@@ -1,8 +1,8 @@
 import { getSession } from "next-auth/react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
-import dynamic from "next/dynamic";
 
 const CheckoutInfo = dynamic(() => import("../../components/Checkout"), {
   ssr: false,
@@ -33,8 +33,8 @@ const Checkout = () => {
                 response === "success"
                   ? "green"
                   : response === "failed"
-                  ? "red"
-                  : "#ff8300",
+                    ? "red"
+                    : "#ff8300",
             }}
           >
             payment {response}

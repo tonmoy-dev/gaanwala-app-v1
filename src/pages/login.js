@@ -1,5 +1,5 @@
 import { useFormik } from "formik";
-import { MDBBtn, MDBCheckbox, MDBInput } from "mdb-react-ui-kit";
+import { MDBCheckbox, MDBInput } from "mdb-react-ui-kit";
 import { signIn } from "next-auth/react";
 import Head from "next/head";
 import Link from "next/link";
@@ -68,9 +68,8 @@ export default function Login() {
             <MDBInput
               required
               wrapperClass="mb-1"
-              className={` ${
-                formik.errors.email && formik.touched.email ? "" : ""
-              }`}
+              className={` ${formik.errors.email && formik.touched.email ? "" : ""
+                }`}
               size="lg"
               label="Email address"
               id="form1"
@@ -88,9 +87,8 @@ export default function Login() {
             <MDBInput
               required
               wrapperClass="mb-1"
-              className={` ${
-                formik.errors.password && formik.touched.password ? "" : ""
-              }`}
+              className={` ${formik.errors.password && formik.touched.password ? "" : ""
+                }`}
               size="lg"
               label="Password"
               id="form2"

@@ -1,11 +1,10 @@
 import axios from "axios";
 import {
-  MDBBtn,
   MDBModal,
   MDBModalBody,
   MDBModalContent,
   MDBModalDialog,
-  MDBModalFooter,
+  MDBModalFooter
 } from "mdb-react-ui-kit";
 import { useEffect, useState } from "react";
 import { useSWRConfig } from "swr";

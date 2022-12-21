@@ -1,7 +1,6 @@
 import dynamic from "next/dynamic";
-import { SWRConfig } from "swr";
 import Head from "next/head";
-import { useState } from "react";
+import { SWRConfig } from "swr";
 
 const Banner = dynamic(() => import("../components/Banner"), { ssr: false });
 const NewReleases = dynamic(() => import("../components/NewReleases"));

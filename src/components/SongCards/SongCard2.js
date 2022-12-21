@@ -1,8 +1,8 @@
 import Image from "next/image";
 import React from "react";
 import { Card } from "react-bootstrap";
-import styles from "./Card.module.css";
 import { useStore } from "../../services/store";
+import styles from "./Card.module.css";
 
 export default function SongCard2({ dt }) {
   const { setCentredModal, setShowItem } = useStore();

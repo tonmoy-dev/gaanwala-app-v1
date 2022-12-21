@@ -3,7 +3,7 @@ import { useSession } from "next-auth/react";
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import Prizes from "../../../components/Prizes";
- 
+
 export default function Success() {
   const { data: session } = useSession()
   const [isLoading, setLoading] = useState(false);
@@ -15,22 +15,22 @@ export default function Success() {
     const item = JSON.parse(localStorage.getItem('items'));
     item && handleGet(item);
     // console.log('effect called');
-  },[session?.user?.email]);
+  }, [session?.user?.email]);
 
   async function handlePost(item) {
     const data = {
       email: session?.user?.email,
-         songs: [
-           {
-             title: item?.title,
-             artist_name: item?.artist_name,
-             thumbnail: item?.thumbnail,
-             song_url: item?.song_url
-           }
-         ]
+      songs: [
+        {
+          title: item?.title,
+          artist_name: item?.artist_name,
+          thumbnail: item?.thumbnail,
+          song_url: item?.song_url
+        }
+      ]
     }
     axios.post(`${baseURL}`, data).then((response) => {
-      if(response.data.insertedId) {console.log('item send')};
+      if (response.data.insertedId) { console.log('item send') };
       localStorage.removeItem('items');
       setLoading(false);
     });
@@ -42,18 +42,18 @@ export default function Success() {
       .then((response) => {
         if (response?.data?.email) {
           handleUpdate(response?.data?.songs, item);
-        }else{
+        } else {
           handlePost(item);
         }
       })
   }
 
-  function handleUpdate(playlistSongs,item) {
+  function handleUpdate(playlistSongs, item) {
     axios
       .put(`${baseURL}?email=${session?.user?.email}`, {
         email: session?.user?.email,
         songs: [
-          ... playlistSongs,
+          ...playlistSongs,
           {
             _id: item?._id,
             title: item?.title,
@@ -64,7 +64,7 @@ export default function Success() {
         ]
       })
       .then((response) => {
-        if(response.data.modifiedCount) {console.log('item updated')};
+        if (response.data.modifiedCount) { console.log('item updated') };
         localStorage.removeItem('items');
         setLoading(false)
       });

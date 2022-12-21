@@ -1,6 +1,6 @@
 import SideNav from '../components/Navbar/SideNav';
 
-export default function DashboardLayout({children}){
+export default function DashboardLayout({ children }) {
   return (
     <>
       <SideNav />

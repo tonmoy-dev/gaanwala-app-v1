@@ -1,8 +1,6 @@
 import axios from 'axios';
 import { useFormik } from 'formik';
-import {
-  MDBBtn, MDBInput
-} from 'mdb-react-ui-kit';
+import { MDBInput } from 'mdb-react-ui-kit';
 import { useRouter } from 'next/router';
 import { useState } from 'react';
 import { Button } from "react-bootstrap";
@@ -81,81 +79,81 @@ export default function UploadForm() {
   }
 
   return (
-      <div className="container mx-auto bg-light w-75 px-5 py-4 mt-2">
-        <h3 className="font-weight-normal mt-2 mb-4 fs-3 text-center">
-          Upload Your Song!
-        </h3>
-        <form className='d-flex flex-column px-3 py-1 mx-auto' onSubmit={formik.handleSubmit}>
+    <div className="container mx-auto bg-light w-75 px-5 py-4 mt-2">
+      <h3 className="font-weight-normal mt-2 mb-4 fs-3 text-center">
+        Upload Your Song!
+      </h3>
+      <form className='d-flex flex-column px-3 py-1 mx-auto' onSubmit={formik.handleSubmit}>
 
-          <div className="mb-3">
-            <MDBInput required wrapperClass='mb-1' size="lg" label='Song Title' id='form1' type='text' name='song_title'
-              {...formik.getFieldProps('song_title')} />
-          </div>
-          <div className="mb-3">
-            <MDBInput required wrapperClass='mb-1' size="lg" label='Artist Name' id='form1' type='text' name='artist_name'
-              {...formik.getFieldProps('artist_name')} />
-          </div>
-          <div className="mb-3">
-            <MDBInput required wrapperClass='mb-1' size="lg" label='Song Category Name' id='form1' type='text' name='song_category'
-              {...formik.getFieldProps('song_category')} />
-          </div>
-          <div className="mb-3">
-            <MDBInput required wrapperClass='mb-1' size="lg" label='Song Cost (in Tk)' id='form1' type='number' name='song_cost'
-              {...formik.getFieldProps('song_cost')} />
-          </div>
-          <div className="mb-3">
-            <MDBInput required wrapperClass='mb-1' size="lg" label='Song Details' id='form1' type='text' name='song_details'
-              {...formik.getFieldProps('song_details')} />
-          </div>
-          <div className="mb-3">
-            <MDBInput required wrapperClass='mb-1' size="lg" label='Production Name' id='form1' type='text' name='production_name'
-              {...formik.getFieldProps('production_name')} />
-          </div>
-          <div className="mb-3 d-flex align-items-center">
-            {/* <p className='m-0 p-0'>Upload Song</p> */}
-            <Button
-              id="btnUpload"
-              className="btn"
-              onClick={() => openWidgetToSong()}
-              variant="primary"
-            >
-              Upload Song From Here
-            </Button>
-            {
-              songUrl && (
-                <small className='text-success fw-bold m-0 ms-4'>Uploaded...</small>)
-            }
-          </div>
-          <div className="mb-3 d-flex align-items-center">
-            {/* <p className='m-0 p-0'>Upload Song Thumbnail</p> */}
-            <Button
-              id="btnUpload"
-              className="btn"
-              onClick={() => openWidgetToThumbnail()}
-              variant="primary"
-            >
-              Upload Song Thumbnail Image From Here
-            </Button>
-            {
-              thumbnailUrl && (
-                <small className='text-success fw-bold m-0 ms-4'>Uploaded...</small>)
-            }
-          </div>
-          <button type='submit' className="mt-4 w-100 me-auto btn bg-danger text-white">Send</button>
-        </form>
+        <div className="mb-3">
+          <MDBInput required wrapperClass='mb-1' size="lg" label='Song Title' id='form1' type='text' name='song_title'
+            {...formik.getFieldProps('song_title')} />
+        </div>
+        <div className="mb-3">
+          <MDBInput required wrapperClass='mb-1' size="lg" label='Artist Name' id='form1' type='text' name='artist_name'
+            {...formik.getFieldProps('artist_name')} />
+        </div>
+        <div className="mb-3">
+          <MDBInput required wrapperClass='mb-1' size="lg" label='Song Category Name' id='form1' type='text' name='song_category'
+            {...formik.getFieldProps('song_category')} />
+        </div>
+        <div className="mb-3">
+          <MDBInput required wrapperClass='mb-1' size="lg" label='Song Cost (in Tk)' id='form1' type='number' name='song_cost'
+            {...formik.getFieldProps('song_cost')} />
+        </div>
+        <div className="mb-3">
+          <MDBInput required wrapperClass='mb-1' size="lg" label='Song Details' id='form1' type='text' name='song_details'
+            {...formik.getFieldProps('song_details')} />
+        </div>
+        <div className="mb-3">
+          <MDBInput required wrapperClass='mb-1' size="lg" label='Production Name' id='form1' type='text' name='production_name'
+            {...formik.getFieldProps('production_name')} />
+        </div>
+        <div className="mb-3 d-flex align-items-center">
+          {/* <p className='m-0 p-0'>Upload Song</p> */}
+          <Button
+            id="btnUpload"
+            className="btn"
+            onClick={() => openWidgetToSong()}
+            variant="primary"
+          >
+            Upload Song From Here
+          </Button>
+          {
+            songUrl && (
+              <small className='text-success fw-bold m-0 ms-4'>Uploaded...</small>)
+          }
+        </div>
+        <div className="mb-3 d-flex align-items-center">
+          {/* <p className='m-0 p-0'>Upload Song Thumbnail</p> */}
+          <Button
+            id="btnUpload"
+            className="btn"
+            onClick={() => openWidgetToThumbnail()}
+            variant="primary"
+          >
+            Upload Song Thumbnail Image From Here
+          </Button>
+          {
+            thumbnailUrl && (
+              <small className='text-success fw-bold m-0 ms-4'>Uploaded...</small>)
+          }
+        </div>
+        <button type='submit' className="mt-4 w-100 me-auto btn bg-danger text-white">Send</button>
+      </form>
 
-        {
-          success && (<div className='mt-3 mx-auto rounded bg-success w-50'>
-            <p className='text-center text-white p-2 m-0'>Uploaded Successfully</p>
-          </div>)
-        }
-        {
-          error && !success && (
-            <div className='mt-3 rounded w-100 mx-auto text-center'>
-              <small className='text-danger fw-bold p-2'>{error}</small>
-            </div>
-          )
-        }
-      </div>
+      {
+        success && (<div className='mt-3 mx-auto rounded bg-success w-50'>
+          <p className='text-center text-white p-2 m-0'>Uploaded Successfully</p>
+        </div>)
+      }
+      {
+        error && !success && (
+          <div className='mt-3 rounded w-100 mx-auto text-center'>
+            <small className='text-danger fw-bold p-2'>{error}</small>
+          </div>
+        )
+      }
+    </div>
   );
 };

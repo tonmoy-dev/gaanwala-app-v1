@@ -1,8 +1,8 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { VscLoading } from "react-icons/vsc";
-import { usePersistStore } from "../../services/store";
 import cartData from "../../data";
+import { usePersistStore } from "../../services/store";
 import styles from "../../styles/CheckoutStyles.module.scss";
 import CartItems from "./CartItems";
 import CustomerInfo from "./CustomerInfo";

@@ -1,8 +1,6 @@
-import axios from "axios";
 import Table from "react-bootstrap/Table";
-import useSWR from "swr";
-import { useStore } from "../../services/store";
 import useSongsFetcher from "../../hooks/useSongsFetcher";
+import { useStore } from "../../services/store";
 
 function SongsList() {
   const { setStaticModal, setSongId } = useStore();

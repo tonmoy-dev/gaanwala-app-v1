@@ -1,48 +1,29 @@
-import React, { useState } from 'react';
-import { signOut, useSession } from "next-auth/react"
-import Image from "next/image"
-import Link from 'next/link'
-import Script from "next/script"
 import {
-  MDBContainer,
-  MDBNavbar,
-  MDBNavbarBrand,
-  MDBNavbarToggler,
-  MDBIcon,
-  MDBNavbarNav,
-  MDBNavbarItem,
-  MDBNavbarLink,
-  MDBDropdown,
-  MDBDropdownToggle,
-  MDBDropdownMenu,
-  MDBDropdownItem,
-  MDBDropdownLink,
-  MDBCollapse,
-  MDBRipple,
-  MDBBadge,
-  MDBInput,
-  MDBListGroup,
-  MDBListGroupItem
+  MDBCollapse, MDBContainer, MDBListGroup, MDBNavbar, MDBNavbarItem, MDBNavbarNav, MDBNavbarToggler
 } from 'mdb-react-ui-kit';
-import { BsList } from 'react-icons/bs'
-import { AiOutlineUser } from 'react-icons/ai'
+import { signOut, useSession } from "next-auth/react";
+import Image from "next/image";
+import Link from 'next/link';
+import React, { useState } from 'react';
 import Dropdown from 'react-bootstrap/Dropdown';
+import { AiOutlineUser } from 'react-icons/ai';
+import { BsList } from 'react-icons/bs';
 
 export default function SideNav() {
   const [showShow, setShowShow] = useState(false);
-  const { data:session } = useSession();
+  const { data: session } = useSession();
 
   const toggleShow = () => setShowShow(!showShow);
 
   const navItems = [
-   { name: 'Home', path: '/' },
-   { name: 'Songs', path: '/dashboard/admin/manageSongs' },
-   { name: 'Add Song', path: '/dashboard/admin/addSong' },
-   { name: 'Customers', path: '/dashboard/admin/manageCustomers' },
- ]
- function handleSignOut() {
-   signOut()
- }
+    { name: 'Home', path: '/' },
+    { name: 'Songs', path: '/dashboard/admin/manageSongs' },
+    { name: 'Add Song', path: '/dashboard/admin/addSong' },
+    { name: 'Customers', path: '/dashboard/admin/manageCustomers' },
+  ]
+  function handleSignOut() {
+    signOut()
+  }
 
   return (
     <>
@@ -50,16 +31,16 @@ export default function SideNav() {
         <div className="position-sticky">
           <MDBListGroup flush className="mx-3 mt-4">
             {
-              navItems.map((item,index) => (
-                <Link key={index} className="text-start py-3 rounded text-light btn w-100 text-capitalize" style={{fontSize:'15px'}} href={item.path}>
+              navItems.map((item, index) => (
+                <Link key={index} className="text-start py-3 rounded text-light btn w-100 text-capitalize" style={{ fontSize: '15px' }} href={item.path}>
                   {item.name}
                 </Link>
               ))
             }
             <div className="p-4 d-block d-lg-none">
               <Dropdown align="start" drop="down">
-                <Dropdown.Toggle split={true} id="dropdown-button-dark-example1" variant="transparent"  className="p-0">
-                  { !session?.user?.image && <AiOutlineUser className="text-white fs-4 rounded-circle border border-2" style={{padding: '2px'}}/> }
+                <Dropdown.Toggle split={true} id="dropdown-button-dark-example1" variant="transparent" className="p-0">
+                  {!session?.user?.image && <AiOutlineUser className="text-white fs-4 rounded-circle border border-2" style={{ padding: '2px' }} />}
                   {
                     session?.user?.image &&
                     <Image
@@ -72,7 +53,7 @@ export default function SideNav() {
                   }
                 </Dropdown.Toggle>
 
-                <Dropdown.Menu align="start"  variant="light" className="py-1">
+                <Dropdown.Menu align="start" variant="light" className="py-1">
                   <Dropdown.Item as="div" className="py-1">
                     <button className="dropdown-item text-black" onClick={handleSignOut}>Sign Out</button>
                   </Dropdown.Item>
@@ -110,13 +91,13 @@ export default function SideNav() {
               aria-label='Toggle navigation'
               onClick={toggleShow}
             >
-              <BsList className="fs-2 text-white"/>
+              <BsList className="fs-2 text-white" />
             </MDBNavbarToggler>
 
             <MDBNavbarItem className='me-3 me-lg-0 d-flex align-items-center d-none d-lg-block'>
               <Dropdown align="start" drop="down">
-                <Dropdown.Toggle split={true} id="dropdown-button-dark-example1" variant="transparent"  className="p-0">
-                  { !session?.user?.image && <AiOutlineUser className="text-white fs-4 rounded-circle border border-2" style={{padding: '2px'}}/> }
+                <Dropdown.Toggle split={true} id="dropdown-button-dark-example1" variant="transparent" className="p-0">
+                  {!session?.user?.image && <AiOutlineUser className="text-white fs-4 rounded-circle border border-2" style={{ padding: '2px' }} />}
                   {
                     session?.user?.image &&
                     <Image

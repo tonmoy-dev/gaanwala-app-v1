@@ -1,5 +1,4 @@
 import {
-    MDBBtn,
     MDBModal, MDBModalBody, MDBModalContent, MDBModalDialog, MDBModalFooter, MDBModalHeader
 } from 'mdb-react-ui-kit';
 import Link from 'next/link';

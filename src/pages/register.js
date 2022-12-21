@@ -1,7 +1,5 @@
 import { useFormik } from 'formik';
-import {
-	MDBBtn, MDBCheckbox, MDBInput
-} from 'mdb-react-ui-kit';
+import { MDBCheckbox, MDBInput } from 'mdb-react-ui-kit';
 import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';

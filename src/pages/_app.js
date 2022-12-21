@@ -1,9 +1,9 @@
-import { SessionProvider } from "next-auth/react";
-import DashboardLayout from "../layouts/dashboardLayout";
-import WrapperLayout from "../layouts/wrapperLayout";
-import { useRouter } from "next/router";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "mdb-react-ui-kit/dist/css/mdb.min.css";
+import { SessionProvider } from "next-auth/react";
+import { useRouter } from "next/router";
+import DashboardLayout from "../layouts/dashboardLayout";
+import WrapperLayout from "../layouts/wrapperLayout";
 import "../styles/globals.css";
 import "../styles/index.scss";
 
@@ -14,7 +14,7 @@ function MyApp({ Component, pageProps: { session, ...pageProps } }) {
     <>
       <SessionProvider session={session}>
         {router.pathname === "/dashboard" ||
-        router.pathname.startsWith("/dashboard") ? (
+          router.pathname.startsWith("/dashboard") ? (
           <DashboardLayout>
             <Component {...pageProps} />
           </DashboardLayout>

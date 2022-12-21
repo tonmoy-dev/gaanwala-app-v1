@@ -1,21 +1,14 @@
 import {
-  MDBBtn,
   MDBCard,
-  MDBCardBody,
-  MDBCardImage,
-  MDBCardTitle,
-  MDBCol,
+  MDBCardBody, MDBCol,
   MDBModal,
   MDBModalBody,
   MDBModalContent,
   MDBModalDialog,
-  MDBModalFooter,
-  MDBModalHeader,
-  MDBModalTitle,
-  MDBRow,
+  MDBModalFooter, MDBRow
 } from "mdb-react-ui-kit";
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import { usePersistStore, useStore } from "../../services/store";
 

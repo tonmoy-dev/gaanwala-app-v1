@@ -6,8 +6,8 @@ export default async function handler(req, res) {
 
   switch (req.method) {
     case "GET":
-    const getSongs = await Songs.find({}).toArray();
-    res.status(200).json(getSongs);
+      const getSongs = await Songs.find({}).toArray();
+      res.status(200).json(getSongs);
       break;
     case "POST":
       const data = req.body;
@@ -16,8 +16,8 @@ export default async function handler(req, res) {
       break;
     case "PUT":
       // const data = req.body;
-    //   const playlistData = await db.collection("userplaylists").replaceOne({"email": req.query.email},data,{upsert:"true"})
-    //   res.status(200).json(playlistData);
+      //   const playlistData = await db.collection("userplaylists").replaceOne({"email": req.query.email},data,{upsert:"true"})
+      //   res.status(200).json(playlistData);
       break;
     default:
       console.log('HTTP method is not valid');
