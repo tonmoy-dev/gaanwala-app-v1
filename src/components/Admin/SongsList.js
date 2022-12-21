@@ -1,11 +1,12 @@
 import axios from "axios";
 import Table from "react-bootstrap/Table";
 import useSWR from "swr";
-import useDashboardStore from "../../services/stores/dashboardStore";
+import { useStore } from "../../services/store";
 import useSongsFetcher from "../../hooks/useSongsFetcher";
 
 function SongsList() {
-  const { setStaticModal, setSongId } = useDashboardStore((state) => state);
+  const { setStaticModal, setSongId } = useStore();
+
   const toggleShow = (id) => {
     setStaticModal();
     setSongId(id);

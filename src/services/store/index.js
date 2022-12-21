@@ -12,13 +12,13 @@ export const useStore = create((set) => ({
   showItem: {},
   setShowItem: (payload) => set((state) => ({ showItem: payload })),
   // Song Remove modal
-  staticModal: false,
   songId: "",
+  setSongId: (payload) => set((state) => ({ songId: payload })),
+  staticModal: false,
   setStaticModal: () =>
     set((state) => ({
       staticModal: state.staticModal === true ? false : true,
     })),
-  setSongId: (payload) => set((state) => ({ songId: payload })),
 }));
 
 export const usePersistStore = create(

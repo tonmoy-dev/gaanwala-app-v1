@@ -9,13 +9,11 @@ import {
 } from "mdb-react-ui-kit";
 import { useEffect, useState } from "react";
 import { useSWRConfig } from "swr";
-import useDashboardStore from "../../services/stores/dashboardStore";
+import { useStore } from "../../services/store";
 
 export default function SongRemove() {
   const [isBrowser, setIsBrowser] = useState(false);
-  const { songId, setSongId, staticModal, setStaticModal } = useDashboardStore(
-    (state) => state
-  );
+  const { songId, setSongId, staticModal, setStaticModal } = useStore();
 
   const { mutate } = useSWRConfig();
 
