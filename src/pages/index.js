@@ -1,28 +1,17 @@
 import dynamic from "next/dynamic";
-import { useSession } from "next-auth/react";
-import useSWR, { SWRConfig } from "swr";
-// import { fetcher } from "../hooks/useSongsFetcher";
+import { SWRConfig } from "swr";
 import Head from "next/head";
 import { useState } from "react";
-import useSongsFetcher from "../hooks/useSongsFetcher";
-
-// import Banner from '../components/Banner';
-// import CheckoutModal from '../components/Checkout/CheckoutModal';
-// import PurchaseModal from "../components/Purchase/PurchaseModal";
-// // import Player from '../components/Player';
-// import NewReleases from '../components/NewReleases';
 
 const Banner = dynamic(() => import("../components/Banner"), { ssr: false });
 const NewReleases = dynamic(() => import("../components/NewReleases"));
 const PurchaseModal = dynamic(() =>
   import("../components/Purchase/PurchaseModal")
 );
-const CheckoutModal = dynamic(() =>
-  import("../components/Checkout/CheckoutModal")
-);
 
 const API = `${process.env.BASE_URL}/api/songs`;
 const fetcher = (url) => fetch(url).then((res) => res.json());
+
 export async function getStaticProps() {
   const songs = await fetcher(API);
   return {
@@ -35,34 +24,6 @@ export async function getStaticProps() {
 }
 
 export default function Home({ fallback }) {
-  const { data: session } = useSession();
-  const [item2, setItem2] = useState({});
-  const [isPurchase, setIsPurchase] = useState(false);
-  const [isLoading, setLoading] = useState(false);
-  const [centredModal, setCentredModal] = useState(false);
-  const [centredModal2, setCentredModal2] = useState(false);
-  // const [items, setItems] = useState(data);
-  // const [item, setItem] = useState({});
-  // const [playlist, setPlaylist] = useState(
-  //   userData
-  //   ?.songs);
-  // const [showPlayer, setShowPlayer] = useState(false);
-  // const { data } = useSongsFetcher();
-  // const { data } = useSWR(API);
-  // purchase modal
-  const showToggle = () => setCentredModal(!centredModal);
-  const showToggle2 = () => setCentredModal2(!centredModal2);
-
-  const handelMusicPlay2 = (e) => {
-    setItem2(e);
-  };
-  // const handelMusicPlay = (e) => {
-  //   setItem(e);
-  //   setShowPlayer(true);
-  //   setIsPurchase(true);
-  //   // console.log(e);
-  // }
-
   return (
     <SWRConfig value={{ fallback }}>
       <div>
@@ -74,29 +35,8 @@ export default function Home({ fallback }) {
 
         <main>
           <Banner />
-          {/* {data && ( */}
-          <NewReleases
-            // data={data}
-            showToggle={showToggle}
-            isLoading={isLoading}
-            handelMusicPlay2={handelMusicPlay2}
-          />
-          {/* )} */}
-          <PurchaseModal
-            item2={item2}
-            session={session}
-            showToggle={showToggle}
-            centredModal={centredModal}
-            setCentredModal={setCentredModal}
-            showToggle2={showToggle2}
-          />
-          <CheckoutModal
-            showToggle2={showToggle2}
-            centredModal2={centredModal2}
-            setCentredModal2={setCentredModal2}
-            item2={item2}
-            setIsPurchase={setIsPurchase}
-          />
+          <NewReleases />
+          <PurchaseModal />
         </main>
 
         <footer

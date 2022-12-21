@@ -2,16 +2,16 @@ import { getSession } from "next-auth/react";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
-import useCheckoutStore from "../../services/stores/checkoutStore";
-import CheckoutInfo from "../../components/Checkout";
+import dynamic from "next/dynamic";
 
+const CheckoutInfo = dynamic(() => import("../../components/Checkout"), {
+  ssr: false,
+});
 const Checkout = () => {
   const router = useRouter();
   const [response, setResponse] = useState("");
   const path = router.pathname?.split("/")[2];
 
-  const { item } = useCheckoutStore((state) => state);
-  // console.log(item);
   useEffect(() => {
     if (path && path === "success") setResponse("success");
     else if (path && path === "fail") setResponse("failed");

@@ -1,7 +1,7 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { VscLoading } from "react-icons/vsc";
-import useCheckoutStore from "../../services/stores/checkoutStore";
+import { usePersistStore } from "../../services/store";
 import cartData from "../../data";
 import styles from "../../styles/CheckoutStyles.module.scss";
 import CartItems from "./CartItems";
@@ -9,7 +9,7 @@ import CustomerInfo from "./CustomerInfo";
 import PaymentInfo from "./PaymentInfo";
 
 const CheckoutInfo = ({ setIsPurchase }) => {
-  const { item } = useCheckoutStore((state) => state);
+  const checkoutItem = usePersistStore((state) => state.checkoutItem);
   const [active, setActive] = useState(1);
   const [loading, setLoading] = useState(false);
   const [itemPurchased, setItemPurchased] = useState(false);
@@ -60,8 +60,8 @@ const CheckoutInfo = ({ setIsPurchase }) => {
   };
   useEffect(() => {
     localStorage.removeItem("items");
-    localStorage.setItem("items", JSON.stringify(item));
-  }, [itemPurchased, item]);
+    localStorage.setItem("items", checkoutItem);
+  }, [itemPurchased, checkoutItem]);
 
   const onHandleCheckout = async () => {
     // setLoading(true);
@@ -107,7 +107,7 @@ const CheckoutInfo = ({ setIsPurchase }) => {
           <div className="bg-light p-2">
             <h3 className="fs-5 text-center fw-semibold">Purchase Summary</h3>
             <CartItems
-              item={item}
+              item={checkoutItem}
               checkoutBtn={false}
               customStyles={{
                 boxShadow: "none",
@@ -131,7 +131,7 @@ const CheckoutInfo = ({ setIsPurchase }) => {
               setError={setError}
             />
             <PaymentInfo
-              item={item}
+              item={checkoutItem}
               formData={formData}
               handleInputChange={handleInputChange}
               setError={setError}

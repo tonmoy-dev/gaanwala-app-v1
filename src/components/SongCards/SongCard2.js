@@ -2,14 +2,18 @@ import Image from "next/image";
 import React from "react";
 import { Card } from "react-bootstrap";
 import styles from "./Card.module.css";
+import { useStore } from "../../services/store";
 
-export default function SongCard2({ handelMusicPlay2, showToggle, dt }) {
+export default function SongCard2({ dt }) {
+  const { setCentredModal, setShowItem } = useStore();
+
+  function showToggle() {
+    setShowItem(dt);
+    setCentredModal();
+  }
   return (
-    <div
-      className="rounded mx-2 mx-sm-3 mx-md-3 mx-xl-4 mx-xxl-3"
-      onClick={showToggle}
-    >
-      <Card onClick={() => handelMusicPlay2(dt)} className={styles.card}>
+    <div className="rounded mx-2 mx-sm-3 mx-md-3 mx-xl-4 mx-xxl-3">
+      <Card onClick={showToggle} className={styles.card}>
         <div className={styles.wrapper}>
           <Image
             src={dt?.thumbnail || "https://i.ibb.co/9s431C3/google.png"}

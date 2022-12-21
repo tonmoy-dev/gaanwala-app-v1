@@ -7,12 +7,12 @@ import { useRouter } from "next/router";
 import GoogleButton from "react-google-button";
 import login_validate from "../features/validation/validate";
 import AuthLayout from "../layouts/authLayout";
-import useCallbackPathStore from "../services/stores/callbackPathStore";
+import { usePersistStore } from "../services/store";
 
 export default function Login() {
   const router = useRouter();
-  const { pathName } = useCallbackPathStore((state) => state);
-  console.log("ok", pathName);
+  const pathName = usePersistStore((state) => state.pathName);
+  console.log(pathName);
   const formik = useFormik({
     initialValues: {
       email: "",
@@ -22,27 +22,24 @@ export default function Login() {
     onSubmit,
   });
 
+  const url = pathName ? `${pathName}` : "/";
+
   async function onSubmit(values, { resetForm }) {
     // console.log(values)
     const status = await signIn("credentials", {
       redirect: false,
       email: values.email,
       password: values.password,
-      callbackUrl: "/",
+      callbackUrl: url,
     });
     resetForm();
 
     if (status.ok) router.push(status.url);
   }
 
-  const url = pathName
-    ? `${process.env.BASE_URL}${pathName}`
-    : `${process.env.BASE_URL}`;
-
   // Google Handler function
   async function handleGoogleSignin() {
     signIn("google", { callbackUrl: url });
-    // signIn('google', { callbackUrl : 'http://localhost:3000' })
   }
 
   return (

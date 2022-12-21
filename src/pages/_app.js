@@ -2,7 +2,6 @@ import { SessionProvider } from "next-auth/react";
 import DashboardLayout from "../layouts/dashboardLayout";
 import WrapperLayout from "../layouts/wrapperLayout";
 import { useRouter } from "next/router";
-// import "@fortawesome/fontawesome-free/css/all.min.css";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "mdb-react-ui-kit/dist/css/mdb.min.css";
 import "../styles/globals.css";

@@ -1,12 +1,11 @@
 import useSWR, { SWRConfig } from "swr";
 import SongCard from "../SongCards/SongCard";
 import SongsSlider from "../Songs/SongsSlider";
-// import { fetcher } from "../../hooks/useSongsFetcher";
-// const API = `${process.env.BASE_URL}/api/songs`;
+
 const fetcher = (url) => fetch(url).then((res) => res.json());
 
-function NewReleases({ handelMusicPlay2, isLoading, showToggle }) {
-  const { data } = useSWR("/api/songs", fetcher);
+function NewReleases() {
+  const { data, isLoading } = useSWR("/api/songs", fetcher);
 
   return (
     <div className="mx-auto">
@@ -20,13 +19,7 @@ function NewReleases({ handelMusicPlay2, isLoading, showToggle }) {
         </button>
       </div>
       {isLoading && <div>Loading......</div>}
-      {!isLoading && (
-        <SongsSlider
-          data={data}
-          showToggle={showToggle}
-          handelMusicPlay2={handelMusicPlay2}
-        />
-      )}
+      {!isLoading && <SongsSlider data={data} />}
     </div>
   );
 }

@@ -17,23 +17,30 @@ import {
 import Link from "next/link";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
-import useCheckoutStore from "../../services/stores/checkoutStore";
-import useCallbackPathStore from "../../services/stores/callbackPathStore";
+import { usePersistStore, useStore } from "../../services/store";
 
-const PurchaseModal = ({
-  item2,
-  session,
-  centredModal,
-  setCentredModal,
-  showToggle,
-  showToggle2,
-}) => {
+export default function PurchaseModal() {
   const [isBrowser, setIsBrowser] = useState(false);
+  const {
+    setCentredModal,
+    centredModal,
+    showItem: item,
+    setShowItem,
+  } = useStore();
+  const { setCheckoutItem, setPathName } = usePersistStore((state) => state);
+
+  const showToggle = () => {
+    setCentredModal();
+  };
+  function handlePurchase() {
+    setCentredModal();
+    setCheckoutItem(item);
+    setPathName("/checkout");
+  }
   useEffect(() => {
     setIsBrowser(typeof window !== "undefined");
   }, []);
-  const { setItem } = useCheckoutStore((state) => state);
-  const { setPathName } = useCallbackPathStore((state) => state);
+
   const {
     _id,
     song_title,
@@ -44,11 +51,17 @@ const PurchaseModal = ({
     production_name,
     thumbnail,
     song_url,
-  } = item2;
+  } = item;
+
   return (
     <>
       {isBrowser ? (
-        <MDBModal tabIndex="-1" show={centredModal} setShow={setCentredModal}>
+        <MDBModal
+          staticBackdrop
+          tabIndex="-1"
+          show={centredModal}
+          setShow={() => setCentredModal}
+        >
           <MDBModalDialog centered size="md">
             <MDBModalContent>
               <MDBModalBody>
@@ -56,7 +69,7 @@ const PurchaseModal = ({
                   <MDBRow className="g-0">
                     <MDBCol md="5">
                       <Image
-                        src={item2?.thumbnail}
+                        src={thumbnail}
                         width={200}
                         height={250}
                         className="rounded"
@@ -82,25 +95,11 @@ const PurchaseModal = ({
                 <button className="btn btn-dark" onClick={showToggle}>
                   Close
                 </button>
-                {!session?.user?.email ? (
-                  <Link className="text-white" href="/login">
-                    <button
-                      className="btn btn-danger"
-                      onClick={() => setPathName("/checkout")}
-                    >
-                      Purchase Now
-                    </button>
-                  </Link>
-                ) : (
-                  <Link href={"/checkout"}>
-                    <button
-                      className="btn btn-danger"
-                      onClick={() => setItem(item2)}
-                    >
-                      Purchase Now
-                    </button>
-                  </Link>
-                )}
+                <Link href={"/checkout"}>
+                  <button className="btn btn-danger" onClick={handlePurchase}>
+                    Purchase Now
+                  </button>
+                </Link>
               </MDBModalFooter>
             </MDBModalContent>
           </MDBModalDialog>
@@ -110,6 +109,4 @@ const PurchaseModal = ({
       )}
     </>
   );
-};
-
-export default PurchaseModal;
+}
