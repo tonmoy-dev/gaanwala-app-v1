@@ -1,6 +1,7 @@
 import dynamic from "next/dynamic";
 import Head from "next/head";
 import { SWRConfig } from "swr";
+import axios from "axios";
 
 const Banner = dynamic(() => import("../components/Banner"), { ssr: false });
 const NewReleases = dynamic(() => import("../components/NewReleases"));
@@ -8,8 +9,11 @@ const PurchaseModal = dynamic(() =>
   import("../components/Purchase/PurchaseModal")
 );
 
-const API = `${process.env.BASE_URL}/api/songs`;
-const fetcher = (url) => fetch(url).then((res) => res.json());
+let API = `${process.env.BASE_URL}/api/songs`;
+const fetcher = async (url) =>
+  await axios.get(url).then((res) => {
+    return res.data;
+  });
 
 export async function getStaticProps() {
   const songs = await fetcher(API);
