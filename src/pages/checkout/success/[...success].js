@@ -23,9 +23,9 @@ export default function Success() {
       songs: [
         {
           title: item?.title,
-          artist_name: item?.artist_name,
-          thumbnail: item?.thumbnail,
-          song_url: item?.song_url
+          artist: item?.artist,
+          thumbnail_url: item?.thumbnail_url,
+          song_src_url: item?.song_src_url
         }
       ]
     }
@@ -57,9 +57,9 @@ export default function Success() {
           {
             _id: item?._id,
             title: item?.title,
-            artist_name: item?.artist_name,
-            thumbnail: item?.thumbnail,
-            song_url: item?.song_url
+            artist: item?.artist,
+            thumbnail_url: item?.thumbnail_url,
+            song_src_url: item?.song_src_url
           }
         ]
       })

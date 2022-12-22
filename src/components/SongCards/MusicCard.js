@@ -17,17 +17,17 @@ function MusicCard({ handelMusicPlay2, isLoading, items, showToggle }) {
                 <Card onClick={() => handelMusicPlay2(dt)} className={styles.card}>
                   <div className={styles.wrapper}>
                     <Image src={dt
-                      ?.thumbnail || 'https://i.ibb.co/3Nxr724/Gift-bro-1.png'} alt="Picture" width={170} height={170} />
+                      ?.thumbnail_url || 'https://i.ibb.co/3Nxr724/Gift-bro-1.png'} alt="Picture" width={170} height={170} />
                     <div className={styles.info}>
                       <div className={styles.content}>
                         <small>{
                           dt
-                            ?.song_details
+                            ?.details
                         }</small>
                         <br />
                         <small>Song cost {
                           dt
-                            ?.song_cost
+                            ?.price
                         }
                           Tk</small>
                       </div>
@@ -36,11 +36,11 @@ function MusicCard({ handelMusicPlay2, isLoading, items, showToggle }) {
                   <div className="d-flex flex-column">
                     <p className="fs-6 text-light">{
                       dt
-                        ?.song_title.slice(0, 20)
+                        ?.name.slice(0, 20)
                     }</p>
                     <small className="text-secondary">{
                       dt
-                        ?.artist_name
+                        ?.artist
                     }</small>
                   </div>
                 </Card>

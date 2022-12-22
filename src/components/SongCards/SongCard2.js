@@ -16,7 +16,7 @@ export default function SongCard2({ dt }) {
       <Card onClick={showToggle} className={styles.card}>
         <div className={styles.wrapper}>
           <Image
-            src={dt?.thumbnail || "https://i.ibb.co/9s431C3/google.png"}
+            src={dt?.thumbnail_url || "https://i.ibb.co/9s431C3/google.png"}
             alt="Picture"
             width={170}
             height={170}
@@ -27,25 +27,24 @@ export default function SongCard2({ dt }) {
           />
           <div className={styles.info}>
             <div className={styles.content}>
-              <small>{dt?.song_details}</small>
+              <small>{dt?.name}</small>
               <br />
               <small>
-                Song cost {dt?.song_cost}
-                Tk
+                Price &#2547; {dt?.price}
               </small>
             </div>
           </div>
         </div>
         <div className="d-flex flex-column">
           <p className="fs-6 text-light">
-            {dt.song_title.length >= 14
-              ? dt?.song_title.slice(0, 14) + "..."
-              : dt?.song_title}
+            {dt.name.length >= 14
+              ? dt?.name.slice(0, 14) + "..."
+              : dt?.name}
           </p>
           <small className="text-secondary">
-            {dt.artist_name.length >= 14
-              ? dt?.artist_name.slice(0, 14) + "..."
-              : dt?.artist_name}
+            {dt.artist.length >= 14
+              ? dt?.artist.slice(0, 14) + "..."
+              : dt?.artist}
           </small>
         </div>
       </Card>

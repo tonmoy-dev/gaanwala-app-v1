@@ -73,7 +73,7 @@ function Player({ item, showPlayer, isPurchase }) {
                 <div className={styles.audioPlayer} style={{ height: "70px" }}>
                     <div style={{ display: "flex", alignItem: "center" }}>
                         <Image
-                            src={item?.thumbnail}
+                            src={item?.thumbnail_url}
                             alt="Player Image"
                             width={50}
                             height={50}
@@ -81,11 +81,11 @@ function Player({ item, showPlayer, isPurchase }) {
                         />
                         <div style={{ lineHeight: "0.5" }}>
                             <h4 style={{ color: "white" }}>{item?.title}</h4>
-                            <p style={{ color: "white" }}>{item?.artist_name}</p>
+                            <p style={{ color: "white" }}>{item?.artist}</p>
                         </div>
                     </div>
                     <div className={styles.audio}>
-                        <audio ref={audioPlayer} src={item?.song_url} preload="metadata"></audio>
+                        <audio ref={audioPlayer} src={item?.song_src_url} preload="metadata"></audio>
                         <button className={styles.forwardBackward} onClick={backThirty}><MdSkipPrevious /></button>
                         <button onClick={togglePlayPause} className={styles.playPause}>
                             {isPlaying ? <FaPause /> : <FaPlay />}
@@ -103,7 +103,7 @@ function Player({ item, showPlayer, isPurchase }) {
                         {/* duration */}
                         {(duration) && (<div className={styles.duration}>{calculateTime(duration)}</div>)}
                     </div>
-                    <a href={item?.song_url} download={item?.title}><MdDownloadForOffline style={{ color: "white", fontSize: "30px" }} />  </a>
+                    <a href={item?.song_src_url} download={item?.title}><MdDownloadForOffline style={{ color: "white", fontSize: "30px" }} />  </a>
                 </div>
             )}
 

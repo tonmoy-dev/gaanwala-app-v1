@@ -62,22 +62,22 @@ const CheckoutInfo = () => {
             <div className="row d-flex justify-content-between align-items-center">
               <div className="col-md-3">
                 <img
-                  src={checkoutItem?.thumbnail}
+                  src={checkoutItem?.thumbnail_url}
                   className="img-fluid rounded-3"
-                  alt="thumbnail"
+                  alt="thumbnail_url"
                 />
               </div>
               <div className="col-md-6">
-                <p className="lead fw-normal">{checkoutItem?.song_title}</p>
+                <p className="lead fw-normal">{checkoutItem?.name}</p>
                 <p className="mb-2">
                   <span className="text-muted">
-                    {checkoutItem?.artist_name}
+                    {checkoutItem?.artist}
                   </span>
                 </p>
               </div>
               <div className="col-md-3">
                 <h5 className="mb-0">
-                  Total Cost: &#2547; {checkoutItem?.song_cost}
+                  Total Cost: &#2547; {checkoutItem?.price}
                 </h5>
               </div>
             </div>
@@ -151,7 +151,7 @@ const CheckoutInfo = () => {
                     : false
                 }
               >
-                Proceed to Pay &#2547; {checkoutItem?.song_cost}
+                Proceed to Pay &#2547; {checkoutItem?.price}
               </button>
             </form>
           </div>

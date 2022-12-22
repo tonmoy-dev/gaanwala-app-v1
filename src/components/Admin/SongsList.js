@@ -29,9 +29,9 @@ function SongsList() {
         {(!isLoading || !isValidating) &&
           data?.map((data) => (
             <tr key={data._id}>
-              <td>{data?.song_category}</td>
-              <td>{data?.song_title}</td>
-              <td>{data?.song_cost}</td>
+              <td>{data?.category}</td>
+              <td>{data?.name}</td>
+              <td>{data?.price}</td>
               <td>
                 <button
                   onClick={() => toggleShow(data._id)}

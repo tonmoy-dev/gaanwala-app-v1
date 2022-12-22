@@ -30,7 +30,7 @@ function MusicCard2({ playlist, handelMusicPlay }) {
             className={styles.card}
           >
             <Image
-              src={dt?.thumbnail || "https://i.ibb.co/3Nxr724/Gift-bro-1.png"}
+              src={dt?.thumbnail_url || "https://i.ibb.co/3Nxr724/Gift-bro-1.png"}
               alt="Picture"
               width={208}
               height={208}
@@ -55,7 +55,7 @@ function MusicCard2({ playlist, handelMusicPlay }) {
                   fontWeight: "bold",
                 }}
               >
-                {dt?.artist_name}
+                {dt?.artist}
               </p>
             </div>
           </Card>

@@ -36,14 +36,13 @@ export default function PurchaseModal() {
 
   const {
     _id,
-    song_title,
-    artist_name,
-    song_category,
-    song_cost,
-    song_details,
-    production_name,
-    thumbnail,
-    song_url,
+    name,
+    artist,
+    category,
+    price,
+    details,
+    production,
+    thumbnail_url,
   } = item;
 
   return (
@@ -57,34 +56,34 @@ export default function PurchaseModal() {
         >
           <MDBModalDialog centered size="md">
             <MDBModalContent>
-              <MDBModalBody>
+              <MDBModalBody className="pb-0 py-md-2 mx-md-2 py-lg-0">
                 <MDBCard className="shadow-none">
                   <MDBRow className="g-0">
-                    <MDBCol md="5">
+                    <MDBCol md="5" className="my-auto d-flex">
                       <Image
-                        src={thumbnail}
+                        src={thumbnail_url}
                         width={200}
                         height={250}
                         className="rounded"
-                        alt="thumbnail"
-                        style={{ objectFit: "cover" }}
+                        alt="thumbnail_url"
+                        style={{ objectFit: "cover", maxWidth: '100%' , height:'auto' , margin: '0 auto'}}
                       />
                     </MDBCol>
                     <MDBCol md="7">
                       <MDBCardBody>
-                        <span className="fs-6 fw-semibold">{song_title}</span>{" "}
+                        <span className="fs-6 fw-semibold">{name}</span>{" "}
                         <br />
-                        <small>{artist_name}</small> <br />
-                        <small>{song_category}</small> <br />
-                        <small>Song Cost {song_cost} Tk</small> <br />
-                        <small>{song_details}</small> <br />
-                        <small>{production_name}.</small> <br />
+                        <small>{artist}</small> <br />
+                        <small>{category}</small> <br />
+                        <small>Price &#2547; {price}</small> <br />
+                        <small>{details?.slice(0,50)}...</small> <br />
+                        <small>Production: {production}</small> <br />
                       </MDBCardBody>
                     </MDBCol>
                   </MDBRow>
                 </MDBCard>
               </MDBModalBody>
-              <MDBModalFooter className="border border-0">
+              <MDBModalFooter className="border border-0 pt-0">
                 <button className="btn btn-dark" onClick={showToggle}>
                   Close
                 </button>

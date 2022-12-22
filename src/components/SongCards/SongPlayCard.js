@@ -11,7 +11,7 @@ function SongPlayCard({ dt, handelMusicPlay }) {
         <Card className={styles.card}>
           <div className={styles.wrapper}>
             <Image
-              src={dt?.thumbnail || "https://i.ibb.co/9s431C3/google.png"}
+              src={dt?.thumbnail_url || "https://i.ibb.co/9s431C3/google.png"}
               alt="Picture"
               width={170}
               height={170}
@@ -26,8 +26,8 @@ function SongPlayCard({ dt, handelMusicPlay }) {
             </div>
           </div>
           <div className="d-flex flex-column">
-            <p className="fs-6 text-light">{dt?.song_title.slice(0, 20)}</p>
-            <small className="text-secondary">{dt?.artist_name}</small>
+            <p className="fs-6 text-light">{dt?.name.slice(0, 20)}</p>
+            <small className="text-secondary">{dt?.artist}</small>
           </div>
         </Card>
       </div>

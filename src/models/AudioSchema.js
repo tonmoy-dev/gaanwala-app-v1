@@ -1,14 +1,14 @@
 import { model, models, Schema } from 'mongoose';
 
 const audioSchema = new Schema({
-    song_title: String,
-    artist_name: String,
-    song_category: String,
-    song_cost: Number,
-    song_details: String,
-    production_name: String,
-    thumbnail: String,
-    song_url: String,
+    name: String,
+    artist: String,
+    category: String,
+    price: Number,
+    details: String,
+    production: String,
+    thumbnail_url: String,
+    song_src_url: String,
 });
 
 const Audios = models.audio || model('audio', audioSchema);
