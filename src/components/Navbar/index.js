@@ -131,8 +131,7 @@ export default function Navigation() {
                         style={{ top: "40px", right: "10px" }}
                       >
                         <Dropdown.Item as="div" className="py-1">
-                          {session?.user?.email === "ganwalabd1@gmail.com" ||
-                            "rxdevs100@gmail.com" ? (
+                          {(session?.user?.email === "ganwalabd1@gmail.com") ? (
                             <Link
                               className="dropdown-item text-black"
                               href={"/dashboard"}
