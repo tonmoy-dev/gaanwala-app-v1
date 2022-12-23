@@ -15,14 +15,14 @@ function MyApp({ Component, pageProps: { session, ...pageProps } }) {
       <SessionProvider session={session}>
         {router.pathname === "/dashboard" ||
           router.pathname.startsWith("/dashboard") ? (
-          <DashboardLayout>
-            <Component {...pageProps} />
-          </DashboardLayout>
-        ) : (
-          <WrapperLayout>
-            <Component {...pageProps} />
-          </WrapperLayout>
-        )}
+            <DashboardLayout>
+              <Component {...pageProps} />
+            </DashboardLayout>
+          ) : (
+            <WrapperLayout>
+              <Component {...pageProps} />
+            </WrapperLayout>
+          )}
       </SessionProvider>
     </>
   );

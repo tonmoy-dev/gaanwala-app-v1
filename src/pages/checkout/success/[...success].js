@@ -1,47 +1,80 @@
+import Image from "next/image";
 import axios from "axios";
-import { useSession } from "next-auth/react";
+import { getSession, useSession } from "next-auth/react";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import Prizes from "../../../components/Prizes";
 import { usePersistStore } from "../../../services/store";
+import { useSWRConfig } from "swr";
 
 export default function Success() {
-  const { data: session } = useSession();
+  const {
+    checkoutItem: item,
+    setCheckoutItem,
+    mail,
+    paymentInfo,
+    setPaymentInfo,
+  } = usePersistStore();
   const [isLoading, setLoading] = useState(false);
+  const [email, setEmail] = useState(mail);
   const router = useRouter();
-  const { checkoutItem: item, setCheckoutItem } = usePersistStore();
   const transactionId = router?.query?.success || "";
+  const { mutate } = useSWRConfig();
+
   const baseURL = `${process.env.BASE_URL}/api/user/playlist`;
+  const cusInfoUrl = `${process.env.BASE_URL}/api/customers`;
+
   useEffect(() => {
     setLoading(true);
-    item && handleGet(item);
-    // console.log('effect called');
-  }, [session?.user?.email]);
+    if (item._id && email.length > 0) {
+      handleGet(item);
+      // console.log("item handled");
+    }
+    return () => {
+      // console.log("effect cleaned");
+      setLoading(false);
+    };
+  }, [email.length > 0]);
+
+  async function handlePostInfo() {
+    await axios.post(`${cusInfoUrl}`, paymentInfo).then((response) => {
+      if (response.data.insertedId) {
+        mutate(`${baseURL}?email=${email}`);
+        mutate(`${cusInfoUrl}`);
+        setPaymentInfo();
+        setCheckoutItem({});
+        setEmail("");
+        // console.log("item send");
+      }
+    });
+  }
 
   async function handlePost(item) {
     const data = {
-      email: session?.user?.email,
+      email: email,
       songs: [
         {
-          title: item?.title,
+          _id: item?._id,
+          name: item?.name,
+          category: item?.category,
           artist: item?.artist,
           thumbnail_url: item?.thumbnail_url,
           song_src_url: item?.song_src_url,
         },
       ],
     };
-    axios.post(`${baseURL}`, data).then((response) => {
+    await axios.post(`${baseURL}`, data).then((response) => {
       if (response.data.insertedId) {
-        console.log("item send");
+        handlePostInfo();
       }
-      localStorage.removeItem("items");
       setLoading(false);
     });
   }
 
-  function handleGet(item) {
+  async function handleGet(item) {
     setLoading(false);
-    axios.get(`${baseURL}?email=${session?.user?.email}`).then((response) => {
+    await axios.get(`${baseURL}?email=${email}`).then((response) => {
+      // console.log("got item");
       if (response?.data?.email) {
         handleUpdate(response?.data?.songs, item);
       } else {
@@ -50,15 +83,16 @@ export default function Success() {
     });
   }
 
-  function handleUpdate(playlistSongs, item) {
-    axios
-      .put(`${baseURL}?email=${session?.user?.email}`, {
-        email: session?.user?.email,
+  async function handleUpdate(playlistSongs, item) {
+    await axios
+      .put(`${baseURL}?email=${email}`, {
+        email: email,
         songs: [
           ...playlistSongs,
           {
             _id: item?._id,
-            title: item?.title,
+            name: item?.name,
+            category: item?.category,
             artist: item?.artist,
             thumbnail_url: item?.thumbnail_url,
             song_src_url: item?.song_src_url,
@@ -67,9 +101,11 @@ export default function Success() {
       })
       .then((response) => {
         if (response.data.modifiedCount) {
-          console.log("item updated");
+          mutate(`${baseURL}?email=${email}`);
+          // console.log("item updated");
+          setCheckoutItem({});
+          setEmail("");
         }
-        localStorage.removeItem("items");
         setLoading(false);
       });
   }
@@ -77,24 +113,32 @@ export default function Success() {
   return (
     <>
       <div className="container py-5 bg-color">
-        <div
-          className="mx-auto card my-5 bg-light"
-          style={{ maxWidth: "540px" }}
-        >
+        <div className="mx-auto my-5" style={{ maxWidth: "500px" }}>
           <div className="row g-0">
-            <div className="col-md-1">
-              {/* <img src="..." className="img-fluid rounded-start" alt="..."/> */}
-            </div>
+            <div className="col-md-1"></div>
             <div className="col-md-10">
-              <div className="card-body text-center">
-                <h5 className="card-title">YAY!</h5>
-                <p className="card-text">
-                  Payment succesfully done! <br />
-                  Your payment transaction id is {transactionId}{" "}
-                </p>
-                <p className="card-text">
-                  <small className="text-muted">payment received.</small>
-                </p>
+              <div className="card position-relative">
+                <div className="card-header p-0 border border-0">
+                  <Image
+                    className="position-absolute top-0 left-0 start-0 end-0 m-auto"
+                    src="/assets/images/checked.png"
+                    alt="Picture"
+                    width={80}
+                    height={80}
+                    style={{
+                      maxWidth: "100%",
+                      height: "auto",
+                      translate: "0 -50%",
+                    }}
+                  />
+                </div>
+                <div className="card-body mt-5 mb-2 text-center">
+                  <h3 className="fs-3 card-title">Awesome!</h3>
+                  <p className="card-text text-muted">
+                    Your payment succesfully done! <br />
+                    Payment transaction id is "{transactionId}"
+                  </p>
+                </div>
               </div>
             </div>
             <div className="col-md-1"></div>
@@ -104,4 +148,21 @@ export default function Success() {
       </div>
     </>
   );
+}
+
+export async function getServerSideProps({ req }) {
+  const session = await getSession({ req });
+
+  if (!session) {
+    return {
+      redirect: {
+        destination: "/login",
+        premanent: false,
+      },
+    };
+  }
+
+  return {
+    props: { session },
+  };
 }

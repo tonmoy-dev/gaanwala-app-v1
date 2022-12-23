@@ -14,11 +14,6 @@ export default async function handler(req, res) {
       const addSong = await Songs.insertOne(data);
       res.status(200).json(addSong);
       break;
-    case "PUT":
-      // const data = req.body;
-      //   const playlistData = await db.collection("userplaylists").replaceOne({"email": req.query.email},data,{upsert:"true"})
-      //   res.status(200).json(playlistData);
-      break;
     default:
       console.log("HTTP method is not valid");
   }

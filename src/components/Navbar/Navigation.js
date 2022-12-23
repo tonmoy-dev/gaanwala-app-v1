@@ -10,12 +10,19 @@ import { AiOutlineUser } from "react-icons/ai";
 import { BiSearch } from "react-icons/bi";
 import { BsList } from "react-icons/bs";
 import { GiTwoCoins } from "react-icons/gi";
+import { usePersistStore } from "../../services/store";
 
 export default function Navigation() {
   const { data: session } = useSession();
+  const { setMail, setPathName, setCheckoutItem, setPaymentInfo } =
+    usePersistStore();
 
   const expand = "md";
   function handleSignOut() {
+    setMail("");
+    setPathName("");
+    setCheckoutItem({});
+    setPaymentInfo({});
     signOut();
   }
   function handleSubmit(e) {
@@ -130,21 +137,22 @@ export default function Navigation() {
                         style={{ top: "40px", right: "10px" }}
                       >
                         <Dropdown.Item as="div" className="py-1">
-                          {session?.user?.email === "ganwalabd1@gmail.com" ? (
+                          {session?.user?.email === "ganwalabd1@gmail.com" && (
                             <Link
                               className="dropdown-item text-black"
                               href={"/dashboard"}
                             >
                               Dashboard
                             </Link>
-                          ) : (
-                            <Link
-                              className="dropdown-item text-black"
-                              href={"/playlist"}
-                            >
-                              Your Playlist
-                            </Link>
                           )}
+                        </Dropdown.Item>
+                        <Dropdown.Item as="div" className="py-1">
+                          <Link
+                            className="dropdown-item text-black"
+                            href={"/playlist"}
+                          >
+                            Your Playlist
+                          </Link>
                         </Dropdown.Item>
                         <Dropdown.Item as="div" className="py-1">
                           <button

@@ -18,13 +18,22 @@ import { useRouter } from "next/router";
 const CheckoutInfo = () => {
   const { data: session } = useSession();
   const router = useRouter();
-  const checkoutItem = usePersistStore((state) => state.checkoutItem);
-  const setCheckoutItem = usePersistStore((state) => state.setCheckoutItem);
+  const {
+    setMail,
+    mail,
+    checkoutItem,
+    setCheckoutItem,
+    setPaymentInfo,
+    paymentInfo,
+  } = usePersistStore();
+  if (mail.length <= 0) {
+    setMail(`${session.user.email}`);
+    // console.log("mail added");
+  }
 
   const formik = useFormik({
     initialValues: {
       yourName: "",
-      email: "",
       phone: "",
     },
     validationSchema: Yup.object({
@@ -33,18 +42,24 @@ const CheckoutInfo = () => {
         .required("Required"),
       phone: Yup.string()
         .min(11, "Must be 11 characters.")
+        .max(11, "It will be 11 characters long.")
         .required("Required"),
-      email: Yup.string().email("Invalid email address").required("Required"),
+      // email: Yup.string().email("Invalid email address").required("Required"),
     }),
     onSubmit: async (values, { resetForm }) => {
       const txId = Math.random().toString(36).slice(2, 10);
-
+      const data = {
+        email: mail,
+        name: values.yourName,
+        phone: values.phone,
+      };
       const res = await axios.post(`${process.env.BASE_URL}/api/payments`, {
-        ...values,
+        ...data,
         songPurchased: { ...checkoutItem },
         txId,
       });
       if (res?.data?.insertedId) {
+        setPaymentInfo(data);
         resetForm();
         toast.success("Yay! Payment accepted..", {
           position: "bottom-center",
@@ -116,13 +131,15 @@ const CheckoutInfo = () => {
                   id="email"
                   name="email"
                   type="email"
-                  {...formik.getFieldProps("email")}
+                  value={mail}
+                  readonly
+                  // {...formik.getFieldProps("email")}
                 />
-                {formik.touched.email && formik.errors.email ? (
+                {/* {formik.touched.email && formik.errors.email ? (
                   <div className="text-danger fw-medium">
                     <small>{formik.errors.email}</small>
                   </div>
-                ) : null}
+                ) : null} */}
               </div>
               <div className="mb-3">
                 <MDBInput
@@ -159,11 +176,7 @@ const CheckoutInfo = () => {
                 type="submit"
                 className="btn btn-warning btn-block btn-lg"
                 disabled={
-                  formik.errors.yourName ||
-                  formik.errors.email ||
-                  formik.errors.phone
-                    ? true
-                    : false
+                  formik.errors.yourName || formik.errors.phone ? true : false
                 }
               >
                 Proceed to Pay &#2547; {checkoutItem?.price}

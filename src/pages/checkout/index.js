@@ -1,5 +1,6 @@
-import { getSession } from "next-auth/react";
+import { getSession, useSession } from "next-auth/react";
 import dynamic from "next/dynamic";
+import { usePersistStore } from "../../services/store";
 
 const CheckoutInfo = dynamic(
   () => import("../../components/Purchase/CheckoutInfo"),

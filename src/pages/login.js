@@ -11,8 +11,8 @@ import { usePersistStore } from "../services/store";
 
 export default function Login() {
   const router = useRouter();
-  const pathName = usePersistStore((state) => state.pathName);
-  console.log(pathName);
+  const { pathName, setPathName } = usePersistStore((state) => state);
+
   const formik = useFormik({
     initialValues: {
       email: "",
@@ -33,13 +33,14 @@ export default function Login() {
       callbackUrl: url,
     });
     resetForm();
-
     if (status.ok) router.push(status.url);
+    setPathName("");
   }
 
   // Google Handler function
   async function handleGoogleSignin() {
     signIn("google", { callbackUrl: url });
+    setPathName("");
   }
 
   return (
@@ -68,8 +69,9 @@ export default function Login() {
             <MDBInput
               required
               wrapperClass="mb-1"
-              className={` ${formik.errors.email && formik.touched.email ? "" : ""
-                }`}
+              className={` ${
+                formik.errors.email && formik.touched.email ? "" : ""
+              }`}
               size="lg"
               label="Email address"
               id="form1"
@@ -87,8 +89,9 @@ export default function Login() {
             <MDBInput
               required
               wrapperClass="mb-1"
-              className={` ${formik.errors.password && formik.touched.password ? "" : ""
-                }`}
+              className={` ${
+                formik.errors.password && formik.touched.password ? "" : ""
+              }`}
               size="lg"
               label="Password"
               id="form2"
