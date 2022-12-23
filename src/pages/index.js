@@ -5,6 +5,9 @@ import axios from "axios";
 
 const Banner = dynamic(() => import("../components/Banner"), { ssr: false });
 const NewReleases = dynamic(() => import("../components/NewReleases"));
+const SongsByCategory = dynamic(() =>
+  import("../components/Songs/SongsByCategory")
+);
 const PurchaseModal = dynamic(() =>
   import("../components/Purchase/PurchaseModal")
 );
@@ -39,6 +42,7 @@ export default function Home({ fallback }) {
         <main>
           <Banner />
           <NewReleases />
+          <SongsByCategory />
           <PurchaseModal />
         </main>
 
