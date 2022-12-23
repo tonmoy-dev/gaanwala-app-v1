@@ -1,6 +1,7 @@
 import * as Yup from "yup";
 import { useFormik } from "formik";
 import { useSession } from "next-auth/react";
+import axios from "axios";
 import {
   MDBContainer,
   MDBInput,
@@ -10,10 +11,15 @@ import {
 } from "mdb-react-ui-kit";
 import { useState, useEffect } from "react";
 import { usePersistStore } from "../../services/store";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import { useRouter } from "next/router";
 
 const CheckoutInfo = () => {
   const { data: session } = useSession();
+  const router = useRouter();
   const checkoutItem = usePersistStore((state) => state.checkoutItem);
+  const setCheckoutItem = usePersistStore((state) => state.setCheckoutItem);
 
   const formik = useFormik({
     initialValues: {
@@ -30,24 +36,37 @@ const CheckoutInfo = () => {
         .required("Required"),
       email: Yup.string().email("Invalid email address").required("Required"),
     }),
-    onSubmit: (values) => {
-      console.log(values);
-      // const res = await axios.post(
-      //   `${process.env.BASE_URL}/api/payment/checkout`,
-      //   formData
-      // );
-      // // console.log(res);
-      // // console.log(res.data);
-      // // console.log(formData)
-      // if (res?.data) {
-      //   setItemPurchased(true);
-      //   setLoading(false);
-      //   setIsPurchase(true);
-      //   console.log(res.data);
-      //   window.location.replace(res.data);
-      // } else {
-      //   alert("Checkout failed");
-      // }
+    onSubmit: async (values, { resetForm }) => {
+      const txId = Math.random().toString(36).slice(2, 10);
+
+      const res = await axios.post(`${process.env.BASE_URL}/api/payments`, {
+        ...values,
+        songPurchased: { ...checkoutItem },
+        txId,
+      });
+      if (res?.data?.insertedId) {
+        resetForm();
+        toast.success("Yay! Payment accepted..", {
+          position: "bottom-center",
+          autoClose: 5000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          theme: "light",
+        });
+        router.push(`/checkout/success/${txId}`);
+      } else {
+        toast.error("Payment canceled! Try again..", {
+          position: "bottom-center",
+          autoClose: 5000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          theme: "light",
+        });
+      }
     },
   });
 
@@ -70,15 +89,11 @@ const CheckoutInfo = () => {
               <div className="col-md-6">
                 <p className="lead fw-normal">{checkoutItem?.name}</p>
                 <p className="mb-2">
-                  <span className="text-muted">
-                    {checkoutItem?.artist}
-                  </span>
+                  <small className="text-muted">{checkoutItem?.artist}</small>
                 </p>
               </div>
               <div className="col-md-3">
-                <h5 className="mb-0">
-                  Total Cost: &#2547; {checkoutItem?.price}
-                </h5>
+                <h5 className="mb-0">Price: &#2547; {checkoutItem?.price}</h5>
               </div>
             </div>
           </div>
@@ -157,6 +172,18 @@ const CheckoutInfo = () => {
           </div>
         </div>
       </section>
+      <ToastContainer
+        position="bottom-center"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="light"
+      />
     </MDBContainer>
   );
 };

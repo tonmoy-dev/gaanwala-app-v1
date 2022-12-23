@@ -7,15 +7,12 @@ function NewReleases() {
   const { data, isLoading } = useSWR("/api/songs", fetcher);
 
   return (
-    <div className="mx-auto">
-      <div className="d-flex justify-content-between py-4 text-light wrapper-container">
+    <div className="mx-auto" style={{ margin: "50px 0" }}>
+      <div className="d-flex justify-content-between pb-4 text-light wrapper-container">
         <h2 className="fs-3">New Releases</h2>
-        <button
-          type="button"
-          className="btn btn-outline-danger text-capitalize"
-        >
+        {/* <button type="button" className="btn btn-outline-danger text-capitalize">
           More
-        </button>
+        </button> */}
       </div>
       {isLoading && <div>Loading......</div>}
       {!isLoading && <SongsSlider data={data} />}

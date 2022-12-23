@@ -23,7 +23,6 @@ export default function Navigation() {
   }
   return (
     <>
-      {/* <Script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3" crossorigin="anonymous"></Script> */}
       <Script
         type="text/javascript"
         src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/6.0.1/mdb.min.js"
@@ -106,7 +105,7 @@ export default function Navigation() {
                       <Dropdown.Toggle
                         id="dropdown-button-dark-example1"
                         variant="transparent"
-                        className="p-0"
+                        className="p-0 rounded-circle"
                       >
                         {!session?.user?.image && (
                           <AiOutlineUser
@@ -131,7 +130,7 @@ export default function Navigation() {
                         style={{ top: "40px", right: "10px" }}
                       >
                         <Dropdown.Item as="div" className="py-1">
-                          {(session?.user?.email === "ganwalabd1@gmail.com") ? (
+                          {session?.user?.email === "ganwalabd1@gmail.com" ? (
                             <Link
                               className="dropdown-item text-black"
                               href={"/dashboard"}
