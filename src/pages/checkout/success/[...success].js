@@ -3,7 +3,6 @@ import axios from "axios";
 import { getSession, useSession } from "next-auth/react";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
-import Prizes from "../../../components/Prizes";
 import { usePersistStore } from "../../../services/store";
 import { useSWRConfig } from "swr";
 
@@ -34,7 +33,7 @@ export default function Success() {
       // console.log("effect cleaned");
       setLoading(false);
     };
-  }, [email.length > 0]);
+  }, [email.length]);
 
   async function handlePostInfo() {
     await axios.post(`${cusInfoUrl}`, paymentInfo).then((response) => {
@@ -136,7 +135,7 @@ export default function Success() {
                   <h3 className="fs-3 card-title">Awesome!</h3>
                   <p className="card-text text-muted">
                     Your payment succesfully done! <br />
-                    Payment transaction id is "{transactionId}"
+                    Payment transaction id is &quot;{transactionId}&quot;
                   </p>
                 </div>
               </div>
@@ -144,7 +143,6 @@ export default function Success() {
             <div className="col-md-1"></div>
           </div>
         </div>
-        <Prizes />
       </div>
     </>
   );
