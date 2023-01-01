@@ -12,7 +12,7 @@ const fetcher = (url) => fetch(url).then((res) => res.json());
 
 function Banner() {
   const { data, isLoading } = useSWR("/api/sliderImg", fetcher);
-
+  console.log(data);
   return (
     <div className="my-4">
       {isLoading && <div>Loading......</div>}
