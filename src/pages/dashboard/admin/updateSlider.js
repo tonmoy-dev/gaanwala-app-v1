@@ -58,7 +58,7 @@ export default function UpdateSlider() {
         // console.log(response);
         // console.log(data);
         if (response.data.modifiedCount) {
-          // mutate(`${apiURL}?slNo=${value}`);
+          mutate(`${apiURL}`);
           toast.success("Yay! Image Updated..", {
             position: "bottom-center",
             autoClose: 5000,
