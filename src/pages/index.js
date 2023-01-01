@@ -13,6 +13,7 @@ const PurchaseModal = dynamic(() =>
 );
 
 let API = `${process.env.BASE_URL}/api/songs`;
+let sliderAPI = `${process.env.BASE_URL}/api/sliderImg`;
 const fetcher = async (url) =>
   await axios.get(url).then((res) => {
     return res.data;
@@ -20,10 +21,12 @@ const fetcher = async (url) =>
 
 export async function getStaticProps() {
   const songs = await fetcher(API);
+  const sliderImgs = await fetcher(sliderAPI);
   return {
     props: {
       fallback: {
         "/api/songs": songs,
+        "/api/sliderImg": sliderImgs,
       },
     },
   };

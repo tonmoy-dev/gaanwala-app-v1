@@ -5,7 +5,7 @@ import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import { usePersistStore } from "../../../services/store";
 import { useSWRConfig } from "swr";
-
+import Gifts from "../../../components/Gifts";
 export default function Success() {
   const {
     checkoutItem: item,
@@ -144,6 +144,7 @@ export default function Success() {
           </div>
         </div>
       </div>
+      <Gifts />
     </>
   );
 }

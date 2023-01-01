@@ -1,30 +1,30 @@
-import axios from 'axios';
-import { useFormik } from 'formik';
-import { MDBInput } from 'mdb-react-ui-kit';
-import { useRouter } from 'next/router';
-import { useState } from 'react';
+import axios from "axios";
+import { useFormik } from "formik";
+import { MDBInput } from "mdb-react-ui-kit";
+import { useRouter } from "next/router";
+import { useState } from "react";
 import { Button } from "react-bootstrap";
-import { useSWRConfig } from 'swr';
+import { useSWRConfig } from "swr";
 
 export default function UploadForm() {
-  const [songUrl, setSongUrl] = useState('');
-  const [thumbnailUrl, setThumbnailUrl] = useState('');
+  const [songUrl, setSongUrl] = useState("");
+  const [thumbnailUrl, setThumbnailUrl] = useState("");
   const [success, setSuccess] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const { mutate } = useSWRConfig();
   const api = `${process.env.BASE_URL}/api/songs`;
 
   const router = useRouter();
   const formik = useFormik({
     initialValues: {
-      name: '',
-      artist: '',
-      category: '',
-      price: '',
-      details: '',
-      production: ''
+      name: "",
+      artist: "",
+      category: "",
+      price: "",
+      details: "",
+      production: "",
     },
-    onSubmit
+    onSubmit,
   });
 
   const openWidgetToSong = () => {
@@ -32,11 +32,11 @@ export default function UploadForm() {
     const widget = window.cloudinary.createUploadWidget(
       {
         cloudName: "drrngvn7i",
-        uploadPreset: "exkycwbb"
+        uploadPreset: "exkycwbb",
       },
       (error, result) => {
         if (result.event === "success") {
-          setSongUrl(result.info.secure_url)
+          setSongUrl(result.info.secure_url);
         }
       }
     );
@@ -47,37 +47,46 @@ export default function UploadForm() {
     const widget = window.cloudinary.createUploadWidget(
       {
         cloudName: "drrngvn7i",
-        uploadPreset: "exkycwbb"
+        uploadPreset: "exkycwbb",
       },
       (error, result) => {
         if (result.event === "success") {
-          setThumbnailUrl(result.info.secure_url)
+          setThumbnailUrl(result.info.secure_url);
         }
       }
     );
     widget.open();
   };
 
-  async function onSubmit({ name, artist, category, price, details, production }, { resetForm }) {
+  async function onSubmit(
+    { name, artist, category, price, details, production },
+    { resetForm }
+  ) {
     if (thumbnailUrl && songUrl) {
       const data = {
-        name, artist, category, price, details, production,
+        name,
+        artist,
+        category,
+        price,
+        details,
+        production,
         thumbnail_url: thumbnailUrl,
-        song_src_url: songUrl
-      }
+        song_src_url: songUrl,
+      };
       const response = await axios.post(api, data);
       if (response.data.insertedId) {
         resetForm();
-        setSongUrl('');
-        setThumbnailUrl('');
+        setSongUrl("");
+        setThumbnailUrl("");
         mutate(api);
         setSuccess(true);
         // router.push(`${process.env.BASE_URL}`);
       }
     } else {
-      setError('Please fill out all the fields, upload song and its thumbnail_url image !!!');
+      setError(
+        "Please fill out all the fields, upload song and its thumbnail_url image !!!"
+      );
     }
-
   }
 
   return (
@@ -85,31 +94,81 @@ export default function UploadForm() {
       <h3 className="font-weight-normal mt-2 mb-4 fs-3 text-center">
         Upload Your Song!
       </h3>
-      <form className='d-flex flex-column px-3 py-1 mx-auto' onSubmit={formik.handleSubmit}>
-
+      <form
+        className="d-flex flex-column px-3 py-1 mx-auto"
+        onSubmit={formik.handleSubmit}
+      >
         <div className="mb-3">
-          <MDBInput required wrapperClass='mb-1' size="lg" label='Song Name' id='form1' type='text' name='name'
-            {...formik.getFieldProps('name')} />
+          <MDBInput
+            required
+            wrapperClass="mb-1"
+            size="lg"
+            label="Song Name"
+            id="form1"
+            type="text"
+            name="name"
+            {...formik.getFieldProps("name")}
+          />
         </div>
         <div className="mb-3">
-          <MDBInput required wrapperClass='mb-1' size="lg" label='Song Artist Name' id='form1' type='text' name='artist'
-            {...formik.getFieldProps('artist')} />
+          <MDBInput
+            required
+            wrapperClass="mb-1"
+            size="lg"
+            label="Song Artist Name"
+            id="form1"
+            type="text"
+            name="artist"
+            {...formik.getFieldProps("artist")}
+          />
         </div>
         <div className="mb-3">
-          <MDBInput required wrapperClass='mb-1' size="lg" label='Song Category' id='form1' type='text' name='category'
-            {...formik.getFieldProps('category')} />
+          <MDBInput
+            required
+            wrapperClass="mb-1"
+            size="lg"
+            label="Song Category"
+            id="form1"
+            type="text"
+            name="category"
+            {...formik.getFieldProps("category")}
+          />
         </div>
         <div className="mb-3">
-          <MDBInput required wrapperClass='mb-1' size="lg" label='Song Price (in Tk)' id='form1' type='number' name='price'
-            {...formik.getFieldProps('price')} />
+          <MDBInput
+            required
+            wrapperClass="mb-1"
+            size="lg"
+            label="Song Price (in Tk)"
+            id="form1"
+            type="number"
+            name="price"
+            {...formik.getFieldProps("price")}
+          />
         </div>
         <div className="mb-3">
-          <MDBInput required wrapperClass='mb-1' size="lg" label='Song Details' id='form1' type='text' name='details'
-            {...formik.getFieldProps('details')} />
+          <MDBInput
+            required
+            wrapperClass="mb-1"
+            size="lg"
+            label="Song Details"
+            id="form1"
+            type="text"
+            name="details"
+            {...formik.getFieldProps("details")}
+          />
         </div>
         <div className="mb-3">
-          <MDBInput required wrapperClass='mb-1' size="lg" label='Song Production' id='form1' type='text' name='production'
-            {...formik.getFieldProps('production')} />
+          <MDBInput
+            required
+            wrapperClass="mb-1"
+            size="lg"
+            label="Song Production"
+            id="form1"
+            type="text"
+            name="production"
+            {...formik.getFieldProps("production")}
+          />
         </div>
         <div className="mb-3 d-flex align-items-center">
           {/* <p className='m-0 p-0'>Upload Song</p> */}
@@ -121,10 +180,9 @@ export default function UploadForm() {
           >
             Upload Song From Here
           </Button>
-          {
-            songUrl && (
-              <small className='text-success fw-bold m-0 ms-4'>Uploaded...</small>)
-          }
+          {songUrl && (
+            <small className="text-success fw-bold m-0 ms-4">Uploaded...</small>
+          )}
         </div>
         <div className="mb-3 d-flex align-items-center">
           {/* <p className='m-0 p-0'>Upload Song thumbnail_url</p> */}
@@ -136,26 +194,30 @@ export default function UploadForm() {
           >
             Upload Song thumbnail Image From Here
           </Button>
-          {
-            thumbnailUrl && (
-              <small className='text-success fw-bold m-0 ms-4'>Uploaded...</small>)
-          }
+          {thumbnailUrl && (
+            <small className="text-success fw-bold m-0 ms-4">Uploaded...</small>
+          )}
         </div>
-        <button type='submit' className="mt-4 w-100 me-auto btn bg-warning fs-6 text-white text-capitalize">Send</button>
+        <button
+          type="submit"
+          className="mt-4 w-100 me-auto btn bg-warning fs-6 text-white text-capitalize"
+        >
+          Send
+        </button>
       </form>
 
-      {
-        success && (<div className='mt-3 mx-auto rounded bg-success w-50'>
-          <p className='text-center text-white p-2 m-0'>Uploaded Successfully</p>
-        </div>)
-      }
-      {
-        error && !success && (
-          <div className='mt-3 rounded w-100 mx-auto text-center'>
-            <small className='text-danger fw-bold p-2'>{error}</small>
-          </div>
-        )
-      }
+      {success && (
+        <div className="mt-3 mx-auto rounded bg-success w-50">
+          <p className="text-center text-white p-2 m-0">
+            Uploaded Successfully
+          </p>
+        </div>
+      )}
+      {error && !success && (
+        <div className="mt-3 rounded w-100 mx-auto text-center">
+          <small className="text-danger fw-bold p-2">{error}</small>
+        </div>
+      )}
     </div>
   );
-};
+}

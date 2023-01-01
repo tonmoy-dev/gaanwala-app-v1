@@ -6,8 +6,8 @@ export default function WrapperLayout({ children }) {
     <>
       <SSRProvider>
         <Navigation />
+        <main style={{ overflow: "hidden" }}>{children}</main>
       </SSRProvider>
-      <main style={{ overflow: "hidden" }}>{children}</main>
       <footer></footer>
     </>
   );
