@@ -12,6 +12,7 @@ const Playlist = () => {
   const [showPlayer, setShowPlayer] = useState(false);
   const { data, isLoading } = usePlaylistFetcher(mail);
 
+  
   const handelMusicPlay = (e) => {
     setItem(e);
     setShowPlayer(true);
@@ -33,17 +34,16 @@ const Playlist = () => {
           {isLoading && <div>Loading......</div>}
           {!isLoading &&
             data
-              ?.reverse()
-              ?.map((dt) => (
-                <SongPlayCard
-                  dt={dt}
-                  key={dt._id}
-                  handelMusicPlay={handelMusicPlay}
-                />
-              ))}
+            ?.reverse()
+            ?.map((dt,index) => (
+              <SongPlayCard
+                dt={dt}
+                key={index}
+                handelMusicPlay={handelMusicPlay}
+              />
+            ))}
         </div>
       </div>
-
       <footer
         style={{
           marginTop: "50px",

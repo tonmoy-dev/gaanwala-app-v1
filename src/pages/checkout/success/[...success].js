@@ -5,7 +5,8 @@ import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import { usePersistStore } from "../../../services/store";
 import { useSWRConfig } from "swr";
-import Gifts from "../../../components/Gifts";
+import GiftCoins from "../../../components/GiftCoins";
+
 export default function Success() {
   const {
     checkoutItem: item,
@@ -21,7 +22,7 @@ export default function Success() {
   const { mutate } = useSWRConfig();
 
   const baseURL = `${process.env.BASE_URL}/api/user/playlist`;
-  const cusInfoUrl = `${process.env.BASE_URL}/api/customers`;
+  // const cusInfoUrl = `${process.env.BASE_URL}/api/customers`;
 
   useEffect(() => {
     setLoading(true);
@@ -35,18 +36,18 @@ export default function Success() {
     };
   }, [email.length]);
 
-  async function handlePostInfo() {
-    await axios.post(`${cusInfoUrl}`, paymentInfo).then((response) => {
-      if (response.data.insertedId) {
-        mutate(`${baseURL}?email=${email}`);
-        mutate(`${cusInfoUrl}`);
-        setPaymentInfo();
-        setCheckoutItem({});
-        setEmail("");
-        // console.log("item send");
-      }
-    });
-  }
+  // async function handlePostInfo() {
+  //   await axios.post(`${cusInfoUrl}`, paymentInfo).then((response) => {
+  //     if (response.data.insertedId) {
+  //       mutate(`${baseURL}?email=${email}`);
+  //       mutate(`${cusInfoUrl}`);
+  //       setPaymentInfo();
+  //       setCheckoutItem({});
+  //       setEmail("");
+  //       // console.log("item send");
+  //     }
+  //   });
+  // }
 
   async function handlePost(item) {
     const data = {
@@ -64,7 +65,10 @@ export default function Success() {
     };
     await axios.post(`${baseURL}`, data).then((response) => {
       if (response.data.insertedId) {
-        handlePostInfo();
+        mutate(`${baseURL}?email=${email}`);
+        setPaymentInfo({});
+        setCheckoutItem({});
+        setEmail("");
       }
       setLoading(false);
     });
@@ -144,7 +148,7 @@ export default function Success() {
           </div>
         </div>
       </div>
-      <Gifts />
+      <GiftCoins />
     </>
   );
 }

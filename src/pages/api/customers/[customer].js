@@ -7,17 +7,15 @@ export default async function handler(req, res) {
 
   switch (req.method) {
     case "GET":
-      const customer = await Customers.findOne({ email: req.query.mail });
+      const customer = await Customers.findOne({ email: req.query.customer });
       res.status(200).json(customer);
       break;
     case "PUT":
-      const data = req.body;
-      const updateCustomerData = await Customers.replaceOne(
-        { email: req.query.mail },
-        data,
-        { upsert: "true" }
-      );
-      res.status(200).json(updateCustomerData);
+      const filter = { email: req.query.customer };
+      const options = { upsert: true };
+      const updateDoc = req.body;
+      const result = await Customers.replaceOne(filter, updateDoc, options);
+      res.status(200).json(result);
       break;
     default:
       console.log("HTTP method is not valid");

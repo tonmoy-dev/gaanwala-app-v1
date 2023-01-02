@@ -1,3 +1,4 @@
+import { getSession } from "next-auth/react";
 import Script from "next/script";
 import {
   MDBInput,
@@ -139,4 +140,21 @@ export default function UpdateSlider() {
       />
     </>
   );
+}
+
+export async function getServerSideProps({ req }) {
+  const session = await getSession({ req });
+
+  if (!session) {
+    return {
+      redirect: {
+        destination: "/login",
+        premanent: false,
+      },
+    };
+  }
+
+  return {
+    props: { session },
+  };
 }

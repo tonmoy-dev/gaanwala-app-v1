@@ -36,6 +36,9 @@ export const usePersistStore = create(
       // paymentInfo
       paymentInfo: {},
       setPaymentInfo: (payload) => set((state) => ({ paymentInfo: payload })),
+      // gift modal
+      isOpenModal: true,
+      setIsOpenModal: (payload) => set((state) => ({ isOpenModal: payload })),
     }),
     { name: "store", getStorage: () => sessionStorage }
   )

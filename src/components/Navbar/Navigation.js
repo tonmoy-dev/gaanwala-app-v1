@@ -7,15 +7,26 @@ import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
 import Offcanvas from "react-bootstrap/Offcanvas";
 import { AiOutlineUser } from "react-icons/ai";
-import { BiSearch } from "react-icons/bi";
 import { BsList } from "react-icons/bs";
 import { GiTwoCoins } from "react-icons/gi";
 import { usePersistStore } from "../../services/store";
+import useSWR from "swr";
 
 export default function Navigation() {
   const { data: session } = useSession();
-  const { setMail, setPathName, setCheckoutItem, setPaymentInfo } =
-    usePersistStore();
+  const {
+    mail: email,
+    setMail,
+    setPathName,
+    setCheckoutItem,
+    setPaymentInfo,
+  } = usePersistStore();
+
+  const fetcher = (url) => fetch(url).then((res) => res.json());
+  const { data, isLoading } = useSWR(
+    `/api/customers/${session?.user?.email}`,
+    fetcher
+  );
 
   const expand = "md";
   function handleSignOut() {
@@ -62,7 +73,7 @@ export default function Navigation() {
           <Navbar.Offcanvas
             id={`offcanvasNavbar-expand-${expand}`}
             aria-labelledby={`offcanvasNavbarLabel-expand-${expand}`}
-            placement="end"
+            placement="start"
             style={{ width: "80vw" }}
             className="navbar-bg text-white"
             backdrop={true}
@@ -101,12 +112,14 @@ export default function Navigation() {
                 )}
                 {session && (
                   <>
-                    <span
-                      className="text-white navbar-nav-item  mb-3 mb-md-0 mx-1 btn bg-nav"
+                    <div
+                      className="d-flex align-items-center text-white navbar-nav-item  mb-3 mb-md-0 mx-1 btn bg-nav"
                       style={{ cursor: "default" }}
                     >
-                      <GiTwoCoins className="fs-6 text-danger" /> 10
-                    </span>
+                      <GiTwoCoins className="fs-6 text-danger" />
+                      {data && <p className="mx-2 text-white">{data.coins}</p>}
+                      {!data && <p className="mx-2 text-white">0</p>}
+                    </div>
 
                     <Dropdown drop="start" className="my-2 my-md-0 mx-1">
                       <Dropdown.Toggle
@@ -166,10 +179,10 @@ export default function Navigation() {
                     </Dropdown>
                   </>
                 )}
-                <form
+                {/* <form
                   className="input-group w-auto mx-4 my-2 my-md-0 nav-search-bar order-md-first"
                   onSubmit={handleSubmit}
-                >
+                  >
                   <input
                     required
                     type="text"
@@ -184,7 +197,7 @@ export default function Navigation() {
                   >
                     <BiSearch className="fs-6" />
                   </button>
-                </form>
+                </form> */}
               </Nav>
             </Offcanvas.Body>
           </Navbar.Offcanvas>
