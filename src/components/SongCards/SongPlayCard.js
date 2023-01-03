@@ -5,11 +5,12 @@ import styles from "./Card.module.css";
 import { usePersistStore } from "../../services/store";
 
 function SongPlayCard({ dt }) {
-  const {setPlayingItem} = usePersistStore();
+  const { setPlayingItem, playingItem } = usePersistStore();
   function handleMusicPlay(dt) {
+    // console.log(dt);
     setPlayingItem(dt);
-    
   }
+  // console.log(playingItem);
   return (
     <div className="col">
       <div className="w-100 h-100 rounded">
@@ -25,7 +26,8 @@ function SongPlayCard({ dt }) {
               <div className={styles.play_content}>
                 <AiFillPlayCircle
                   onClick={() => handleMusicPlay(dt)}
-                  className="fs-1 text-light"
+                  className="text-light"
+                  style={{ fontSize: "50px" }}
                 />
               </div>
             </div>

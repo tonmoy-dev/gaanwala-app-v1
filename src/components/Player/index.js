@@ -11,11 +11,20 @@ function Player() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [duration, setDuration] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
-  // console.log(item)
+  // console.log(item);
   // references
   let audioPlayer = useRef(0); // reference our audio component
   let progressBar = useRef({}); // reference our progress bar
   let animationRef = useRef(0); // reference the animation
+
+  // const { song_src_url } = item;
+  // const getPublicId = item?.song_src_url.split("/").pop().split(".")[0];
+  // async function getfile() {
+  //   return await song_src_url(getPublicId, {
+  //     flags: `attachment:${item?.name}`,
+  //   });
+  // }
+  // console.log(song_src_url);
 
   useEffect(() => {
     const seconds = Math.floor(audioPlayer?.current?.duration);
@@ -127,7 +136,12 @@ function Player() {
               </div>
             )}
           </div>
-          <a href={item?.song_src_url} download={item?.name}>
+          <a
+            href={item?.song_src_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            download={item?.name}
+          >
             <MdDownloadForOffline
               style={{ color: "white", fontSize: "30px" }}
             />{" "}

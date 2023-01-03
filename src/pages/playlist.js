@@ -1,23 +1,23 @@
-import { getSession } from "next-auth/react";
+import { getSession, useSession } from "next-auth/react";
 import { useState } from "react";
 import SongPlayCard from "../components/SongCards/SongPlayCard";
 import usePlaylistFetcher from "../hooks/usePlaylistFetcher";
 import { usePersistStore } from "../services/store";
 
 const Playlist = () => {
+  const { data: session } = useSession();
   const [item, setItem] = useState({});
   // const [isPlaying, setIsPlaying] = useState(false);
-  const mail = usePersistStore((state) => state.mail);
 
   // const [showPlayer, setShowPlayer] = useState(false);
-  const { data, isLoading } = usePlaylistFetcher(mail);
+  const { data, isLoading } = usePlaylistFetcher(session?.user?.email);
 
   // const handelMusicPlay = (e) => {
   //   setItem(e);
   //   setShowPlayer(true);
   //   setIsPlaying(!isPlaying);
   // };
-
+  // console.log(data);
   return (
     <div>
       <div className="wrapper-container mx-auto py-2">
@@ -31,7 +31,7 @@ const Playlist = () => {
           </button>
         </div>
         <div className="row row-cols-2 row-cols-sm-2 row-cols-md-4 row-cols-lg-6 g-4">
-          {!isLoading &&
+          {(!isLoading || data) &&
             data?.map((dt, index) => <SongPlayCard dt={dt} key={index} />)}
         </div>
         {(!data || isLoading) && (

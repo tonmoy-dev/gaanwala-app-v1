@@ -1,10 +1,11 @@
 import { SSRProvider } from "react-bootstrap";
+import { useSession } from "next-auth/react";
 import Navigation from "../components/Navbar/Navigation";
 import Player from "../components/Player";
 import { usePersistStore } from "../services/store";
 
-export default function WrapperLayout({ children}) {
-  const { mail:email } = usePersistStore();
+export default function WrapperLayout({ children }) {
+  const { data: session } = useSession();
   return (
     <>
       <SSRProvider>
@@ -16,10 +17,7 @@ export default function WrapperLayout({ children}) {
           marginTop: "100px",
         }}
       >
-       {
-        email &&  <Player />
-       } 
-
+        {session?.user?.email && <Player />}
       </footer>
     </>
   );
