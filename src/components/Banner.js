@@ -1,6 +1,7 @@
 import Image from "next/image";
 import useSWR from "swr";
 import Carousel from "react-bootstrap/Carousel";
+import { useStore } from "../services/store";
 
 /*const bannerImages = [
   "https://i.ibb.co/mFBrjTJ/BANNER-2321947759707266.webp",
@@ -11,11 +12,11 @@ import Carousel from "react-bootstrap/Carousel";
 const fetcher = (url) => fetch(url).then((res) => res.json());
 
 function Banner() {
+  const { setIsDataLoading, isDataLoading } = useStore();
   const { data, isLoading } = useSWR("/api/sliderImg", fetcher);
 
   return (
     <div className="my-4">
-      {isLoading && <div>Loading......</div>}
       {!isLoading && (
         <Carousel pause="hover" interval={4000} fade={false} slide={true}>
           {data?.map((slider) => (

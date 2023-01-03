@@ -1,10 +1,15 @@
 import Image from "next/image";
-import React from "react";
 import { Card } from "react-bootstrap";
 import { AiFillPlayCircle } from "react-icons/ai";
 import styles from "./Card.module.css";
+import { usePersistStore } from "../../services/store";
 
-function SongPlayCard({ dt, handelMusicPlay }) {
+function SongPlayCard({ dt }) {
+  const {setPlayingItem} = usePersistStore();
+  function handleMusicPlay(dt) {
+    setPlayingItem(dt);
+    
+  }
   return (
     <div className="col">
       <div className="w-100 h-100 rounded">
@@ -19,7 +24,7 @@ function SongPlayCard({ dt, handelMusicPlay }) {
             <div className={styles.info}>
               <div className={styles.play_content}>
                 <AiFillPlayCircle
-                  onClick={() => handelMusicPlay(dt)}
+                  onClick={() => handleMusicPlay(dt)}
                   className="fs-1 text-light"
                 />
               </div>

@@ -1,25 +1,27 @@
 import Image from 'next/image';
 import React, { useEffect, useRef, useState } from 'react';
-import { Container } from 'react-bootstrap';
 import { FaPause, FaPlay } from "react-icons/fa";
-import { MdDownloadForOffline, MdSkipNext, MdSkipPrevious } from "react-icons/md";
+import { MdDownloadForOffline,} from "react-icons/md";
+import { TbPlayerTrackNext, TbPlayerTrackPrev } from "react-icons/tb";
 import styles from './Player.module.css';
-
-function Player({ item, showPlayer, isPurchase }) {
+import { usePersistStore } from '../../services/store';
+ 
+function Player() {
+    const {playingItem:item} = usePersistStore();
     const [isPlaying, setIsPlaying] = useState(false);
     const [duration, setDuration] = useState(0);
     const [currentTime, setCurrentTime] = useState(0);
-
+    // console.log(item)
     // references
-    const audioPlayer = useRef(0);   // reference our audio component
-    const progressBar = useRef({});   // reference our progress bar
-    const animationRef = useRef(0);  // reference the animation
-
+    let audioPlayer = useRef(0);   // reference our audio component
+    let progressBar = useRef({});   // reference our progress bar
+    let animationRef = useRef(0);  // reference the animation
+    
     useEffect(() => {
         const seconds = Math.floor(audioPlayer?.current?.duration);
         setDuration(seconds);
         progressBar.current.max = seconds;
-    }, [audioPlayer?.current?.loadedmetadata, audioPlayer?.current?.readyState, showPlayer]);
+    }, [audioPlayer?.current?.loadedmetadata, audioPlayer?.current?.readyStates]);
 
     const calculateTime = (secs) => {
         const minutes = Math.floor(secs / 60);
@@ -30,9 +32,8 @@ function Player({ item, showPlayer, isPurchase }) {
     }
 
     const togglePlayPause = () => {
-        const prevValue = isPlaying;
-        setIsPlaying(!prevValue);
-        if (!prevValue) {
+        setIsPlaying(!isPlaying);
+        if (!isPlaying) {
             audioPlayer.current.play();
             animationRef.current = requestAnimationFrame(whilePlaying)
         } else {
@@ -42,9 +43,10 @@ function Player({ item, showPlayer, isPurchase }) {
     }
 
     const whilePlaying = () => {
-        progressBar.current.value = audioPlayer?.current?.currentTime;
-        changePlayerCurrentTime();
-        animationRef.current = requestAnimationFrame(whilePlaying);
+            progressBar.current.value = audioPlayer?.current?.currentTime;
+            changePlayerCurrentTime();
+            animationRef.current = requestAnimationFrame(whilePlaying);
+
     }
 
     const changeRange = () => {
@@ -68,8 +70,8 @@ function Player({ item, showPlayer, isPurchase }) {
     }
 
     return (
-        <Container className='fixed-bottom bg-dark'>
-            {(showPlayer || isPurchase) && (
+        <div className='fixed-bottom navbar-bg'>
+            {item?.name && (
                 <div className={styles.audioPlayer} style={{ height: "70px" }}>
                     <div style={{ display: "flex", alignItem: "center" }}>
                         <Image
@@ -79,35 +81,35 @@ function Player({ item, showPlayer, isPurchase }) {
                             height={50}
                             style={{ paddingRight: "10px" }}
                         />
-                        <div style={{ lineHeight: "0.5" }}>
-                            <h4 style={{ color: "white" }}>{item?.title}</h4>
-                            <p style={{ color: "white" }}>{item?.artist}</p>
+                        <div className="text-white" style={{ lineHeight: "0.5" }}>
+                            <h4 className="mb-2">{item?.name}</h4>
+                            <small className="text-secondary">{item?.artist}</small>
                         </div>
                     </div>
                     <div className={styles.audio}>
                         <audio ref={audioPlayer} src={item?.song_src_url} preload="metadata"></audio>
-                        <button className={styles.forwardBackward} onClick={backThirty}><MdSkipPrevious /></button>
+                        <button className={styles.forwardBackward} onClick={backThirty}><TbPlayerTrackPrev /></button>
                         <button onClick={togglePlayPause} className={styles.playPause}>
                             {isPlaying ? <FaPause /> : <FaPlay />}
                         </button>
-                        <button className={styles.forwardBackward} onClick={forwardThirty}><MdSkipNext /></button>
+                        <button className={styles.forwardBackward} onClick={forwardThirty}><TbPlayerTrackNext /></button>
 
                         {/* current time */}
                         <div className={styles.currentTime}>{calculateTime(currentTime)}</div>
 
                         {/* progress bar */}
                         <div>
-                            <input type="range" className={styles.progressBar} defaultValue="0" ref={progressBar} onChange={changeRange} />
+                            <input type="range" className={styles.progressBar} defaultValue="0" max="00:00" ref={progressBar} onChange={changeRange} />
                         </div>
-
                         {/* duration */}
-                        {(duration) && (<div className={styles.duration}>{calculateTime(duration)}</div>)}
+                        {duration && (<div style={{color: 'white'}} className={styles.duration}>{calculateTime(duration)}</div>)}
                     </div>
-                    <a href={item?.song_src_url} download={item?.title}><MdDownloadForOffline style={{ color: "white", fontSize: "30px" }} />  </a>
+                    <a href={item?.song_src_url} target="_blank" download={item?.name}><MdDownloadForOffline style={{ color: "white", fontSize: "30px" }} />  </a>
                 </div>
+
             )}
 
-        </Container>
+        </div>
     );
 };
 

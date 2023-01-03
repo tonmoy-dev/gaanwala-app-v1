@@ -19,6 +19,9 @@ export const useStore = create((set) => ({
     set((state) => ({
       staticModal: state.staticModal === true ? false : true,
     })),
+  // home page contents
+  isDataLoading: true,
+  setIsDataLoading: (payload) => set((state) => ({ isDataLoading: payload })),
 }));
 
 export const usePersistStore = create(
@@ -39,6 +42,14 @@ export const usePersistStore = create(
       // gift modal
       isOpenModal: true,
       setIsOpenModal: (payload) => set((state) => ({ isOpenModal: payload })),
+      // playing item
+      playingItem: {},
+      setPlayingItem: (payload) => set((state) => ({ playingItem: payload })),
+      isPlaying: false,
+      setIsPlaying: () =>
+        set((state) => ({
+          isPlaying: !state.isPlaying,
+        })),
     }),
     { name: "store", getStorage: () => sessionStorage }
   )

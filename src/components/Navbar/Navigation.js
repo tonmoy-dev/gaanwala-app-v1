@@ -121,62 +121,68 @@ export default function Navigation() {
                       {!data && <p className="mx-2 text-white">0</p>}
                     </div>
 
-                    <Dropdown drop="start" className="my-2 my-md-0 mx-1">
-                      <Dropdown.Toggle
-                        id="dropdown-button-dark-example1"
-                        variant="transparent"
-                        className="p-0 rounded-circle"
-                      >
-                        {!session?.user?.image && (
-                          <AiOutlineUser
-                            className="text-white fs-4 rounded-circle border border-2"
-                            style={{ padding: "2px" }}
-                          />
-                        )}
-                        {session?.user?.image && (
-                          <Image
-                            src={session?.user?.image}
-                            alt="user"
-                            width={30}
-                            height={30}
-                            className="rounded-circle"
-                          />
-                        )}
-                      </Dropdown.Toggle>
+                    <div className="d-flex align-items-center gap-2">
+                      <Dropdown drop="start" className="my-2 my-md-0 mx-1">
+                        <Dropdown.Toggle
+                          id="dropdown-button-dark-example1"
+                          variant="transparent"
+                          className="p-0 rounded-circle"
+                        >
+                          {!session?.user?.image && (
+                            <AiOutlineUser
+                              className="text-white fs-4 rounded-circle border border-2"
+                              style={{ padding: "2px" }}
+                            />
+                          )}
+                          {session?.user?.image && (
+                            <Image
+                              src={session?.user?.image}
+                              alt="user"
+                              width={30}
+                              height={30}
+                              className="rounded-circle"
+                            />
+                          )}
+                        </Dropdown.Toggle>
 
-                      <Dropdown.Menu
-                        variant="light"
-                        className="py-1 w-100"
-                        style={{ top: "40px", right: "10px" }}
-                      >
-                        <Dropdown.Item as="div" className="py-1">
-                          {session?.user?.email === "ganwalabd1@gmail.com" && (
+                        <Dropdown.Menu
+                          variant="light"
+                          className="py-1 w-100"
+                          style={{ top: "40px", right: "10px" }}
+                        >
+                          <Dropdown.Item as="div" className="py-1">
+                            {session?.user?.email ===
+                              "ganwalabd1@gmail.com" && (
+                              <Link
+                                className="dropdown-item text-black"
+                                href={"/dashboard"}
+                              >
+                                Dashboard
+                              </Link>
+                            )}
+                          </Dropdown.Item>
+                          <Dropdown.Item as="div" className="py-1">
                             <Link
                               className="dropdown-item text-black"
-                              href={"/dashboard"}
+                              href={"/playlist"}
                             >
-                              Dashboard
+                              Your Playlist
                             </Link>
-                          )}
-                        </Dropdown.Item>
-                        <Dropdown.Item as="div" className="py-1">
-                          <Link
-                            className="dropdown-item text-black"
-                            href={"/playlist"}
-                          >
-                            Your Playlist
-                          </Link>
-                        </Dropdown.Item>
-                        <Dropdown.Item as="div" className="py-1">
-                          <button
-                            className="dropdown-item text-black"
-                            onClick={handleSignOut}
-                          >
-                            Sign Out
-                          </button>
-                        </Dropdown.Item>
-                      </Dropdown.Menu>
-                    </Dropdown>
+                          </Dropdown.Item>
+                          <Dropdown.Item as="div" className="py-1">
+                            <button
+                              className="dropdown-item text-black"
+                              onClick={handleSignOut}
+                            >
+                              Sign Out
+                            </button>
+                          </Dropdown.Item>
+                        </Dropdown.Menu>
+                      </Dropdown>
+                      <small className="d-md-none">
+                        Hi! {session?.user?.name}
+                      </small>
+                    </div>
                   </>
                 )}
                 {/* <form
