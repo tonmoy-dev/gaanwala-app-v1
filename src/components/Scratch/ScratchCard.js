@@ -84,7 +84,9 @@ const ScratchCard = () => {
   }, []);
 
   return (
-        <canvas ref={canvasRef} />
+    <div style={{cursor:'pointer'}}>
+      <canvas ref={canvasRef} />
+    </div>
   );
 };
 

@@ -141,15 +141,16 @@ export default function GiftCard({ toggleShow }) {
         ) : (
           <p className="m-0 mb-4 text-dark">Oops! You got No coins.</p>
         )}
-        <button
-          onClick={handleCollectCoins}
-          type="button"
-          className="btn text-capitalize fs-6  btn-success text-light"
-          >
-            Collect Coins
-          </button>
+
       </div>
       </div>
+      <button
+        onClick={handleCollectCoins}
+        type="button"
+        className="btn w-100 text-capitalize fs-6  btn-success text-light"
+        >
+          Collect Coins
+        </button>
     </div>
   );
 }
