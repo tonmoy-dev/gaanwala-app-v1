@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import ScratchCard from '../Scratch/ScratchCard';
 import {
   MDBBtn,
   MDBModal,
@@ -21,7 +22,7 @@ export default function App() {
     setIsShow(false);
     setIsOpenModal(false);
   };
-  
+
   useEffect(() => {
     if (isOpenModal === true) {
       console.log('open')
@@ -40,6 +41,7 @@ export default function App() {
           tabIndex="-1"
           show={staticModal}
           setShow={setStaticModal}
+
         >
           <MDBModalDialog centered>
             <MDBModalContent>
@@ -53,6 +55,7 @@ export default function App() {
               <MDBModalBody>
                 <div className="text-center mb-4">
                   <span className="fs-4">Collect Your Coins</span>
+<p>To see the combinations and your gift coins scratch below.</p>
                 </div>
                 <GiftCard toggleShow={toggleShow} />
               </MDBModalBody>
