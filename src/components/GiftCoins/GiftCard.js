@@ -104,8 +104,8 @@ export default function GiftCard({ toggleShow }) {
   }, []);
   return (
     <div className="mx-3">
-      <div className="position-relative pb-4">
-      <MDBRow className="row-cols-3">
+      <div className="position-relative mb-3 pb-1">
+      <MDBRow className="row-cols-3 p-2 p-md-3">
         {randomNumbers.map((num, index) => {
           const img_src = `/assets/images/img_${num}.png`;
           return (
@@ -122,24 +122,19 @@ export default function GiftCard({ toggleShow }) {
           );
         })}
       </MDBRow>
-      <div className="position-absolute top-0 left-0 right-0 bottom-0" style={{maxWidth: '100%', overflow:'hidden'}}>
+      <div
+        className="position-absolute top-0 left-0 right-0 bottom-0 rounded" style={{ overflow:'hidden', width: '100%'}}
+        >
         <ScratchCard/>
       </div>
 
-      <div className="d-flex text-light align-items-center justify-content-center flex-column gap-2 mt-4">
+      <div className="d-flex text-light align-items-center justify-content-center flex-column gap-1">
         {coins > 0 ? (
           <div className="d-flex align-items-center gap-3 p-2">
-            <p className="m-0 mb-4 text-dark">Congrats! You got {coins} coins.</p>
-            {/* <button
-              onClick={handleCollectCoins}
-              type="button"
-              className="btn  text-capitalize fs-6  btn-success text-light"
-              >
-              Collect Coins
-            </button> */}
+            <p className="m-0 text-dark">Congrats! You got {coins} coins.</p>
           </div>
         ) : (
-          <p className="m-0 mb-4 text-dark">Oops! You got No coins.</p>
+          <p className="m-0 text-dark">Oops! You got No coins.</p>
         )}
 
       </div>

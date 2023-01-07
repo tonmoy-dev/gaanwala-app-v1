@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import ScratchCard from '../Scratch/ScratchCard';
+import { FaRegHandPointDown } from 'react-icons/fa';
 import {
   MDBBtn,
   MDBModal,
@@ -25,7 +26,6 @@ export default function App() {
 
   useEffect(() => {
     if (isOpenModal === true) {
-      console.log('open')
       toggleShow();
     }
     return () => {
@@ -53,9 +53,10 @@ export default function App() {
                 ></button>
               </MDBModalHeader>
               <MDBModalBody>
-                <div className="text-center mb-4">
+                <div className="text-center mb-2">
                   <span className="fs-4">Collect Your Coins</span>
-<p>To see the combinations and your gift coins scratch below.</p>
+<p className="mt-1 mb-2">To see the combinations and your gift coins scratch below.</p>
+<FaRegHandPointDown className="fs-4"/>
                 </div>
                 <GiftCard toggleShow={toggleShow} />
               </MDBModalBody>
