@@ -53,11 +53,11 @@ export default function SongRemove() {
                 </p>
               </MDBModalBody>
               <MDBModalFooter>
-                <button className="btn bg-dark text-light" onClick={toggleShow}>
+                <button className="btn bg-dark text-light text-capitalize" style={{fontSize:'14px'}} onClick={toggleShow}>
                   No
                 </button>
                 <button
-                  className="btn bg-danger text-light"
+                  className="btn bg-danger text-light text-capitalize" style={{fontSize:'14px'}}
                   onClick={() => handleRemove(songId)}
                 >
                   Yes

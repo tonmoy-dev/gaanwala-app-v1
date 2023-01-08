@@ -15,9 +15,7 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 export default function UpdateSlider() {
-  const [image, setImage] = useState(
-    "https://i.ibb.co/fQtBNbL/BANNER-176537683427838.webp"
-  );
+  const [image, setImage] = useState("");
   const [value, setValue] = useState(0);
   const [err, setErr] = useState("");
   const { mutate } = useSWRConfig();
@@ -106,7 +104,7 @@ export default function UpdateSlider() {
           {/* <p className='m-0 p-0'>Upload Song</p> */}
           <Button
             id="btnUpload"
-            className="btn text-capitalize fs-6"
+            className="btn text-capitalize" style={{fontSize:'14px'}}
             onClick={() => openWidgetToImage()}
             variant="outline-warning"
           >
@@ -121,7 +119,7 @@ export default function UpdateSlider() {
         </div>
         <button
           onClick={handleUpdate}
-          className="text-capitalize btn-danger btn fs-6 w-100"
+          className="text-capitalize btn-danger btn w-100" style={{fontSize:'15px'}}
         >
           Update Image
         </button>

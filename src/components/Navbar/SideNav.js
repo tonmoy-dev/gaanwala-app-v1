@@ -30,6 +30,7 @@ export default function SideNav() {
     { name: "Add Song", path: "/dashboard/admin/addSong" },
     { name: "Customers", path: "/dashboard/admin/manageCustomers" },
     { name: "Update Banner", path: "/dashboard/admin/updateSlider" },
+    {name: "Update Combinations", path: "/dashboard/admin/updateCombinations"}
   ];
   function handleSignOut() {
     setMail("");

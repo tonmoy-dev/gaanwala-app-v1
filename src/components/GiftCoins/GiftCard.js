@@ -142,7 +142,7 @@ export default function GiftCard({ toggleShow }) {
       <button
         onClick={handleCollectCoins}
         type="button"
-        className="btn w-100 text-capitalize fs-6  btn-success text-light"
+        className="btn w-100 text-capitalize btn-success text-light" style={{fontSize:'14px'}}
         >
           Collect Coins
         </button>

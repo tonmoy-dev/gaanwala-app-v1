@@ -5,6 +5,8 @@ import { useRouter } from "next/router";
 import { useState } from "react";
 import { Button } from "react-bootstrap";
 import { useSWRConfig } from "swr";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 export default function UploadForm() {
   const [songUrl, setSongUrl] = useState("");
@@ -75,6 +77,15 @@ export default function UploadForm() {
       };
       const response = await axios.post(api, data);
       if (response.data.insertedId) {
+        toast.success("Yay! Song Added Successfully...", {
+          position: "bottom-center",
+          autoClose: 5000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          theme: "light",
+        });
         resetForm();
         setSongUrl("");
         setThumbnailUrl("");
@@ -90,6 +101,7 @@ export default function UploadForm() {
   }
 
   return (
+      <>
     <div className="container mx-auto bg-light w-75 px-5 py-4 mt-2">
       <h3 className="font-weight-normal mt-2 mb-4 fs-3 text-center">
         Upload Your Song!
@@ -174,9 +186,9 @@ export default function UploadForm() {
           {/* <p className='m-0 p-0'>Upload Song</p> */}
           <Button
             id="btnUpload"
-            className="btn text-capitalize fs-6"
+            className="btn text-capitalize" style={{fontSize:'14px'}}
             onClick={() => openWidgetToSong()}
-            variant="primary"
+            variant="outline-warning"
           >
             Upload Song From Here
           </Button>
@@ -188,9 +200,9 @@ export default function UploadForm() {
           {/* <p className='m-0 p-0'>Upload Song thumbnail_url</p> */}
           <Button
             id="btnUpload"
-            className="btn text-capitalize fs-6"
+            className="btn text-capitalize" style={{fontSize:'14px'}}
             onClick={() => openWidgetTothumbnail_url()}
-            variant="primary"
+            variant="outline-warning"
           >
             Upload Song thumbnail Image From Here
           </Button>
@@ -200,24 +212,26 @@ export default function UploadForm() {
         </div>
         <button
           type="submit"
-          className="mt-4 w-100 me-auto btn bg-warning fs-6 text-white text-capitalize"
+          className="mt-4 w-100 me-auto btn bg-danger text-white text-capitalize" style={{fontSize:'15px'}}
         >
           Send
         </button>
       </form>
 
-      {success && (
+      {/* {success && (
         <div className="mt-3 mx-auto rounded bg-success w-50">
           <p className="text-center text-white p-2 m-0">
             Uploaded Successfully
           </p>
         </div>
-      )}
+      )} */}
       {error && !success && (
         <div className="mt-3 rounded w-100 mx-auto text-center">
           <small className="text-danger fw-bold p-2">{error}</small>
         </div>
       )}
     </div>
+      <ToastContainer/>
+    </>
   );
 }

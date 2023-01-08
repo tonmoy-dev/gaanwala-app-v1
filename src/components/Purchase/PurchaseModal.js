@@ -84,11 +84,11 @@ export default function PurchaseModal() {
                 </MDBCard>
               </MDBModalBody>
               <MDBModalFooter className="border border-0 pt-0">
-                <button className="btn btn-dark" onClick={showToggle}>
+                <button className="btn btn-dark text-capitalize" style={{fontSize:'14px'}} onClick={showToggle}>
                   Close
                 </button>
                 <Link href={"/checkout"}>
-                  <button className="btn btn-danger" onClick={handlePurchase}>
+                  <button className="btn btn-danger text-capitalize" style={{fontSize:'14px'}} onClick={handlePurchase}>
                     Purchase Now
                   </button>
                 </Link>

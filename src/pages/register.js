@@ -41,7 +41,7 @@ export default function Register() {
 			</Head>
 
 			<section className='w-100 mx-auto d-flex flex-column bg-light p-2 rounded'>
-				<form className='d-flex flex-column  py-1' onSubmit={formik.handleSubmit}>
+				<form className='d-flex flex-column py-1' onSubmit={formik.handleSubmit}>
 					<div className="text-center mb-3">
 						<p className="h5 fw-normal">Create an account</p>
 					</div>
@@ -68,9 +68,11 @@ export default function Register() {
 					<div className='d-flex justify-content-center px-2 mb-4'>
 						<MDBCheckbox required name='flexCheck' id='flexCheckDefault' label='I have read and agreed to the terms and conditions' />
 					</div>
-					<button type='submit' className="btn text-light bg-danger mb-4 w-100">Sign up</button>
+					<button type='submit' className="btn text-light bg-danger mb-4 w-100 text-capitalize" style={{fontSize:'15px'}}>Sign up</button>
 				</form>
-				<p className="text-center">Alreay have an account? <Link href={'/login'} className="text-danger fw-bolder">Sign In</Link> now.</p>
+				<div className="mb-4 bg-light">
+					<small className="text-center">Alreay have an account? <Link href={'/login'} className="text-danger fw-bolder">Sign In</Link> now.</small>
+				</div>
 			</section>
 		</AuthLayout>
 	);

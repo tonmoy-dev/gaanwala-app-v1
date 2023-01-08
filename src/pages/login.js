@@ -117,16 +117,16 @@ export default function Login() {
             />
             {/* <a href="!#" className="">Forgot password?</a> */}
           </div>
-          <button type="submit" className="btn mb-4 w-100 bg-danger text-light">
+          <button type="submit" className="btn mb-4 w-100 bg-danger text-light text-capitalize" style={{fontSize:'15px'}}>
             Sign in
           </button>
-          <p className="text-center">
+          <small className="text-center">
             Not a member?{" "}
             <Link href={"/register"} className="text-danger fw-bolder">
               Sign Up
             </Link>{" "}
             now.
-          </p>
+          </small>
         </form>
       </section>
     </AuthLayout>

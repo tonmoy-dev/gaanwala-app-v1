@@ -35,7 +35,7 @@ function SongsList() {
               <td>
                 <button
                   onClick={() => toggleShow(data._id)}
-                  className="btn btn-danger"
+                  className="btn btn-danger text-capitalize" style={{fontSize:'14px'}}
                 >
                   Remove
                 </button>
