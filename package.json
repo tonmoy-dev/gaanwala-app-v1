@@ -20,7 +20,7 @@
     "formik": "^2.2.9",
     "mdb-react-ui-kit": "^5.0.0",
     "mongodb": "^4.12.1",
-    "mongoose": "^6.8.0",
+    "mongoose": "^6.13.6",
     "next": "^13.0.6",
     "next-auth": "^4.16.4",
     "nextjs-redirect": "^6.0.1",
